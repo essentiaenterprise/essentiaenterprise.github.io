@@ -63,14 +63,14 @@ if(bg&&!reduced){
     var y=H*(.72+k*.11)+Math.sin(x*.0022+t*(1+k*.35)+k*2.1)*46+Math.sin(x*.005-t*.7+k)*18;
     x===0?bx.moveTo(x,y):bx.lineTo(x,y);
    }
-   var cols=['rgba(179,15,43,0.20)','rgba(201,168,106,0.16)','rgba(24,84,140,0.22)'];
+   var cols=['rgba(179,15,43,0.16)','rgba(154,123,69,0.20)','rgba(27,74,122,0.18)'];
    bx.strokeStyle=cols[k];bx.lineWidth=1.6;bx.shadowBlur=18;bx.shadowColor=cols[k];bx.stroke();bx.shadowBlur=0;
   }
   motes.forEach(function(m){
    m.y-=m.s;if(m.y<-.02){m.y=1.02;m.x=Math.random();}
    var tw=.35+.65*Math.abs(Math.sin(t*2+m.ph));
    bx.beginPath();bx.arc(m.x*W+Math.sin(t+m.ph)*14,m.y*H,m.r,0,6.29);
-   bx.fillStyle=m.g?'rgba(239,217,167,'+(.55*tw)+')':'rgba(232,50,74,'+(.5*tw)+')';bx.fill();
+   bx.fillStyle=m.g?'rgba(154,123,69,'+(.55*tw)+')':'rgba(217,38,66,'+(.45*tw)+')';bx.fill();
   });
   requestAnimationFrame(draw);
  })();
@@ -92,7 +92,7 @@ if(core){
   cx.clearRect(0,0,W,H);
   var ay=ct+mx,ax=.42+my,cy=Math.cos(ay),sy=Math.sin(ay),cax=Math.cos(ax),sax=Math.sin(ax);
   /* rings */
-  [[1.22,.5,'rgba(201,168,106,0.55)'],[1.36,-.35,'rgba(232,50,74,0.45)'],[1.08,.9,'rgba(239,217,167,0.35)']].forEach(function(rg,ri){
+  [[1.22,.5,'rgba(154,123,69,0.60)'],[1.36,-.35,'rgba(179,15,43,0.48)'],[1.08,.9,'rgba(27,74,122,0.42)']].forEach(function(rg,ri){
    cx.beginPath();
    for(var a=0;a<=6.29;a+=.05){
     var px=Math.cos(a)*rg[0],pz=Math.sin(a)*rg[0],py=Math.sin(a+ct*(1+ri*.4))*rg[1]*.28;
@@ -104,7 +104,7 @@ if(core){
    var la=ct*(1.4+ri*.5)+ri*2.2,lpx=Math.cos(la)*rg[0],lpz=Math.sin(la)*rg[0],lpy=Math.sin(la+ct)*rg[1]*.28;
    var lx1=lpx*cy+lpz*sy,lz1=-lpx*sy+lpz*cy,ly1=lpy*cax-lz1*sax,lz2=lpy*sax+lz1*cax,ls=1/(1+lz2*.22);
    cx.beginPath();cx.arc(cxp+lx1*R*ls,cyp+ly1*R*ls,5.5,0,6.29);
-   cx.fillStyle=ri===1?'rgba(232,50,74,0.95)':'rgba(239,217,167,0.95)';
+   cx.fillStyle=ri===1?'rgba(179,15,43,0.95)':'rgba(154,123,69,0.95)';
    cx.shadowBlur=26;cx.shadowColor=cx.fillStyle;cx.fill();cx.shadowBlur=0;
   });
   /* sphere points, depth sorted lightly */
@@ -115,7 +115,7 @@ if(core){
   proj.forEach(function(p){
    var depth=(1-p.z)/2;
    cx.beginPath();cx.arc(p.x,p.y,(1.1+depth*2.4)*p.s,0,6.29);
-   cx.fillStyle=p.g?'rgba(239,217,167,'+(.18+depth*.75)+')':'rgba(232,50,74,'+(.16+depth*.7)+')';cx.fill();
+   cx.fillStyle=p.g?'rgba(154,123,69,'+(.22+depth*.72)+')':'rgba(179,15,43,'+(.20+depth*.68)+')';cx.fill();
   });
   if(!reduced)requestAnimationFrame(drawCore);
  })();
