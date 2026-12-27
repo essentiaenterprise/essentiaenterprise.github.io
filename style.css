@@ -163,3 +163,39 @@ footer .foot a{display:flex;justify-content:space-between;padding:7px 0;color:#c
 #gate .gateVortex .glogo{width:min(300px,62vw);height:min(300px,62vw);place-self:center;flex:none}
 .gvChip{width:max-content;max-width:max-content}
 .gvChip{height:max-content;place-self:start}
+
+/* distinct page identities */
+body.pg-home .hero{background:radial-gradient(900px 520px at 85% 0%,rgba(231,200,139,.35),transparent 60%),linear-gradient(180deg,#fff,#F5F7FA)}
+body.pg-home .card{border-radius:28px}
+body.pg-vision .hero{background:radial-gradient(900px 560px at 15% 0%,rgba(94,35,38,.45),transparent 62%),linear-gradient(160deg,#081423,var(--ink) 60%,var(--petrol));color:#e8edf3}
+body.pg-vision .hero h1{color:#fff}body.pg-vision .hero p{color:#c3d2e2}
+body.pg-vision .card{border-radius:8px 36px 8px 36px}
+body.pg-vision .viz svg{animation:floaty 7s ease-in-out infinite}
+body.pg-ventures .hero{background:linear-gradient(115deg,#F5F7FA 55%,rgba(231,200,139,.45))}
+body.pg-ventures .heroGrid{grid-template-columns:.9fr 1.1fr}
+body.pg-ventures .card{border-radius:36px 36px 36px 8px;transform:rotate(-.4deg)}
+body.pg-ventures .card:nth-child(even){transform:rotate(.5deg)}
+body.pg-solutions .hero{background:repeating-linear-gradient(0deg,#F5F7FA 0 34px,#eef2f7 34px 35px)}
+body.pg-solutions h1,body.pg-solutions h2{letter-spacing:-.03em}
+body.pg-solutions .card{border-radius:14px;border-top:4px solid var(--gold)}
+body.pg-solutions .viz svg{animation:spinSlow 40s linear infinite}
+body.pg-insights .hero{background:linear-gradient(180deg,#fffaf0,#fff)}
+body.pg-insights h1{font-weight:600;letter-spacing:-.015em}
+body.pg-insights .card{border-radius:4px;box-shadow:none;border-left:4px solid var(--wine)}
+body.pg-insights .blk{border-top:1px solid rgba(12,26,44,.1)}
+body.pg-essence .hero{background:radial-gradient(800px 520px at 50% 0%,rgba(231,200,139,.55),transparent 65%),linear-gradient(180deg,#f7f1e5,#fff);text-align:center}
+body.pg-essence .heroGrid{grid-template-columns:1fr;justify-items:center}
+body.pg-essence .card{border-radius:999px 999px 28px 28px}
+body.pg-essence .viz svg{animation:floaty 9s ease-in-out infinite}
+body.pg-connect .hero{background:linear-gradient(100deg,rgba(36,63,94,.14),#fff 55%,rgba(94,35,38,.12))}
+body.pg-connect .card{border-radius:24px 8px 24px 8px}
+body.pg-connect .viz svg{animation:floaty 5s ease-in-out infinite}
+body.pg-home .reveal{transform:translateY(26px)}body.pg-vision .reveal{transform:translateX(-30px)}
+body.pg-ventures .reveal{transform:translateY(20px) rotate(.6deg)}body.pg-solutions .reveal{transform:scale(.97)}
+body.pg-insights .reveal{transform:translateX(26px)}body.pg-essence .reveal{transform:translateY(34px)}
+body.pg-connect .reveal{transform:translateY(16px) scale(.98)}
+.reveal.in{transform:none!important}
+@media(max-width:900px){body.pg-ventures .heroGrid{grid-template-columns:1fr}body.pg-essence .card{border-radius:36px 36px 24px 24px}}
+@media(prefers-reduced-motion:reduce){.viz svg{animation:none!important}}
+body.pg-vision .hero .stat,body.pg-vision .hero .chip,body.pg-vision .hero .orbitChip{color:var(--ink)}
+body.pg-vision .hero .btn:not(.primary){color:var(--ink)}
