@@ -219,3 +219,38 @@ body.pg-index .stats .stat{border-top:4px solid var(--champ)}
 @keyframes caretBlink{50%{opacity:0}}
 .tile,.viz{--ai-frame:1}
 @media(prefers-reduced-motion:reduce){.packet,.caret{animation:none}}
+
+/* Organic frameless AI graphics — no cards, no borders, no rectangular edges.
+   Only the identity palette is shared; every placement has unique geometry. */
+.viz,.dark .viz,.tile{background:transparent!important;border:0!important;box-shadow:none!important;
+border-radius:0!important;overflow:visible!important}
+.viz{padding:clamp(8px,1.4vw,22px);min-height:0}
+.tile{padding:clamp(10px,1.6vw,26px)}
+.tile:hover{transform:translateY(-5px)}
+.galGrid{gap:clamp(42px,5vw,84px) clamp(34px,4.5vw,76px)}
+.richGrid{gap:clamp(44px,5.5vw,96px)}
+.orgSvg{width:100%;height:auto;display:block;overflow:visible;
+filter:drop-shadow(0 22px 34px rgba(12,26,44,.13))}
+.orgLabel{font:800 12.5px "Space Grotesk",sans-serif;letter-spacing:.24em;
+text-transform:uppercase;fill:#5B7189}
+.dark .orgLabel{fill:#B9C9DA}
+.orgCore{font:800 27px Manrope,sans-serif;fill:#fff;letter-spacing:.04em}
+.orgFlow{stroke-dasharray:2 13;stroke-linecap:round;animation:orgDash 2.9s linear infinite}
+.orgFlow.slow{stroke-dasharray:2 16;animation-duration:5.2s}
+.orgFlow.long{stroke-dasharray:20 15;animation-duration:4.4s}
+.orgFlow.solid{stroke-dasharray:none;animation:orgRibbon 5.5s ease-in-out infinite alternate}
+@keyframes orgRibbon{from{opacity:.68}to{opacity:1}}
+.orgFlow.aurora{stroke-dasharray:none;animation:orgAurora 6.5s ease-in-out infinite alternate}
+@keyframes orgDash{to{stroke-dashoffset:-150}}
+@keyframes orgAurora{from{opacity:.34;transform:translateX(-7px)}to{opacity:.82;transform:translateX(9px)}}
+.orgPulse{transform-box:fill-box;transform-origin:center;animation:orgPulse 3.1s ease-in-out infinite}
+@keyframes orgPulse{50%{transform:scale(1.22);opacity:.78}}
+.orgOrbit{transform-box:fill-box;transform-origin:center;animation:orgOrbit 17s linear infinite}
+.orgOrbit.reverse{animation-direction:reverse}
+@keyframes orgOrbit{to{transform:rotate(360deg)}}
+.orgGlow{animation:orgGlow 6s ease-in-out infinite alternate}
+@keyframes orgGlow{from{opacity:.34}to{opacity:.72}}
+.orgBreathe{transform-box:fill-box;transform-origin:center;animation:orgBreathe 7s ease-in-out infinite alternate}
+@keyframes orgBreathe{from{transform:scale(.965) rotate(-1.2deg)}to{transform:scale(1.035) rotate(1.4deg)}}
+@media(max-width:640px){.galGrid{gap:54px}.viz,.tile{padding:4px}}
+@media(prefers-reduced-motion:reduce){.orgFlow,.orgPulse,.orgOrbit,.orgGlow,.orgBreathe{animation:none}}
