@@ -737,3 +737,20 @@ footer::after{animation:renewFooterGlow 18s ease-in-out infinite alternate!impor
 @keyframes fxAuroraA{from{transform:translate(0,0) scale(1)}to{transform:translate(16vmax,9vmax) scale(1.14)}}
 @keyframes fxAuroraB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-14vmax,-10vmax) scale(.94)}}
 @media(prefers-reduced-motion:reduce){#gate.fxGate .fxStrips i,#gate.fxGate .fxGlow::before,#gate.fxGate .fxGlow::after{animation:none!important}}
+
+
+/* ===== pearl1: Pearl Silver Mist intro background (option 2) ===== */
+#gate.fxGate .fxStrips i{background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation:fxBgFlow 16s ease-in-out infinite alternate}
+#gate.fxGate .fxStrips i:nth-child(2){background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation-duration:16s;animation-delay:0s}
+#gate.fxGate .fxStrips i:nth-child(3){background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation-duration:16s;animation-delay:0s}
+#gate.fxGate .fxStrips i:nth-child(4){background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation-duration:16s;animation-delay:0s}
+#gate.fxGate .fxStrips i:nth-child(5){background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation-duration:16s;animation-delay:0s}
+#gate.fxGate .fxGlow{background:radial-gradient(760px 420px at 18% 8%,rgba(36,63,94,.20),transparent 65%),radial-gradient(700px 460px at 88% 92%,rgba(200,162,106,.30),transparent 65%);animation:fxMist 16s ease-in-out infinite alternate}
+@keyframes fxMist{from{transform:translateX(-1.5%) scale(1)}to{transform:translateX(1.5%) scale(1.03)}}
+#gate.fxGate .fxGlow::before{left:-10%;right:-10%;top:auto;bottom:-18%;width:auto;height:55%;border-radius:0;filter:blur(20px);opacity:1;background:radial-gradient(60% 100% at 50% 110%,rgba(231,200,139,.55),transparent 70%);animation:fxPearlGlow 9s ease-in-out infinite alternate}
+#gate.fxGate .fxGlow::after{display:none}
+@keyframes fxPearlGlow{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(-8px)}}
+#gate.fxGate .fxWaves{position:absolute;left:0;right:0;bottom:0;height:300px;width:100%;opacity:.55;pointer-events:none}
+#gate.fxGate .fxWaves path{fill:none;stroke-width:1.4;stroke-dasharray:7 9;animation:fxDash 22s linear infinite}
+@keyframes fxDash{to{stroke-dashoffset:-640}}
+@media(prefers-reduced-motion:reduce){#gate.fxGate .fxGlow,#gate.fxGate .fxGlow::before,#gate.fxGate .fxWaves path{animation:none!important}}
