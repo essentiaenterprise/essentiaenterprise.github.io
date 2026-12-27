@@ -271,3 +271,56 @@ section .viz{margin-block:clamp(36px,5vw,80px)}
 .galGrid .tile:nth-child(odd) .tag,.galGrid .tile:nth-child(odd) h3,.galGrid .tile:nth-child(odd) p{grid-column:2}
 .galGrid .tile:nth-child(even) svg{grid-column:2}
 .galGrid .tile:nth-child(even) .tag,.galGrid .tile:nth-child(even) h3,.galGrid .tile:nth-child(even) p{grid-column:1}
+
+/* Elegant compact graphics + refreshed formatting (2026-12-27)
+   Graphics are small, airy accents that melt into the page background:
+   no frames, soft halo in the section's own tones, gentle colour harmony. */
+section{padding-block:clamp(56px,6vw,96px)}
+.secHead{margin-bottom:clamp(28px,3.4vw,52px)}
+.fill{padding-block:clamp(52px,5.6vw,88px)}
+/* gallery: compact alternating rows, modest gaps */
+.galGrid{gap:clamp(44px,5vw,72px);max-width:1040px;margin:clamp(36px,4vw,60px) auto}
+.galGrid .tile{width:min(920px,100%);column-gap:clamp(30px,4.5vw,64px)}
+.galGrid .tile:nth-child(odd){grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.galGrid .tile:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.galGrid .tile svg{max-width:320px}
+.galGrid .tile h3{font-size:clamp(20px,1.7vw,25px);margin:8px 0 8px}
+.galGrid .tile p{font-size:15px;line-height:1.72;max-width:52ch}
+/* rich sections: graphic column slimmer, text gets the room */
+.richGrid{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,64px);margin-block:clamp(34px,4.5vw,64px)}
+.richGrid.flip{grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+.viz{padding:6px;align-self:center}
+.viz svg,.viz .orgSvg{max-width:340px;margin-inline:auto}
+section .viz{margin-block:clamp(20px,3vw,40px)}
+/* colour harmony with the background: soft halo, calmer contrast, no hard shadow */
+.orgSvg{filter:drop-shadow(0 10px 22px rgba(36,63,94,.14)) saturate(.92)}
+.tile,.viz{position:relative}
+.tile svg,.viz svg{position:relative;z-index:1}
+.tile:before,.viz:before{content:"";position:absolute;inset:6% 4%;z-index:0;pointer-events:none;
+background:radial-gradient(closest-side,rgba(231,200,139,.20),rgba(36,63,94,.07) 55%,transparent 72%);
+border-radius:50%;filter:blur(6px)}
+.dark .tile:before,.dark .viz:before{background:radial-gradient(closest-side,rgba(231,200,139,.16),rgba(255,255,255,.05) 55%,transparent 72%)}
+.orgLabel{fill:#7A8CA3}
+.tile .tag{font-size:11px;letter-spacing:.24em}
+/* overall formatting refresh */
+.richArts{gap:14px}
+.richArts article{padding:clamp(20px,2.2vw,32px);border-radius:22px}
+.richArts p{font-size:15.5px;line-height:1.78}
+.prinGrid,.faqGrid{gap:16px}
+.prin,.faq{padding:clamp(20px,2.2vw,32px);border-radius:22px}
+.coreWrap{max-width:520px}
+@media(max-width:900px){.richGrid,.richGrid.flip{grid-template-columns:1fr}.viz svg,.viz .orgSvg{max-width:280px}}
+@media(max-width:760px){
+ .galGrid{gap:52px;margin-block:36px}
+ .galGrid .tile{gap:14px}
+ .galGrid .tile svg{max-width:240px}
+ .galGrid .tile p{max-width:none}
+ .coreWrap{max-width:330px}
+ section{padding-block:52px}
+}
+/* halo sits only behind the small graphic, never across the text */
+.tile:before{inset:auto;top:50%;width:340px;height:340px;transform:translateY(-50%)}
+.galGrid .tile:nth-child(odd):before{left:-10px}
+.galGrid .tile:nth-child(even):before{right:-10px}
+.viz:before{inset:auto;top:50%;left:50%;width:360px;height:360px;transform:translate(-50%,-50%)}
+@media(max-width:760px){.tile:before{top:120px;left:50%!important;right:auto!important;width:280px;height:280px;transform:translateX(-50%)}}
