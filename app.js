@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const gate=$('#gate');
 if(gate){ if(sessionStorage.getItem('essentia-entered')){gate.remove()} else {document.body.classList.add('locked');
  const inp=$('#gateWord'),btn=$('#enterBtn');
- const open=()=>{sessionStorage.setItem('essentia-entered','1');gate.classList.add('open');document.body.classList.remove('locked');setTimeout(()=>gate.remove(),800)};
+ const open=()=>{sessionStorage.setItem('essentia-entered','1');gate.classList.add('open');document.body.classList.remove('locked');setTimeout(()=>gate.remove(),1400)};
  const tryOpen=()=>{const v=(inp.value||'').trim().toUpperCase(); if(!v||v==='ESSENCE'||v==='ENTER'){open()} else {inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');$('#gateHint').textContent='Hint: the word is ESSENCE — or simply press Enter.'}};
  btn.onclick=tryOpen; inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
  addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('locked')&&document.activeElement!==inp)open()});
@@ -97,3 +97,18 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* deck1 menu */
 (function(){var m=$('#megaMenu');if(!m)return;var open=function(){m.classList.add('open');document.body.classList.add('locked')};var close=function(){m.classList.remove('open');if(!$('#gate'))document.body.classList.remove('locked')};$('#menuBtn')?.addEventListener('click',open);$('#menuClose')?.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+
+/* fantastic1: counter + scramble word */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var num=$('#fxNum'),bar=$('#fxBarFill'),word=$('#fxWord');
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var t0=performance.now(),DUR=reduced?10:2100;
+ (function tick(now){var p=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-p,3),v=Math.round(e*100);
+  if(num)num.textContent=String(v).padStart(3,'0');if(bar)bar.style.width=(e*100)+'%';
+  if(p<1)requestAnimationFrame(tick)})(t0);
+ if(word&&!reduced){var target='ESSENTIA',glyphs='ΞΣSENTIA∞</>01',start=performance.now()+350;
+  (function scr(now){var p=Math.min(1,Math.max(0,(now-start)/1500)),done=Math.floor(p*target.length),out='';
+   for(var i=0;i<target.length;i++){var ch=i<done?target[i]:glyphs[Math.floor(Math.random()*glyphs.length)];
+    out+=(i===target.length-1&&done>=target.length)?'<em>'+ch+'</em>':ch}
+   word.innerHTML=out;if(p<1)setTimeout(function(){scr(performance.now())},55)})(start)}
+})();
