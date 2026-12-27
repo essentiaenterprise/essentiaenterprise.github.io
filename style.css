@@ -722,3 +722,18 @@ footer::after{animation:renewFooterGlow 18s ease-in-out infinite alternate!impor
 @keyframes fxRise{from{opacity:0;transform:translateY(22px)}}
 @media(max-width:640px){#gate.fxGate .fxCount{display:none}#gate.fxGate .fxTop span:last-child{display:none}#gate.fxGate .fxVortex{width:118px}#gate.fxGate .fxFields{display:none}}
 @media(prefers-reduced-motion:reduce){#gate.fxGate *{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ===== classic2: harmonious animated intro background ===== */
+#gate.fxGate .fxStrips i{background:linear-gradient(180deg,#FCF8EF,#F5EEDC 30%,#EFE0BC 55%,#E8EDF3 82%,#F8F1E0);background-size:100% 240%;animation:fxBgFlow 14s ease-in-out infinite alternate}
+#gate.fxGate .fxStrips i:nth-child(2){background:linear-gradient(180deg,#FCF8EF,#F5EEDC 30%,#EFE0BC 55%,#E8EDF3 82%,#F8F1E0);background-size:100% 240%;animation-duration:17s;animation-delay:-4s}
+#gate.fxGate .fxStrips i:nth-child(3){background:linear-gradient(180deg,#FFFDF7,#F5EEDC 38%,#EFE0BC 66%,#E8EDF3);background-size:100% 240%;animation-duration:15s;animation-delay:-8s}
+#gate.fxGate .fxStrips i:nth-child(4){background:linear-gradient(180deg,#FCF8EF,#F5EEDC 30%,#EFE0BC 55%,#E8EDF3 82%,#F8F1E0);background-size:100% 240%;animation-duration:18s;animation-delay:-2s}
+#gate.fxGate .fxStrips i:nth-child(5){background:linear-gradient(180deg,#FCF8EF,#F5EEDC 30%,#EFE0BC 55%,#E8EDF3 82%,#F8F1E0);background-size:100% 240%;animation-duration:16s;animation-delay:-10s}
+@keyframes fxBgFlow{from{background-position:50% 0%}to{background-position:50% 100%}}
+#gate.fxGate .fxGlow{overflow:hidden;background:radial-gradient(680px 480px at 50% 36%,rgba(231,200,139,.42),transparent 64%),radial-gradient(560px 440px at 88% 92%,rgba(94,35,38,.13),transparent 66%),radial-gradient(560px 440px at 8% 90%,rgba(36,63,94,.15),transparent 66%)}
+#gate.fxGate .fxGlow::before,#gate.fxGate .fxGlow::after{content:"";position:absolute;width:58vmax;height:58vmax;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+#gate.fxGate .fxGlow::before{left:-18vmax;top:-24vmax;background:radial-gradient(circle,rgba(231,200,139,.75),rgba(200,162,106,.28) 46%,transparent 70%);animation:fxAuroraA 16s ease-in-out infinite alternate}
+#gate.fxGate .fxGlow::after{right:-20vmax;bottom:-28vmax;background:radial-gradient(circle,rgba(36,63,94,.34),rgba(94,35,38,.20) 48%,transparent 72%);animation:fxAuroraB 19s ease-in-out infinite alternate}
+@keyframes fxAuroraA{from{transform:translate(0,0) scale(1)}to{transform:translate(16vmax,9vmax) scale(1.14)}}
+@keyframes fxAuroraB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-14vmax,-10vmax) scale(.94)}}
+@media(prefers-reduced-motion:reduce){#gate.fxGate .fxStrips i,#gate.fxGate .fxGlow::before,#gate.fxGate .fxGlow::after{animation:none!important}}
