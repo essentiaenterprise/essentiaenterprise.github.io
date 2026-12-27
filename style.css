@@ -148,3 +148,33 @@ body.pg-index .stats .stat{border-top:4px solid var(--champ)}
 @media(max-width:980px){nav.main{display:flex}.heroGrid{grid-template-columns:1fr}.coreWrap{max-width:430px}.bento .card,.bento .card.wide,.bento .card.big{grid-column:span 6}.stats{grid-template-columns:1fr 1fr}.articles{grid-template-columns:1fr}.step{grid-template-columns:56px 1fr}.step p{grid-column:2}.foot{grid-template-columns:1fr 1fr}.menuInner{grid-template-columns:1fr}.menuIntro{position:static}.menuIntro .logo{width:76px;height:76px}}
 @media(max-width:560px){header{top:10px}.brand small{display:none}.hero{padding:125px 22px 70px}section{padding:78px 22px}.dark{margin:10px;padding:64px 24px;border-radius:30px}.stats{grid-template-columns:1fr}.chip{font-size:10px;padding:7px 11px}.menu{padding:92px 18px 30px}.menuGrid{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.footCta{padding:54px 0 40px}.dark{margin:0;border-radius:0}.secHead{grid-template-columns:1fr;gap:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* rich expansion */
+.rich{padding:clamp(70px,8vw,130px) clamp(22px,3.2vw,64px);position:relative;overflow:hidden}
+.rich.alt{background:linear-gradient(180deg,#fff,var(--cloud))}
+.rich.dark{background:radial-gradient(900px 520px at 90% 0,rgba(231,200,139,.28),transparent 60%),linear-gradient(150deg,#081423,var(--ink) 55%,var(--petrol));color:#fff}
+.rich.dark p{color:#c3d2e2}.rich.dark h3{color:#fff}
+.richGrid{max-width:1820px;margin:auto;display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,4vw,80px);align-items:start}
+.richGrid.flip{grid-template-columns:1.08fr .92fr}.richGrid.flip .viz{order:2}
+.viz{position:sticky;top:110px;border-radius:32px;padding:28px;min-height:440px;background:radial-gradient(500px 340px at 80% 10%,rgba(231,200,139,.45),transparent 60%),linear-gradient(160deg,#fff,var(--silver));border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 90px rgba(12,26,44,.16);overflow:hidden}
+.dark .viz{background:radial-gradient(500px 340px at 80% 10%,rgba(231,200,139,.35),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-color:rgba(255,255,255,.22)}
+.viz svg{width:100%;height:auto;display:block}
+.viz figcaption{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.richArts{display:grid;gap:18px}
+.richArts article{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,2.6vw,40px);box-shadow:0 24px 60px rgba(12,26,44,.08);transition:transform .35s,box-shadow .35s}
+.richArts article:hover{transform:translateY(-5px);box-shadow:0 34px 80px rgba(12,26,44,.14)}
+.dark .richArts article{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.richArts h3{font-family:Manrope;font-size:clamp(24px,2.2vw,36px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px}
+.richArts p{color:var(--mut);margin-bottom:14px;font-size:16.5px}.richArts p:last-child{margin-bottom:0}
+.richArts p b{color:var(--ink)}.dark .richArts p b{color:var(--champ)}
+.flow{stroke-dasharray:7 9;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-160}}
+.spinG{transform-origin:center;animation:spinSlow 26s linear infinite}
+.spinR{transform-origin:center;animation:spinSlow 18s linear infinite reverse}
+.pulseC{animation:pulseC 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes pulseC{50%{transform:scale(1.18);opacity:.75}}
+.barA{transform-origin:bottom;animation:barA 3.4s ease-in-out infinite alternate}
+@keyframes barA{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.floatG{animation:floaty 6s ease-in-out infinite}
+@media(max-width:900px){.richGrid,.richGrid.flip{grid-template-columns:1fr}.richGrid.flip .viz{order:0}.viz{position:relative;top:0;min-height:0}}
+@media(prefers-reduced-motion:reduce){.flow,.spinG,.spinR,.pulseC,.barA,.floatG{animation:none}}
