@@ -1,5 +1,43 @@
 
-const m=document.querySelector('.menu');document.querySelector('.menuBtn').onclick=()=>m.classList.toggle('open');
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('a[href$=".html"]').forEach(a=>a.onclick=e=>{const h=a.getAttribute('href');if(h===location.pathname.split('/').pop())return;e.preventDefault();document.querySelector('.wipe').classList.add('go');setTimeout(()=>location.href=h,520)});
-if(sessionStorage.getItem('essIntro2'))document.querySelector('.intro').remove();else sessionStorage.setItem('essIntro2','1');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>setTimeout(()=>$('.intro')?.classList.add('done'),sessionStorage.getItem('ess')?60:1250),sessionStorage.setItem('ess','1'));
+const menu=$('.menu'),btn=$('.explore');
+btn?.addEventListener('click',()=>{menu.classList.toggle('open');btn.firstChild.textContent=menu.classList.contains('open')?'Close ':'Explore '});
+$$('.menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+addEventListener('pointermove',e=>{const g=$('#glow');if(g)g.style.left=e.clientX+'px',g.style.top=e.clientY+'px';mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let mx=0,my=0;
+// Living vortex canvas: spiral particles around the essence core
+const cv=$('#vortex');if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const ctx=cv.getContext('2d');let W,H,parts=[],run=true,t=0;
+ const cols=['#243F5E','#C8A26A','#E7C88B','#5E2326','#1A314D'];
+ function size(){const d=Math.min(devicePixelRatio||1,1.6);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const n=W<640?90:170;parts=Array.from({length:n},(_,i)=>({a:Math.random()*6.28,r:40+Math.pow(Math.random(),.7)*Math.min(W,H)*.62,s:.0016+Math.random()*.004,z:Math.random(),c:cols[i%cols.length]}));}
+ size();addEventListener('resize',size);
+ new IntersectionObserver(e=>run=e[0].isIntersecting).observe(cv);
+ (function draw(){requestAnimationFrame(draw);if(!run||document.hidden)return;t+=.016;ctx.clearRect(0,0,W,H);
+  const cx=W*(W<980?.5:.74)+mx*26,cy=H*.48+my*20;
+  for(const p of parts){p.a+=p.s*(1.6-p.z);const rr=p.r+Math.sin(t*1.4+p.a*3)*10;
+   const x=cx+Math.cos(p.a)*rr*1.25,y=cy+Math.sin(p.a)*rr*.72;
+   ctx.beginPath();ctx.arc(x,y,.8+p.z*2.4,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.16+p.z*.5;ctx.fill();
+   ctx.beginPath();ctx.arc(x,y,5+p.z*9,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.035;ctx.fill();}
+  ctx.globalAlpha=1;})();}
+// Typing console
+const lines=['essentia.plan("new venture")  →  roadmap in minutes','essentia.automate(workflow)  →  hours returned weekly','essentia.decide(data)  →  clarity before scale','essentia.build(future)  →  sustainable by design'];
+const ty=$('#typed');if(ty){let li=0,ci=0,del=false;(function type(){const s=lines[li];ty.textContent=s.slice(0,ci);
+ if(!del&&ci<s.length)ci++;else if(!del){del=true;return setTimeout(type,1900)}else if(ci>0)ci--;else{del=false;li=(li+1)%lines.length}
+ setTimeout(type,del?18:42)})();}
+// Counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ const end=+e.target.dataset.count,st=performance.now();(function tick(n){const p=Math.min((n-st)/1400,1);
+ e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1?e.target.dataset.suffix||'':'');if(p<1)requestAnimationFrame(tick)})(st)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+// Magnetic buttons + card tilt (fine pointers only)
+if(matchMedia('(pointer:fine)').matches){$$('.btn,.explore').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+ b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`});
+ b.addEventListener('pointerleave',()=>b.style.transform='')});
+ $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+  c.style.transform=`perspective(900px) rotateX(${-(e.clientY-r.top)/r.height*4+2}deg) rotateY(${(e.clientX-r.left)/r.width*4-2}deg) translateY(-6px)`}));
+ $$('.card').forEach(c=>c.addEventListener('pointerleave',()=>c.style.transform=''));}
