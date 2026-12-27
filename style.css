@@ -26,8 +26,8 @@ nav.top{display:flex;gap:4px;margin-left:auto}nav.top a{padding:9px 13px;border-
 .dock{position:fixed;z-index:90;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;padding:12px 9px;border-radius:999px;background:#ffffffb8;border:1px solid #fff;backdrop-filter:blur(18px);box-shadow:0 18px 45px #073b7a22}
 .dock a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:900;color:var(--deep);background:#eaf5ff;transition:.35s}.dock a:hover,.dock a.on{background:linear-gradient(145deg,#073b7a,#18a2f5);color:#fff;transform:scale(1.14) rotate(-6deg)}
 /* pages overlay */
-#overlay{position:fixed;inset:0;z-index:200;background:linear-gradient(145deg,#f7fcff,#dff1ff);clip-path:circle(0 at calc(100% - 90px) 45px);transition:clip-path .75s cubic-bezier(.7,0,.2,1);padding:110px 6vw 40px;overflow:auto}
-#overlay.open{clip-path:circle(150% at calc(100% - 90px) 45px)}#overlay h2{font-size:clamp(38px,7vw,82px);letter-spacing:-.05em;line-height:.95}
+#overlay{visibility:hidden;opacity:0;pointer-events:none;position:fixed;inset:0;z-index:200;background:linear-gradient(145deg,#f7fcff,#dff1ff);clip-path:circle(0 at calc(100% - 90px) 45px);transition:clip-path .75s cubic-bezier(.7,0,.2,1);padding:110px 6vw 40px;overflow:auto}
+#overlay.open{visibility:visible;opacity:1;pointer-events:auto;clip-path:circle(150% at calc(100% - 90px) 45px)}#overlay h2{font-size:clamp(38px,7vw,82px);letter-spacing:-.05em;line-height:.95}
 .close{position:absolute;top:24px;right:28px;border:0;width:52px;height:52px;border-radius:50%;background:var(--deep);color:#fff;font-size:24px;cursor:pointer}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}.pcard{background:#fff;border:1px solid var(--line);border-radius:30px;padding:24px;min-height:210px;position:relative;overflow:hidden;transition:.35s}.pcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 28px 60px #073b7a22}.pcard b{font-size:30px}.pcard span{color:var(--blue);font-weight:900}.pcard p{color:var(--mut)}
 main{padding-top:112px}.shell{width:min(1240px,calc(100% - 120px));margin:auto}
