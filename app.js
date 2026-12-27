@@ -6,7 +6,7 @@ $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 addEventListener('pointermove',e=>{const g=$('#glow');if(g)g.style.left=e.clientX+'px',g.style.top=e.clientY+'px';mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let mx=0,my=0;
-// Living vortex canvas: spiral particles around the essence core
+// Living neural-network canvas: connected data nodes around the AI core
 const cv=$('#vortex');if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const ctx=cv.getContext('2d');let W,H,parts=[],run=true,t=0;
  const cols=['#243F5E','#C8A26A','#E7C88B','#5E2326','#1A314D'];
@@ -16,9 +16,15 @@ const cv=$('#vortex');if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').mat
  new IntersectionObserver(e=>run=e[0].isIntersecting).observe(cv);
  (function draw(){requestAnimationFrame(draw);if(!run||document.hidden)return;t+=.016;ctx.clearRect(0,0,W,H);
   const cx=W*(W<980?.5:.74)+mx*26,cy=H*.48+my*20;
-  for(const p of parts){p.a+=p.s*(1.6-p.z);const rr=p.r+Math.sin(t*1.4+p.a*3)*10;
-   const x=cx+Math.cos(p.a)*rr*1.25,y=cy+Math.sin(p.a)*rr*.72;
-   ctx.beginPath();ctx.arc(x,y,.8+p.z*2.4,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.16+p.z*.5;ctx.fill();
+  const pts=parts.map(p=>{p.a+=p.s*(1.6-p.z);const rr=p.r+Math.sin(t*1.4+p.a*3)*10;
+   return{x:cx+Math.cos(p.a)*rr*1.25,y:cy+Math.sin(p.a)*rr*.72,p}});
+  ctx.lineWidth=1;
+  for(let i=0;i<pts.length;i+=2)for(let j=i+2;j<Math.min(i+18,pts.length);j+=2){
+   const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<118){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle='#243F5E';ctx.globalAlpha=(1-d/118)*.16;ctx.stroke();}}
+  for(const{x,y,p}of pts){
+   ctx.beginPath();ctx.arc(x,y,.8+p.z*2.4,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.2+p.z*.55;ctx.fill();
    ctx.beginPath();ctx.arc(x,y,5+p.z*9,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.035;ctx.fill();}
   ctx.globalAlpha=1;})();}
 // Typing console

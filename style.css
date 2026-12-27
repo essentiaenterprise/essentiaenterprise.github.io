@@ -206,3 +206,16 @@ body.pg-index .stats .stat{border-top:4px solid var(--champ)}
 @media(max-width:1000px){.galGrid,.prinGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.galGrid,.prinGrid,.faqGrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.prin:before{animation:none}}
+
+/* consistent AI visual system */
+.aiSvg{width:100%;height:auto;display:block}
+.aiLabel{font:800 15px "Space Grotesk",sans-serif;letter-spacing:.18em;fill:#0C1A2C}
+.aiMini{font:800 12px "Space Grotesk",sans-serif;letter-spacing:.16em;fill:#243F5E}
+.aiMini.light{fill:#fff}.aiBig{font:800 58px Manrope,sans-serif;fill:#fff}.aiBig.small{font-size:25px}
+.aiCode{font:700 19px "Space Grotesk",monospace}
+.packet{animation:packetMove 2.8s ease-in-out infinite alternate}
+@keyframes packetMove{to{transform:translateX(18px);opacity:.72}}
+.caret{animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.tile,.viz{--ai-frame:1}
+@media(prefers-reduced-motion:reduce){.packet,.caret{animation:none}}
