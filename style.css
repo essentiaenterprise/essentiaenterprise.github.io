@@ -93,3 +93,19 @@ svg.aiSvg,svg.orgSvg,.tile svg,.card svg,article svg,.richArts svg,.fillGrid svg
 .orgPulse{animation:pulse 2.6s ease-in-out infinite}
 @media(max-width:1000px){.galGrid,.prinGrid,.faqGrid,.richGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.galGrid,.prinGrid,.faqGrid,.richGrid{grid-template-columns:1fr}}
+
+/* BALANCED WIDTH — content fills the page, no empty side (Badr 2026-12-27) */
+.wrap{max-width:1280px}
+.richGrid{display:block}
+.richArts{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.richArts article{height:100%}
+.faqGrid{grid-template-columns:repeat(2,1fr)}
+.bento{grid-template-columns:repeat(3,1fr)}
+.steps{grid-template-columns:repeat(4,1fr)}
+.sitemap{grid-template-columns:repeat(7,1fr)}
+.secHead{grid-template-columns:minmax(0,1fr) 200px}
+.secHead p{max-width:920px}
+.card,.tile,.prin,.faq{height:100%}
+@media(max-width:1000px){.richArts,.bento,.steps{grid-template-columns:repeat(2,1fr)}.sitemap{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.richArts,.bento,.steps,.faqGrid{grid-template-columns:1fr}.sitemap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.secHead{grid-template-columns:1fr}}
