@@ -44,3 +44,48 @@ if(matchMedia('(pointer:fine)').matches){$$('.btn').forEach(b=>{b.addEventListen
  $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
   c.style.transform=`perspective(900px) rotateX(${-(e.clientY-r.top)/r.height*4+2}deg) rotateY(${(e.clientX-r.left)/r.width*4-2}deg) translateY(-6px)`}));
  $$('.card').forEach(c=>c.addEventListener('pointerleave',()=>c.style.transform=''));}
+
+// ===== dynamism layer =====
+document.body.classList.add('js');
+addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>40);
+ const t=document.getElementById('toTop');if(t)t.classList.toggle('show',scrollY>700)},{passive:true});
+const toTop=document.createElement('button');toTop.id='toTop';toTop.textContent='↑';toTop.setAttribute('aria-label','Back to top');
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(toTop);
+// spotlight tracking on cards/tiles
+$$('.card,.prin,.tile').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+ el.style.setProperty('--px',((e.clientX-r.left)/r.width*100)+'%');
+ el.style.setProperty('--py',((e.clientY-r.top)/r.height*100)+'%')},{passive:true}));
+// FAQ accordion
+$$('.faq').forEach((f,i)=>{if(i===0)f.classList.add('open');
+ f.addEventListener('click',()=>{const was=f.classList.contains('open');
+  $$('.faq.open').forEach(o=>o.classList.remove('open'));if(!was)f.classList.add('open')})});
+// gentle parallax on hero core + word
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  const c=$('.coreWrap');if(c)c.style.transform=`translate(${x*14}px,${y*10}px)`;
+  const w=$('.heroWord');if(w)w.style.transform=`translate(${x*-18}px,${y*-8}px)`},{passive:true});}
+// section entrance: stagger children of grids
+$$('.bento,.prinGrid,.faqGrid,.galGrid,.articles,.stats').forEach(g=>{
+ [...g.children].forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=(i%6)*80+'ms';io.observe(c)})});
+
+// hover/tap on any animation -> neat writing about it
+$$('.viz,.tile').forEach(el=>{
+ const svg=el.querySelector('svg');if(!svg)return;
+ const title=(svg.getAttribute('aria-label')||'Essentia Intelligence').replace(/ animated artwork$/,'');
+ const head=el.querySelector('h3')?.textContent.trim();
+ const para=el.querySelector('p')?.textContent.trim();
+ const tag=el.querySelector('.tag')?.textContent.trim();
+ const desc=para||tag||'A living visual of intelligence in motion — data, models and human judgment working as one system.';
+ const note=document.createElement('div');note.className='animNote';
+ note.innerHTML='<b></b><span></span>';
+ note.querySelector('b').textContent=head&&head!==title?title+' — '+head:title;
+ note.querySelector('span').textContent=desc.length>180?desc.slice(0,177)+'…':desc;
+ const hint=document.createElement('i');hint.className='animHint';hint.textContent='HOVER · TAP';
+ el.append(hint,note);el.tabIndex=0;el.setAttribute('role','button');
+ el.setAttribute('aria-label',title+': '+desc);
+ el.addEventListener('click',e=>{const was=el.classList.contains('showNote');
+  $$('.showNote').forEach(o=>o.classList.remove('showNote'));
+  if(!was)el.classList.add('showNote')});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.viz,.tile'))
+ $$('.showNote').forEach(o=>o.classList.remove('showNote'))});
