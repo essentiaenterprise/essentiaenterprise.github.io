@@ -8,7 +8,7 @@ if(gate){ if(sessionStorage.getItem('essentia-entered')){gate.remove()} else {do
  const tryOpen=()=>{const v=(inp.value||'').trim().toUpperCase(); if(!v||v==='ESSENCE'||v==='ENTER'){open()} else {inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');$('#gateHint').textContent='Hint: the word is ESSENCE — or simply press Enter.'}};
  btn.onclick=tryOpen; inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
  addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('locked')&&document.activeElement!==inp)open()});
- setTimeout(()=>inp.focus(),400);
+ setTimeout(()=>inp.focus({preventScroll:true}),400);
  /* typing code */
  const lines=['const essence = await Essentia.boot();','agents.deploy({ goal: "intelligence" });','return essence.withHumanJudgment();'];
  let li=0,ci=0;const el=$('#gateTyped');
