@@ -95,9 +95,6 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* renewal1: staggered reveals (no cursor tracking anywhere) */
 (function(){var groups={};$$('.reveal').forEach(function(el){var p=el.parentElement;var k=p?(p.className||p.tagName):'x';groups[k]=(groups[k]||0)+1;el.style.transitionDelay=Math.min((groups[k]-1)%6,5)*70+'ms'})})();
 
-/* deck1 menu */
-(function(){var m=$('#megaMenu');if(!m)return;var open=function(){m.classList.add('open');document.body.classList.add('locked')};var close=function(){m.classList.remove('open');if(!$('#gate'))document.body.classList.remove('locked')};$('#menuBtn')?.addEventListener('click',open);$('#menuClose')?.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
-
 /* fantastic1: counter + scramble word */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var num=$('#fxNum'),bar=$('#fxBarFill'),word=$('#fxWord');

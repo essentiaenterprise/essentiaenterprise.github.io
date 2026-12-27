@@ -669,47 +669,6 @@ footer::after{animation:renewFooterGlow 18s ease-in-out infinite alternate!impor
 .orbitStage{height:clamp(225px,32vh,285px)}.orbitVortex{width:min(192px,48vw)}#gate.orbitGate h2{font-size:clamp(40px,5vw,64px);margin:11px 0 11px}.orbitConsole{margin-top:19px}.orbitShell{padding-top:18px}
 @media(max-width:900px){.orbitStage{height:208px}.orbitVortex{width:min(148px,42vw)}#gate.orbitGate h2{font-size:40px}.orbitConsole{margin-top:15px}}
 
-/* ===== deck1: radical control-deck UX — new presentation, entry, menu, buttons ===== */
-body{background:linear-gradient(90deg,rgba(12,26,44,.055) 1px,transparent 1px),linear-gradient(180deg,#F5F7FA,#fff 46%,#F5F7FA);background-size:72px 100%,100% 100%}
-header{top:0;max-width:none;margin:0;padding:0 22px;height:72px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:rgba(245,247,250,.94);box-shadow:none;gap:28px}
-header.scrolled{height:60px;box-shadow:0 10px 30px rgba(12,26,44,.08)}
-.deckCrumb{display:flex;gap:12px;align-items:center;margin-left:auto;font-family:'Space Grotesk';letter-spacing:.18em;font-size:11px;color:#6b7d90}.deckCrumb b{color:var(--wine);font-size:13px}
-.menuBtn{margin-left:8px;display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:0;padding:13px 18px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,14px 100%);cursor:pointer;font-weight:800;letter-spacing:.16em}.menuBtn span{display:block;width:18px;height:2px;background:var(--champ)}.menuBtn em{font-style:normal;margin-left:5px}.menuBtn:hover{background:var(--wine)}
-.cmdBtn{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
-.megaMenu{position:fixed;inset:0;z-index:180;background:linear-gradient(135deg,var(--ink) 0 62%,var(--wine) 160%);color:#fff;padding:28px clamp(22px,6vw,84px);transform:translateY(-102%);transition:transform .65s cubic-bezier(.76,0,.24,1);overflow:auto}
-.megaMenu.open{transform:none}.menuClose{position:absolute;top:22px;right:28px;background:transparent;color:var(--champ);border:1px solid rgba(231,200,139,.5);padding:11px 16px;letter-spacing:.16em;cursor:pointer}
-.megaHead small{color:var(--champ);letter-spacing:.34em}.megaHead h2{font-size:clamp(42px,7vw,88px);line-height:.95;margin:18px 0 34px}.megaHead em{color:var(--gold);font-style:normal}
-.megaLinks{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(255,255,255,.22)}
-.megaLinks a{display:flex;align-items:center;gap:20px;padding:20px 8px;border-bottom:1px solid rgba(255,255,255,.18);font-size:clamp(25px,4vw,46px);font-weight:800;transition:.25s}.megaLinks a small{font-size:12px;color:var(--champ);font-family:'Space Grotesk'}.megaLinks a b{margin-left:auto;color:var(--gold)}.megaLinks a:hover,.megaLinks a.on{background:rgba(231,200,139,.12);padding-left:22px;color:var(--champ)}
-.megaFoot{display:flex;justify-content:space-between;margin-top:28px;color:#b9c7d6;letter-spacing:.24em;font-size:10px}
-.btn,#enterBtn{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,16px 100%);padding:16px 30px;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
-.btn.primary{background:var(--wine);box-shadow:8px 8px 0 var(--champ)}.btn.ghost{background:transparent;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--silver)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:12px 12px 0 var(--gold)}
-.hero{padding-top:54px}.heroGrid{grid-template-columns:.92fr 1.08fr;align-items:end}.hero h1{font-size:clamp(58px,8vw,112px);line-height:.88;letter-spacing:-.045em}.coreWrap{border-left:2px solid var(--ink);background:linear-gradient(160deg,rgba(231,200,139,.28),rgba(255,255,255,.2) 55%,rgba(94,35,38,.10))}
-.card,.chan,.prin,.faq details{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
-.secHead{border-top:3px solid var(--ink);padding-top:22px}.num{background:var(--ink);color:var(--champ);padding:7px 10px;display:inline-block}
-#gate.deckGate{padding:0;background:#F5F7FA;color:var(--ink);display:flex;flex-direction:column;overflow:auto}
-.deckTop{display:flex;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:2px solid var(--ink);font-family:'Space Grotesk';font-size:11px;letter-spacing:.22em}.deckStatus i{display:inline-block;width:8px;height:8px;background:var(--wine);border-radius:50%;margin-right:8px;animation:pulse 1.6s infinite}
-.deckGrid{flex:1;display:grid;grid-template-columns:1.15fr .85fr 1fr;min-height:0}
-.deckGrid>section{padding:clamp(24px,4vw,54px);border-right:1px solid rgba(12,26,44,.22);display:flex;flex-direction:column;justify-content:center}
-.deckGrid small{letter-spacing:.3em;color:var(--wine);font-weight:800}.deckTitle h2{font-size:clamp(54px,7.5vw,116px);line-height:.86;letter-spacing:-.05em;margin:24px 0;color:var(--ink);background:none;-webkit-background-clip:initial}.deckTitle h2 em{color:var(--gold);font-style:normal}.deckTitle p{font-size:20px;line-height:1.5;color:#43566b}
-.deckVortex{position:relative;align-items:center;background:radial-gradient(circle at 50% 45%,rgba(231,200,139,.55),transparent 42%),linear-gradient(180deg,#fff,#E8EDF3)}
-.deckLogo{width:min(300px,72%);aspect-ratio:1;background:var(--logo) center/contain no-repeat;animation:spinSlow 42s linear infinite}
-.deckVortex span{position:absolute;font-family:'Space Grotesk';font-size:10px;letter-spacing:.24em;background:var(--ink);color:var(--champ);padding:7px 10px}.deckVortex span:nth-of-type(1){top:16%;left:12%}.deckVortex span:nth-of-type(2){right:8%;top:48%}.deckVortex span:nth-of-type(3){left:14%;bottom:14%;background:var(--wine);color:#fff}
-.deckTerm{margin:26px 0;background:var(--ink);color:#EEF3F8;padding:24px;font-family:'Space Grotesk';line-height:2;box-shadow:12px 12px 0 var(--champ);overflow:hidden;white-space:nowrap}.deckTerm em{color:var(--champ);font-style:normal}
-.deckFields{display:grid;gap:0}.deckFields span{padding:12px 2px;border-top:1px solid rgba(12,26,44,.2);font-weight:800;letter-spacing:.08em;font-size:12px}
-.deckEntry{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:20px 24px;background:var(--ink);color:#fff}
-.deckEntry label{letter-spacing:.24em;font-size:11px;color:var(--champ)}#gate .deckEntry input{width:100%;border-radius:0;background:transparent;border:0;border-bottom:2px solid var(--champ);color:#fff;text-align:left;padding:14px 4px;letter-spacing:.3em}
-#enterBtn{background:var(--gold);color:var(--ink);border:0;display:flex;gap:34px;align-items:center;cursor:pointer}#enterBtn:hover{background:var(--champ)}
-.deckEntry .hint{grid-column:2;color:#b9c7d6;margin:0}
-@media(max-width:900px){header{padding:0 14px;height:64px}.deckCrumb{display:none}.menuBtn{margin-left:auto;padding:12px 16px}.megaLinks{grid-template-columns:1fr}.megaLinks a{font-size:30px;padding:16px 4px}.heroGrid{grid-template-columns:1fr}.coreWrap{border-left:0;border-top:2px solid var(--ink)}
-.deckGrid{grid-template-columns:1fr}.deckGrid>section{border-right:0;border-bottom:1px solid rgba(12,26,44,.22);padding:26px 20px}.deckTitle h2{font-size:58px}.deckVortex{min-height:300px}.deckLogo{width:210px}.deckEntry{grid-template-columns:1fr;padding:18px 20px 24px}.deckEntry .hint{grid-column:1}#enterBtn{justify-content:space-between;width:100%}.deckTop span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){.deckLogo,.megaMenu{animation:none;transition:none}}
-#gate.deckGate{align-items:stretch;justify-content:flex-start;width:100%}
-.deckTop,.deckGrid,.deckEntry{width:100%;box-sizing:border-box}
-header{flex-wrap:nowrap}.brand{flex:none}
-@media(max-width:900px){.cmdBtn{display:none}.btn.ghost{box-shadow:none}.actions{gap:10px}.btn{padding:15px 22px}}
-
 /* ===== fantastic1 intro: counter becomes the word ===== */
 #gate.fxGate{position:fixed;inset:0;z-index:200;overflow:hidden;padding:0;display:block;color:#0C1A2C;background:transparent;transition:none}
 #gate.fxGate .fxStrips{position:absolute;inset:0;display:flex}
@@ -763,8 +722,3 @@ header{flex-wrap:nowrap}.brand{flex:none}
 @keyframes fxRise{from{opacity:0;transform:translateY(22px)}}
 @media(max-width:640px){#gate.fxGate .fxCount{display:none}#gate.fxGate .fxTop span:last-child{display:none}#gate.fxGate .fxVortex{width:118px}#gate.fxGate .fxFields{display:none}}
 @media(prefers-reduced-motion:reduce){#gate.fxGate *{animation-duration:.01s!important;transition-duration:.01s!important}}
-#gate.fxGate #enterBtn{clip-path:none;border-radius:999px}
-#gate.fxGate .fxStrips i{background:linear-gradient(180deg,#FDF9F0,#F7F0DE 55%,#F2E7CC)}
-#gate.fxGate .fxStrips i:nth-child(2),#gate.fxGate .fxStrips i:nth-child(4){background:linear-gradient(180deg,#FBF5E6,#F4EBD4 55%,#EEE0BE)}
-#gate.fxGate .fxCount span{font-size:clamp(44px,7vw,72px)}
-@media(max-height:820px){#gate.fxGate .fxFields{display:none}}
