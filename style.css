@@ -382,3 +382,61 @@ nav.main a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .card:hover,.tile:hover,.prin:hover,.art:hover,.chan:hover{--lift:-4px}
 @media(max-width:900px){#cursorHalo{display:none}header .brand .logo canvas{inset:-5px;width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){#sitePoints,#cursorHalo{display:none}nav.main,nav.main a.on,.core .logo,.chip{animation:none!important}.coreWrap{transition:none;transform:none}}
+
+/* ===== mobile2: complete mobile repair (Badr screenshot 27 Dec) ===== */
+@media(max-width:900px){
+ html,body{overflow-x:clip;max-width:100%}
+ body{font-size:15px}
+ header{top:8px;margin:8px 10px 0;padding:10px;gap:8px;border-radius:22px;flex-wrap:wrap;max-width:none}
+ .brand{gap:8px;min-width:0}
+ header .brand .logo{width:38px;height:38px}
+ header .brand .logo canvas{inset:-5px;width:48px;height:48px}
+ .brand b{font-size:15px;letter-spacing:.16em}
+ .brand small{font-size:8px;letter-spacing:.3em}
+ .cmdBtn{margin-left:auto;padding:7px 11px;font-size:12px}
+ nav.main{order:3;flex:1 1 100%;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:4px}
+ nav.main::-webkit-scrollbar{display:none}
+ nav.main a{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;padding:8px 12px;font-size:13.5px}
+ .wrap{padding:0 18px}
+ .hero{padding:34px 0 36px}
+ .heroGrid{gap:10px}
+ h1{font-size:clamp(38px,11vw,48px);line-height:1.04}
+ h2{font-size:clamp(26px,7.5vw,34px);line-height:1.15}
+ .eyebrow{font-size:10.5px;letter-spacing:.14em;line-height:1.6;display:block}
+ .lead{font-size:16.5px;line-height:1.65}
+ .actions{gap:10px;margin:20px 0}
+ .btn{padding:12px 18px;font-size:14.5px;text-align:center}
+ .code{font-size:12.5px;padding:14px;overflow-wrap:anywhere;word-break:break-word;line-height:1.7;max-width:100%}
+ .coreWrap{height:270px;margin-top:6px}
+ .core{width:170px;height:170px}
+ .ring.r1{width:215px;height:215px}.ring.r2{width:255px;height:255px}
+ .chip{font-size:10px;padding:6px 9px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .stat{padding:14px}.stat b{font-size:24px}
+ section.blk,.blk{padding:34px 0}
+ .blk.dark{margin:10px;border-radius:24px}
+ .galGrid,.prinGrid,.faqGrid,.richGrid,.richArts,.bento,.steps{grid-template-columns:1fr!important;gap:12px}
+ .sitemapGrid{grid-template-columns:repeat(2,1fr)!important}
+ .foot{grid-template-columns:1fr!important;gap:22px}
+ .footCta{flex-direction:column;align-items:flex-start;gap:16px}
+ footer{padding:0 18px 20px}
+ .footWord{font-size:12.5vw}
+ img,svg,canvas,video{max-width:100%}
+ .card,.tile,.prin,.art,.chan,.faq{padding:16px}
+ table{display:block;overflow-x:auto;max-width:100%}
+ #gate{padding:18px 14px;overflow-y:auto}
+ #gate .uLogo{width:118px;height:118px}
+ #gate h2{font-size:38px}
+ .gcode{font-size:11.5px;overflow-wrap:anywhere;word-break:break-word}
+ #gate .prompt{flex-direction:column;align-items:stretch}
+ #gate input,#enterBtn{width:100%;max-width:100%}
+ .codeTip{width:min(300px,88vw)}
+ .pbox{width:min(92vw,560px)}
+ .marquee{overflow:hidden;max-width:100%}
+}
+@media(max-width:380px){
+ h1{font-size:36px}
+ .actions .btn{flex:1 1 auto}
+ .brand b{font-size:14px}
+ .wrap{padding:0 16px}
+}

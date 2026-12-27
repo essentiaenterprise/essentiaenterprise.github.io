@@ -168,3 +168,7 @@ if(finePointer&&!reducedMotion){
    c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*4)+'deg')},{passive:true});
   c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
 }
+
+/* mobile2: keep active nav item visible in scrollable header */
+(function(){var nav=document.querySelector('nav.main'),on=nav&&nav.querySelector('a.on');
+ if(nav&&on&&innerWidth<=900){requestAnimationFrame(function(){nav.scrollLeft=Math.max(0,on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2)})}})();
