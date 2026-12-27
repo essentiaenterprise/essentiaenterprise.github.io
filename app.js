@@ -90,3 +90,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* mobile2: keep active nav item visible in scrollable header */
 (function(){var nav=document.querySelector('nav.main'),on=nav&&nav.querySelector('a.on');
  if(nav&&on&&innerWidth<=900){requestAnimationFrame(function(){nav.scrollLeft=Math.max(0,on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2)})}})();
+
+
+/* renewal1: staggered reveals (no cursor tracking anywhere) */
+(function(){var groups={};$$('.reveal').forEach(function(el){var p=el.parentElement;var k=p?(p.className||p.tagName):'x';groups[k]=(groups[k]||0)+1;el.style.transitionDelay=Math.min((groups[k]-1)%6,5)*70+'ms'})})();
