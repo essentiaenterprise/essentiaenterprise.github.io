@@ -324,3 +324,82 @@ border-radius:50%;filter:blur(6px)}
 .galGrid .tile:nth-child(even):before{right:-10px}
 .viz:before{inset:auto;top:50%;left:50%;width:360px;height:360px;transform:translate(-50%,-50%)}
 @media(max-width:760px){.tile:before{top:120px;left:50%!important;right:auto!important;width:280px;height:280px;transform:translateX(-50%)}}
+
+/* ===== Tight compact layout + intro page (2026-12-27) =====
+   Badr: sections were taking huge space. Everything denser:
+   smaller cards/graphics, tighter type and spacing. */
+section,.rich,.fill{padding-block:clamp(30px,3.4vw,48px)!important}
+section{padding-inline:clamp(18px,3vw,56px)}
+.secHead{margin-bottom:18px!important;gap:14px}
+.secHead h2,section h2{font-size:clamp(28px,3vw,44px)!important;line-height:1.06}
+.lead{font-size:16px;line-height:1.6}
+.hero{padding-top:118px!important;padding-bottom:44px!important;min-height:auto!important}
+.hero h1{font-size:clamp(44px,5.4vw,84px)!important}
+.coreWrap{max-width:400px!important}
+.console{margin-top:20px!important;padding:12px 16px!important}
+.marquee{padding:12px 0!important}
+.bento{gap:14px!important}
+.card{padding:20px!important;border-radius:20px!important}
+.card h3{font-size:21px!important;margin:8px 0}
+.card p,.prose p{font-size:14.5px;line-height:1.62}
+.stats{gap:12px!important}.stat{padding:16px!important}
+.quoteBand{padding:26px!important;border-radius:22px!important}
+.richGrid,.richGrid.flip{gap:clamp(18px,2.6vw,36px)!important;margin-block:16px!important;align-items:center}
+.viz{position:relative!important;top:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.viz svg,.viz .orgSvg{max-width:210px!important}
+.richArts{gap:10px!important}
+.richArts article{padding:16px 18px!important;border-radius:16px!important}
+.richArts h3{font-size:20px!important;margin:4px 0 8px!important}
+.richArts p{font-size:14.5px!important;line-height:1.62!important;margin-bottom:8px!important}
+.galGrid{gap:26px!important;margin-block:22px!important;max-width:980px}
+.galGrid .tile{column-gap:26px!important;width:min(860px,100%)}
+.galGrid .tile:nth-child(odd){grid-template-columns:minmax(0,220px) minmax(0,1fr)!important}
+.galGrid .tile:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,220px)!important}
+.galGrid .tile svg{max-width:200px!important}
+.galGrid .tile h3{font-size:19px!important;margin:4px 0 6px!important}
+.galGrid .tile p{font-size:14px!important;line-height:1.6!important}
+.prinGrid,.faqGrid{gap:12px!important}
+.prin,.faq{padding:16px 18px!important;border-radius:16px!important}
+.prin h3,.faq h3{font-size:18px!important;margin:6px 0}
+.prin p,.faq p{font-size:14px;line-height:1.6}
+.articles{gap:14px!important}
+.step{padding:16px!important}
+.footCta{padding:36px 0 24px!important}
+footer{padding-top:36px!important}
+.sitemapGrid{gap:10px!important}
+.btn{padding:11px 20px!important}
+/* intro overlay: richer, with tagline + loading bar */
+.intro .box .tagline{letter-spacing:.08em;text-transform:none;font-size:14px;color:#c3d2e2;margin-top:14px}
+.intro .bar{display:block;width:180px;height:3px;margin:20px auto 0;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.intro .bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--champ));animation:introBar 1.3s ease-in-out infinite}
+@keyframes introBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.intro .box .logo{animation:orgBreathe 3.2s ease-in-out infinite alternate}
+/* dedicated intro page */
+.introPage{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 22px 60px;position:relative;overflow:hidden;
+background:radial-gradient(900px 560px at 50% -10%,rgba(231,200,139,.35),transparent 60%),radial-gradient(700px 500px at 85% 110%,rgba(94,35,38,.16),transparent 60%),linear-gradient(160deg,#081423,var(--ink) 55%,var(--petrol));color:#fff}
+.introPage .logoBig{width:clamp(150px,22vw,230px);height:clamp(150px,22vw,230px);margin:auto;display:block;animation:orgBreathe 4s ease-in-out infinite alternate;filter:drop-shadow(0 24px 50px rgba(0,0,0,.45))}
+.introPage h1{font-family:Manrope;font-size:clamp(40px,6vw,76px);letter-spacing:.14em;margin:26px 0 4px}
+.introPage .sub{letter-spacing:.55em;color:var(--champ);font-weight:700;font-size:14px}
+.introPage .line{max-width:640px;margin:22px auto 0;color:#c3d2e2;font-size:17px;line-height:1.7}
+.introPage .actions{justify-content:center;margin-top:30px}
+.introPage .pillars{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.introPage .pillars span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.18em;font-weight:700}
+.introPage .orbit{position:absolute;inset:50% auto auto 50%;width:min(78vmin,640px);height:min(78vmin,640px);transform:translate(-50%,-58%);border:1px solid rgba(231,200,139,.25);border-radius:50%;animation:orgOrbit 40s linear infinite;pointer-events:none}
+.introPage .orbit:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--champ);box-shadow:0 0 18px var(--champ)}
+@media(max-width:760px){
+ section,.rich,.fill{padding-block:30px!important}
+ .hero{padding-top:104px!important}
+ .coreWrap{max-width:280px!important}
+ .viz svg,.viz .orgSvg{max-width:170px!important}
+ .galGrid{gap:22px!important}
+ .galGrid .tile svg{max-width:170px!important}
+ .richArts article,.card,.prin,.faq{padding:15px!important}
+}
+/* tighter v2: rich articles in 3 columns, graphic small on top */
+.richGrid,.richGrid.flip{grid-template-columns:1fr!important;gap:14px!important}
+.richGrid .viz{order:-1!important}
+.viz svg,.viz .orgSvg{max-width:180px!important}
+.richArts{grid-template-columns:repeat(3,1fr)!important;display:grid!important}
+@media(max-width:980px){.richArts{grid-template-columns:1fr!important}}
+.viz{display:flex!important;flex-direction:column;align-items:center;gap:6px}
+.viz .tag{text-align:center}
