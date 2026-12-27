@@ -351,3 +351,34 @@ footer .foot a{padding:4px 0;font-size:14px}
 @media(max-width:900px){header{border-radius:26px;padding:10px 14px}nav.main{order:3;width:100%;overflow-x:auto}.footCta{padding:28px 0 20px!important}}
 @media(max-width:560px){#gate .uLogo{width:132px;height:132px}.copy{justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){header .brand .logo,footer .brand .logo,.rightsLogo,.core .logo,#gate .uLogo,header .brand b,footer .brand b,.footWord{animation:none!important}}
+
+/* ===== points1: living points background, particle header logo, cursor life ===== */
+#sitePoints{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.62}
+main,footer{position:relative;z-index:1}
+#cursorHalo{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:3;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(231,200,139,.20),rgba(200,162,106,.08) 38%,transparent 68%);mix-blend-mode:multiply;will-change:transform}
+#cursorHalo.on{opacity:1}#cursorHalo.hot{background:radial-gradient(circle,rgba(231,200,139,.30),rgba(94,35,38,.10) 42%,transparent 70%)}
+/* header logo formed from points (canvas injected by app.js) */
+header .brand .logo{position:relative;background:none!important;animation:none;overflow:visible;flex:none}
+header .brand .logo canvas{position:absolute;inset:-7px;width:58px;height:58px;pointer-events:none}
+header .brand:hover .logo canvas{filter:drop-shadow(0 4px 10px rgba(200,162,106,.55))}
+/* nicer animated section buttons */
+nav.main{gap:3px;padding:5px;background:linear-gradient(120deg,rgba(12,26,44,.055),rgba(200,162,106,.10),rgba(94,35,38,.055));background-size:220% 100%;animation:navFlow 9s ease-in-out infinite alternate;border-color:rgba(200,162,106,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+@keyframes navFlow{to{background-position:100% 0}}
+nav.main a{padding:8px 14px;font-weight:700;letter-spacing:.01em;transform:translate(var(--tx,0),var(--ty,0));transition:transform .25s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s}
+nav.main a::before{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),rgba(231,200,139,.55),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+nav.main a:hover::before,nav.main a:focus-visible::before{opacity:1}
+nav.main a:hover{background:rgba(255,255,255,.85);color:var(--ink);box-shadow:0 8px 20px rgba(12,26,44,.14),0 0 0 1px rgba(200,162,106,.35)}
+nav.main a.on{background:linear-gradient(120deg,var(--ink),var(--royal) 55%,var(--wine));background-size:220% 100%;animation:navFlow 7s ease-in-out infinite alternate;box-shadow:0 10px 24px rgba(12,26,44,.30),0 0 0 1px rgba(231,200,139,.35)}
+nav.main a:active{transform:translate(var(--tx,0),var(--ty,0)) scale(.96)}
+nav.main a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* hero logo clearly alive + cursor parallax on wrapper */
+.coreWrap{transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.core .logo{animation:heroVortexLife 12s ease-in-out infinite!important}
+@keyframes heroVortexLife{0%,100%{transform:rotate(0) translateY(0) scale(1)}25%{transform:rotate(10deg) translateY(-9px) scale(1.045)}50%{transform:rotate(0) translateY(-14px) scale(1.07)}75%{transform:rotate(-10deg) translateY(-6px) scale(1.03)}}
+.chip{animation:chipFloat 5.5s ease-in-out infinite}.chip.c2{animation-delay:1.2s}.chip.c3{animation-delay:2.1s}.chip.c4{animation-delay:3s}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+/* gentle card tilt (transform set by JS vars) */
+.card,.tile,.prin,.art,.chan{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0))}
+.card:hover,.tile:hover,.prin:hover,.art:hover,.chan:hover{--lift:-4px}
+@media(max-width:900px){#cursorHalo{display:none}header .brand .logo canvas{inset:-5px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){#sitePoints,#cursorHalo{display:none}nav.main,nav.main a.on,.core .logo,.chip{animation:none!important}.coreWrap{transition:none;transform:none}}
