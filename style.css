@@ -74,3 +74,22 @@ footer{background:var(--ink);color:#E8EDF3;margin-top:56px;padding:54px 0 30px;b
 @keyframes gateRise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:560px){#gate{padding:14px}#gate .gbox{padding:12px 2px}#gate .gMark{width:164px;height:164px}#gate .glogo{width:128px;height:128px}#gate .gc1{left:-8px}#gate .gc2{right:-10px}#gate .gcode{font-size:12px;padding:13px 14px}#gate .gLine{gap:9px}#gate input{width:min(240px,100%)}#enterBtn{width:min(260px,100%)}#gate .gFoot{line-height:1.9}}
 
+
+/* SMALL GRAPHICS — every artwork capped, never fills the screen (Badr 2026-12-27) */
+svg.aiSvg,svg.orgSvg,.tile svg,.card svg,article svg,.richArts svg,.fillGrid svg{width:min(220px,100%)!important;max-width:220px!important;height:auto!important;max-height:175px!important;display:block;margin:4px auto 12px}
+.viz{width:160px}.viz svg{max-width:160px;max-height:122px;margin:0 auto}
+.coreWrap{height:320px}.core{width:190px;height:190px}.ring.r1{width:260px;height:260px}.ring.r2{width:315px;height:315px}
+.tile,.card{overflow:hidden}
+@media(max-width:700px){svg.aiSvg,svg.orgSvg,.tile svg,.card svg,article svg{max-width:180px!important;max-height:145px!important}.viz{width:140px}.coreWrap{height:280px}.core{width:165px;height:165px}.ring.r1{width:225px;height:225px}.ring.r2{width:270px;height:270px}}
+
+/* COMPACT GRIDS — gallery/principles/faq/rich blocks neat, no giant cards */
+.galGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prinGrid,.faqGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.richGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.tile{padding:16px}.tile h3{font-size:17px;margin-bottom:6px}.tile p{font-size:14px;margin:0}
+.orgLabel{font-size:18px;fill:#5b6b7d;font-family:'Space Grotesk',sans-serif}
+.orgFlow{stroke-dasharray:7 9;animation:dash 3.4s linear infinite}
+.orgPulse{animation:pulse 2.6s ease-in-out infinite}
+@media(max-width:1000px){.galGrid,.prinGrid,.faqGrid,.richGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.galGrid,.prinGrid,.faqGrid,.richGrid{grid-template-columns:1fr}}
