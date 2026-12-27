@@ -43,3 +43,18 @@ function filterPal(q){$$('#palList a').forEach(a=>a.style.display=a.textContent.
 $('#cmdBtn')?.addEventListener('click',openPal);pin?.addEventListener('input',()=>filterPal(pin.value));
 pal?.addEventListener('click',e=>{if(e.target===pal)closePal()});
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()} if(e.key==='Escape')closePal()});
+
+/* motion anim1: button glow tracking + page transitions */
+$$('.btn,#enterBtn').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const veil=document.createElement('div');veil.id='pageVeil';veil.innerHTML='<i aria-hidden="true"></i>';document.body.appendChild(veil);
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+  const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||u.pathname===location.pathname&&u.hash)return;
+  e.preventDefault();veil.style.setProperty('--vx',e.clientX+'px');veil.style.setProperty('--vy',e.clientY+'px');
+  requestAnimationFrame(()=>veil.classList.add('on'));
+  setTimeout(()=>location.href=u.href,460);
+ });
+ addEventListener('pageshow',()=>veil.classList.remove('on'));
+}
