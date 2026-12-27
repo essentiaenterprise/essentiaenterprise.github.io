@@ -62,7 +62,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const S=58,dpr=Math.min(devicePixelRatio||1,2);
  const cv=document.createElement('canvas');cv.width=S*dpr;cv.height=S*dpr;cv.setAttribute('aria-hidden','true');
  host.appendChild(cv);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
- const cx=S/2,cy=S/2,COLORS=['#10243A','#4A6E96','#C8A26A','#E7C88B','#7C3034','#968A70','#94AAC2'];
+ const cx=S/2,cy=S/2,COLORS=['#1A314D','#243F5E','#C8A26A','#E7C88B','#5E2326'];
  const targets=[];
  for(let arm=0;arm<3;arm++)for(let i=0;i<42;i++){const t=i/41,a=arm*2.094+t*4.4,r=2.5+t*20;
   targets.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.92,c:COLORS[(arm+(t>.72?2:0))%COLORS.length],r:1+t*1.35})}
