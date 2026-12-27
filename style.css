@@ -759,3 +759,64 @@ footer::after{animation:renewFooterGlow 18s ease-in-out infinite alternate!impor
 .brand b{white-space:nowrap;letter-spacing:.14em}
 .footWord{white-space:nowrap}
 @media(max-width:430px){.brand b{font-size:14px;letter-spacing:.1em}}
+
+/* ===== organized1: divisions, classification, spacing hierarchy ===== */
+html{scroll-behavior:smooth}
+section.blk{padding:92px 0!important;scroll-margin-top:120px}
+section.blk.alt{background:linear-gradient(180deg,rgba(232,237,243,.55),rgba(255,255,255,0))}
+.wrap{max-width:1180px}
+.secHead{margin-bottom:40px!important;gap:36px}
+.secHead h2{font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px}
+.secHead p{max-width:68ch;line-height:1.85;font-size:17px}
+main p{line-height:1.85}
+main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
+.bento,.cards,.tiles,.prins,.faqs,.richArts,.fillGrid,.grid{gap:24px!important;align-items:start}
+.card,.tile,.prin,.faq,.chan,.art{padding:28px!important;height:auto!important}
+.richArts article,.fillGrid article{padding:28px!important;height:auto!important}
+.richArts{align-items:start!important}
+.card h3,.tile h3,.prin h3{margin:10px 0 10px;font-size:21px;line-height:1.25}
+.tag{margin-bottom:6px;display:block}
+.pageMap{padding:64px 0 8px}
+.pageMapHead{max-width:760px;margin-bottom:28px}
+.pageMapHead h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:10px 0 12px;letter-spacing:-.02em}
+.pageMapHead p{line-height:1.85;max-width:62ch}
+.mapGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mapCard{display:block;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;color:inherit;transition:.3s}
+.mapCard:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(12,26,44,.12);border-color:rgba(200,162,106,.55)}
+.mapCard span{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:#0C1A2C;color:#E7C88B;font-family:'Space Grotesk';font-weight:700;margin-bottom:14px}
+.mapCard strong{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+.mapCard small{color:var(--gold);font-family:'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.division{padding:76px 0 0;scroll-margin-top:110px}
+.divisionInner{display:grid;grid-template-columns:92px 1fr;gap:28px;align-items:start;border-top:2px solid rgba(200,162,106,.55);padding-top:34px}
+.divisionLetter{font-family:'Space Grotesk';font-weight:700;font-size:72px;line-height:.95;color:transparent;-webkit-text-stroke:1.6px #C8A26A}
+.division h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.division p{max-width:66ch;line-height:1.85;font-size:17px}
+.divisionNav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.divisionNav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;text-decoration:none;color:inherit;transition:.25s}
+.divisionNav a:hover{border-color:#C8A26A;box-shadow:0 10px 24px rgba(12,26,44,.10)}
+.ventureGroups{display:grid;gap:52px}
+.vGroupHead{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.vGroupHead>span{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#5E2326;color:#E7C88B;font-family:'Space Grotesk';font-weight:700}
+.vGroupHead h3{font-size:26px;margin:2px 0 6px;letter-spacing:-.01em}
+.vGroupHead p{margin:0;line-height:1.75;max-width:62ch}
+.vGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.skoposCard{background:linear-gradient(160deg,#0C1A2C,#1A314D 62%,#243F5E);color:#F5F7FA;border-radius:28px;padding:38px;box-shadow:0 30px 70px rgba(12,26,44,.28)}
+.skoposTop{display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:center;margin-bottom:34px}
+.skoposRadar{width:190px;height:190px}
+.skoposCard .tag{color:#E7C88B}
+.skoposCard h3{font-size:clamp(28px,3.4vw,40px);margin:8px 0 14px;letter-spacing:-.02em;color:#fff}
+.skoposLead{line-height:1.9;font-size:17px;max-width:68ch}
+.skoposLead strong{color:#E7C88B}
+.skoposBtns{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.skoposGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skoposGrid>div{background:rgba(255,255,255,.06);border:1px solid rgba(231,200,139,.28);border-radius:20px;padding:24px}
+.skoposGrid h4{margin:0 0 10px;font-size:17px;color:#E7C88B}
+.skoposGrid p{margin:0;line-height:1.85;font-size:15.5px}
+@media(max-width:1000px){.mapGrid{grid-template-columns:1fr 1fr}.skoposGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){section.blk{padding:64px 0!important}.division{padding-top:56px}.divisionInner{grid-template-columns:58px 1fr;gap:18px}.divisionLetter{font-size:46px}.skoposTop{grid-template-columns:1fr}.skoposRadar{width:150px;height:150px;margin:0 auto}.skoposCard{padding:28px 22px}}
+@media(max-width:640px){.mapGrid,.vGrid,.skoposGrid{grid-template-columns:1fr}.pageMap{padding-top:48px}.card,.tile,.prin,.faq,.chan,.art{padding:24px!important}.secHead{margin-bottom:30px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mapCard:hover{transform:none}}
+.skoposCard p{color:#E8EDF3!important}
+.skoposCard strong{color:#fff}
+.skoposLead strong{color:#E7C88B!important}
+.pageMap,.skoposCard{scroll-margin-top:140px}
