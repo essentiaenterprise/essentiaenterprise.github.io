@@ -1,100 +1,45 @@
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-addEventListener('load',()=>setTimeout(()=>$('.intro')?.classList.add('done'),sessionStorage.getItem('ess')?60:1250),sessionStorage.setItem('ess','1'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+/* gate */
+const gate=$('#gate');
+if(gate){ if(sessionStorage.getItem('essentia-entered')){gate.remove()} else {document.body.classList.add('locked');
+ const inp=$('#gateWord'),btn=$('#enterBtn');
+ const open=()=>{sessionStorage.setItem('essentia-entered','1');gate.classList.add('open');document.body.classList.remove('locked');setTimeout(()=>gate.remove(),800)};
+ const tryOpen=()=>{const v=(inp.value||'').trim().toUpperCase(); if(!v||v==='ESSENCE'||v==='ENTER'){open()} else {inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');$('#gateHint').textContent='Hint: the word is ESSENCE — or simply press Enter.'}};
+ btn.onclick=tryOpen; inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
+ addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('locked')&&document.activeElement!==inp)open()});
+ setTimeout(()=>inp.focus(),400);
+ /* typing code */
+ const lines=['const essence = await Essentia.boot();','agents.deploy({ goal: "intelligence" });','return essence.withHumanJudgment();'];
+ let li=0,ci=0;const el=$('#gateTyped');
+ (function type(){ if(!document.body.contains(el))return; const s=lines[li]; el.textContent=s.slice(0,++ci);
+   if(ci>=s.length){setTimeout(()=>{li=(li+1)%lines.length;ci=0;type()},1900)} else setTimeout(type,42)})();
+}}
+/* hero typing */
+const typed=$('#typed'); if(typed){const lines=['essentia.deploy --ai --sustainable','agents.plan("enterprise growth")','model.evaluate().withEssence()'];let li=0,ci=0;
+ (function type(){const s=lines[li];typed.textContent=s.slice(0,++ci); if(ci>=s.length)setTimeout(()=>{li=(li+1)%lines.length;ci=0;type()},2100); else setTimeout(type,48)})();}
+/* neural canvas */
+const cv=$('#neural'); if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const x=cv.getContext('2d');let W,H,pts=[],mx=.5,my=.5;
+ const size=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;pts=Array.from({length:42},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+1}))};
+ size();addEventListener('resize',size);cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+ (function draw(){x.clearRect(0,0,W,H);const cx=W/2+(mx-.5)*30,cy=H/2+(my-.5)*30;
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   const d=Math.hypot(p.x-cx,p.y-cy); if(d<W*.42){x.strokeStyle=`rgba(36,63,94,${.28*(1-d/(W*.42))})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(cx,cy);x.stroke()}
+   x.fillStyle='rgba(200,162,106,.85)';x.beginPath();x.arc(p.x,p.y,p.r*devicePixelRatio,0,7);x.fill()});
+  requestAnimationFrame(draw)})();}
+/* reveal + progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});$$('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-addEventListener('pointermove',e=>{const g=$('#glow');if(g)g.style.left=e.clientX+'px',g.style.top=e.clientY+'px';mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-let mx=0,my=0;
-// Living neural-network canvas: connected data nodes around the AI core
-const cv=$('#vortex');if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const ctx=cv.getContext('2d');let W,H,parts=[],run=true,t=0;
- const cols=['#243F5E','#C8A26A','#E7C88B','#5E2326','#1A314D'];
- function size(){const d=Math.min(devicePixelRatio||1,1.6);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  const n=W<640?90:170;parts=Array.from({length:n},(_,i)=>({a:Math.random()*6.28,r:40+Math.pow(Math.random(),.7)*Math.min(W,H)*.62,s:.0016+Math.random()*.004,z:Math.random(),c:cols[i%cols.length]}));}
- size();addEventListener('resize',size);
- new IntersectionObserver(e=>run=e[0].isIntersecting).observe(cv);
- (function draw(){requestAnimationFrame(draw);if(!run||document.hidden)return;t+=.016;ctx.clearRect(0,0,W,H);
-  const cx=W*(W<980?.5:.74)+mx*26,cy=H*.48+my*20;
-  const pts=parts.map(p=>{p.a+=p.s*(1.6-p.z);const rr=p.r+Math.sin(t*1.4+p.a*3)*10;
-   return{x:cx+Math.cos(p.a)*rr*1.25,y:cy+Math.sin(p.a)*rr*.72,p}});
-  ctx.lineWidth=1;
-  for(let i=0;i<pts.length;i+=2)for(let j=i+2;j<Math.min(i+18,pts.length);j+=2){
-   const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-   if(d<118){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-    ctx.strokeStyle='#243F5E';ctx.globalAlpha=(1-d/118)*.16;ctx.stroke();}}
-  for(const{x,y,p}of pts){
-   ctx.beginPath();ctx.arc(x,y,.8+p.z*2.4,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.2+p.z*.55;ctx.fill();
-   ctx.beginPath();ctx.arc(x,y,5+p.z*9,0,6.28);ctx.fillStyle=p.c;ctx.globalAlpha=.035;ctx.fill();}
-  ctx.globalAlpha=1;})();}
-// Typing console
-const lines=['essentia.plan("new venture")  →  roadmap in minutes','essentia.automate(workflow)  →  hours returned weekly','essentia.decide(data)  →  clarity before scale','essentia.build(future)  →  sustainable by design'];
-const ty=$('#typed');if(ty){let li=0,ci=0,del=false;(function type(){const s=lines[li];ty.textContent=s.slice(0,ci);
- if(!del&&ci<s.length)ci++;else if(!del){del=true;return setTimeout(type,1900)}else if(ci>0)ci--;else{del=false;li=(li+1)%lines.length}
- setTimeout(type,del?18:42)})();}
-// Counters
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
- const end=+e.target.dataset.count,st=performance.now();(function tick(n){const p=Math.min((n-st)/1400,1);
- e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1?e.target.dataset.suffix||'':'');if(p<1)requestAnimationFrame(tick)})(st)}),{threshold:.5});
+/* viz tap */
+$$('.viz').forEach(v=>v.addEventListener('click',e=>{const was=v.classList.contains('open');$$('.viz.open').forEach(o=>o.classList.remove('open'));if(!was)v.classList.add('open')}));
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count;let cur=0;const step=Math.max(1,Math.round(end/50));const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}e.target.textContent=cur},24)}),{threshold:.4});
 $$('[data-count]').forEach(el=>cio.observe(el));
-// Magnetic buttons + card tilt (fine pointers only)
-if(matchMedia('(pointer:fine)').matches){$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
- b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`});
- b.addEventListener('pointerleave',()=>b.style.transform='')});
- $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
-  c.style.transform=`perspective(900px) rotateX(${-(e.clientY-r.top)/r.height*4+2}deg) rotateY(${(e.clientX-r.left)/r.width*4-2}deg) translateY(-6px)`}));
- $$('.card').forEach(c=>c.addEventListener('pointerleave',()=>c.style.transform=''));}
-
-// ===== dynamism layer =====
-document.body.classList.add('js');
-addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>40);
- const t=document.getElementById('toTop');if(t)t.classList.toggle('show',scrollY>700)},{passive:true});
-const toTop=document.createElement('button');toTop.id='toTop';toTop.textContent='↑';toTop.setAttribute('aria-label','Back to top');
-toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(toTop);
-// spotlight tracking on cards/tiles
-$$('.card,.prin,.tile').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
- el.style.setProperty('--px',((e.clientX-r.left)/r.width*100)+'%');
- el.style.setProperty('--py',((e.clientY-r.top)/r.height*100)+'%')},{passive:true}));
-// FAQ accordion
-$$('.faq').forEach((f,i)=>{if(i===0)f.classList.add('open');
- f.addEventListener('click',()=>{const was=f.classList.contains('open');
-  $$('.faq.open').forEach(o=>o.classList.remove('open'));if(!was)f.classList.add('open')})});
-// gentle parallax on hero core + word
-if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  const c=$('.coreWrap');if(c)c.style.transform=`translate(${x*14}px,${y*10}px)`;
-  const w=$('.heroWord');if(w)w.style.transform=`translate(${x*-18}px,${y*-8}px)`},{passive:true});}
-// section entrance: stagger children of grids
-$$('.bento,.prinGrid,.faqGrid,.galGrid,.articles,.stats').forEach(g=>{
- [...g.children].forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=(i%6)*80+'ms';io.observe(c)})});
-
-// hover/tap on any animation -> elegant code-window explanation
-const escCode=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const camelCode=t=>{const w=t.replace(/[^a-zA-Z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,4);
- return w.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x[0].toLowerCase()+x.slice(1)).join('')||'essentiaVisual'};
-$$('.viz,.tile').forEach(el=>{
- const svg=el.querySelector('svg');if(!svg)return;
- const title=(svg.getAttribute('aria-label')||'Essentia Intelligence').replace(/ animated artwork$/,'');
- const head=el.querySelector('h3')?.textContent.trim();
- const para=el.querySelector('p')?.textContent.trim();
- const tag=el.querySelector('.tag')?.textContent.trim();
- const desc=(para||tag||'A living visual of intelligence in motion — data, models and human judgment working as one system.').replace(/\s+/g,' ');
- const short=desc.length>118?desc.slice(0,115).trim()+'…':desc;
- const name=camelCode(title), file=name+'.ai';
- const note=document.createElement('div');note.className='animNote';note.setAttribute('aria-hidden','true');
- note.innerHTML=`<div class="codeBar"><i></i><b>${escCode(file)}</b><em>essentia · ai</em></div>
- <div class="codeBody">
-  <div class="ln"><span class="no">1</span><span><span class="kw">const</span> <span class="fn">${escCode(name)}</span> = <span class="fn">essentia</span>.visual({</span></div>
-  <div class="ln"><span class="no">2</span><span>&nbsp;&nbsp;title: <span class="str">"${escCode(head&&head!==title?title+' — '+head:title)}"</span>,</span></div>
-  <div class="ln"><span class="no">3</span><span>&nbsp;&nbsp;meaning: <span class="str">"${escCode(short)}"</span></span></div>
-  <div class="ln"><span class="no">4</span><span>}); <span class="cm">// hover to inspect</span><span class="cursor"></span></span></div>
- </div>`;
- const hint=document.createElement('i');hint.className='animHint';hint.textContent='INSPECT';
- el.append(hint,note);el.tabIndex=0;el.setAttribute('role','button');
- el.setAttribute('aria-label',title+': '+desc);
- el.addEventListener('click',e=>{const was=el.classList.contains('showNote');
-  $$('.showNote').forEach(o=>o.classList.remove('showNote'));
-  if(!was)el.classList.add('showNote')});
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.viz,.tile'))
- $$('.showNote').forEach(o=>o.classList.remove('showNote'))});
+/* palette */
+const pal=$('#palette'),pin=$('#palInput');
+const openPal=()=>{pal.classList.add('open');pin.value='';filterPal('');setTimeout(()=>pin.focus(),50)};
+const closePal=()=>pal.classList.remove('open');
+function filterPal(q){$$('#palList a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
+$('#cmdBtn')?.addEventListener('click',openPal);pin?.addEventListener('input',()=>filterPal(pin.value));
+pal?.addEventListener('click',e=>{if(e.target===pal)closePal()});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()} if(e.key==='Escape')closePal()});

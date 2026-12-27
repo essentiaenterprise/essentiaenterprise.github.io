@@ -1,16 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intro — Essentia Enterprise</title><meta name="description" content="Essentia Enterprise — intelligence with essence. AI-first enterprise, project management, technical development and sustainable venture building.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intro — Essentia Enterprise</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261227-codehover1"><link rel="canonical" href="https://essentiaenterprise.github.io/intro/"></head>
-<body class="pg-intro"><div id="progress"></div>
-<header><a class="brand" href="/"><span class="logo"></span><span><b>ESSENTIA</b><small>ENTERPRISE</small></span></a>
-<nav class="main" aria-label="Main navigation"><a href="/">Home</a><a href="/ai-vision/">AI Vision</a><a href="/ventures/">Ventures</a><a href="/solutions/">Solutions</a><a href="/insights/">Insights</a><a href="/essence/">Essence</a><a href="/connect/">Connect</a></nav></header>
-<main><section class="introPage"><div class="orbit"></div><div>
-<span class="logo logoBig" role="img" aria-label="Ocean vortex essence logo"></span>
-<h1>ESSENTIA</h1><div class="sub">ENTERPRISE</div>
-<p class="line">Intelligence with essence. An AI-first enterprise house for project management, technical development and sustainable venture building — established 2026.</p>
-<div class="actions"><a class="btn primary" href="/">Enter Essentia →</a><a class="btn ghost" href="/ai-vision/">AI Vision</a></div>
-<div class="pillars"><span>ARTIFICIAL INTELLIGENCE</span><span>PROJECT MANAGEMENT</span><span>TECHNICAL DEVELOPMENT</span><span>SUSTAINABLE FUTURE</span></div>
-</div></section></main>
-<script src="/app.js?v=20261227-codehover1" defer></script></body></html>
+<link rel="stylesheet" href="/style.css?v=20261227-smartgate1"></head><body><div id="gate" role="dialog" aria-label="Essentia entrance"><div class="gbox">
+<span class="logo glogo"></span><h2>ESSENTIA</h2><div class="sub">ENTERPRISE</div>
+<div class="code gcode"><div class="bar"><i></i><i></i><i></i></div><div><b>essentia@core</b> ~ <span class="kw">boot</span> --intelligence</div><div>&gt; <span id="gateTyped"></span><span class="caret"></span></div></div>
+<p style="color:#c7d4e2">Intelligence with essence. The door opens with one beautiful word.</p>
+<div class="prompt"><input id="gateWord" placeholder="TYPE ESSENCE" aria-label="Type the word ESSENCE" autocomplete="off"><button id="enterBtn">Enter with essence →</button></div>
+<div class="hint" id="gateHint">Type <b>ESSENCE</b> — or simply press Enter.</div></div></div>
+<script>sessionStorage.removeItem('essentia-entered');</script><script src="/app.js?v=20261227-smartgate1"></script>
+<script>const _o=document.querySelector('#enterBtn');</script><script>const go=()=>{sessionStorage.setItem('essentia-entered','1');location.href='/'};document.querySelector('#enterBtn').onclick=()=>{const v=document.querySelector('#gateWord').value.trim().toUpperCase();if(!v||v==='ESSENCE'||v==='ENTER')go()};document.querySelector('#gateWord').addEventListener('keydown',e=>{if(e.key==='Enter')go()});</script></body></html>
