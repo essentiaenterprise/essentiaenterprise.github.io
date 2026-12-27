@@ -254,3 +254,20 @@ text-transform:uppercase;fill:#5B7189}
 @keyframes orgBreathe{from{transform:scale(.965) rotate(-1.2deg)}to{transform:scale(1.035) rotate(1.4deg)}}
 @media(max-width:640px){.galGrid{gap:54px}.viz,.tile{padding:4px}}
 @media(prefers-reduced-motion:reduce){.orgFlow,.orgPulse,.orgOrbit,.orgGlow,.orgBreathe{animation:none}}
+
+/* Graphics spaced far apart: one per block, alternating with text, never beside/over each other */
+.galGrid{display:flex!important;flex-direction:column;gap:clamp(130px,15vw,230px);max-width:1240px;margin:clamp(70px,8vw,130px) auto}
+.galGrid .tile{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);column-gap:clamp(48px,7vw,110px);align-items:center;width:min(1080px,100%);padding:0!important}
+.galGrid .tile:nth-child(odd){align-self:flex-start}
+.galGrid .tile:nth-child(even){align-self:flex-end;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr)}
+.galGrid .tile:nth-child(even) .tag{grid-column:2;grid-row:1}
+.galGrid .tile:nth-child(even) svg{grid-column:1;grid-row:1/span 3}
+.galGrid .tile:nth-child(even) h3,.galGrid .tile:nth-child(even) p{grid-column:2}
+.galGrid .tile svg{width:100%;max-width:640px;margin:auto}
+.richGrid{margin-block:clamp(50px,7vw,110px)}
+section .viz{margin-block:clamp(36px,5vw,80px)}
+@media(max-width:760px){.galGrid{gap:120px}.galGrid .tile,.galGrid .tile:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:22px;width:100%}.galGrid .tile svg{max-width:520px}}
+.galGrid .tile:nth-child(odd) svg{grid-column:1;grid-row:1/span 3}
+.galGrid .tile:nth-child(odd) .tag,.galGrid .tile:nth-child(odd) h3,.galGrid .tile:nth-child(odd) p{grid-column:2}
+.galGrid .tile:nth-child(even) svg{grid-column:2}
+.galGrid .tile:nth-child(even) .tag,.galGrid .tile:nth-child(even) h3,.galGrid .tile:nth-child(even) p{grid-column:1}
