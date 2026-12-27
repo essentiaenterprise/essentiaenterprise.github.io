@@ -536,3 +536,31 @@ nav.main a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:430px){.riverArt{min-height:205px}.riverVortex{width:min(184px,54vw)}#gate.riverGate h2{font-size:44px}.riverWords span{font-size:8px;padding:7px 9px}}
 .riverHalo{display:none!important}
 @media(max-width:900px){.riverArt{min-height:192px}.riverVortex{width:min(178px,52vw)}#gate.riverGate h2{font-size:43px}.riverCopy p{font-size:14.5px}.riverWords{margin-top:13px}.riverCode{padding:11px 14px}.riverEntry{padding:13px 15px}}
+
+
+/* ===== calm1: elegant palette background, nothing follows the cursor ===== */
+html{background:#F6F1E7}
+body{background:linear-gradient(180deg,#FFFDF8 0%,#F8F3E9 34%,#F1F4F7 68%,#EDF1F5 100%)!important}
+body::before{inset:0!important;z-index:-2;background:
+ radial-gradient(760px 460px at 88% -6%,rgba(231,200,139,.34),transparent 64%),
+ radial-gradient(680px 440px at -8% 12%,rgba(36,63,94,.13),transparent 66%),
+ radial-gradient(620px 420px at 104% 58%,rgba(94,35,38,.085),transparent 66%),
+ radial-gradient(700px 460px at 8% 104%,rgba(200,162,106,.16),transparent 66%),
+ linear-gradient(165deg,rgba(255,255,255,.72),rgba(245,247,250,.18) 46%,rgba(232,237,243,.42))!important;
+ animation:none!important;transform:none!important;will-change:auto!important}
+body::after{inset:0!important;z-index:-1;opacity:1;background:
+ linear-gradient(112deg,transparent 0 58%,rgba(255,255,255,.34) 58.15% 66%,transparent 66.15%),
+ linear-gradient(112deg,transparent 0 78%,rgba(200,162,106,.07) 78.15% 84%,transparent 84.15%),
+ linear-gradient(180deg,rgba(255,255,255,.30),transparent 22%,transparent 78%,rgba(36,63,94,.045))!important;
+ background-size:auto!important;mask-image:none!important;-webkit-mask-image:none!important;animation:none!important;transform:none!important}
+#sitePoints,#cursorHalo,.riverDots{display:none!important}
+.hero::before,footer::after{animation:none!important}
+#gate::after{background-image:linear-gradient(112deg,transparent 0 62%,rgba(255,255,255,.38) 62.15% 70%,transparent 70.15%),radial-gradient(620px 380px at 82% 8%,rgba(231,200,139,.26),transparent 64%)!important;background-size:auto!important;animation:none!important}
+.coreWrap{transform:none!important;transition:none!important;will-change:auto!important}
+.card,.tile,.prin,.art,.chan{transform:none!important}
+.card:hover,.tile:hover,.prin:hover,.art:hover,.chan:hover{transform:none!important}
+.btn:hover,#enterBtn:hover,.cmdBtn:hover,nav.main a:hover,.sitemapGrid a:hover{transform:none!important}
+.btn::before,#enterBtn::before,nav.main a::before{opacity:0!important;background:none!important}
+nav.main a{transform:none!important}
+.brand:hover .logo{animation-duration:9s}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
