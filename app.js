@@ -68,19 +68,28 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 $$('.bento,.prinGrid,.faqGrid,.galGrid,.articles,.stats').forEach(g=>{
  [...g.children].forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=(i%6)*80+'ms';io.observe(c)})});
 
-// hover/tap on any animation -> neat writing about it
+// hover/tap on any animation -> elegant code-window explanation
+const escCode=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const camelCode=t=>{const w=t.replace(/[^a-zA-Z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,4);
+ return w.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x[0].toLowerCase()+x.slice(1)).join('')||'essentiaVisual'};
 $$('.viz,.tile').forEach(el=>{
  const svg=el.querySelector('svg');if(!svg)return;
  const title=(svg.getAttribute('aria-label')||'Essentia Intelligence').replace(/ animated artwork$/,'');
  const head=el.querySelector('h3')?.textContent.trim();
  const para=el.querySelector('p')?.textContent.trim();
  const tag=el.querySelector('.tag')?.textContent.trim();
- const desc=para||tag||'A living visual of intelligence in motion — data, models and human judgment working as one system.';
- const note=document.createElement('div');note.className='animNote';
- note.innerHTML='<b></b><span></span>';
- note.querySelector('b').textContent=head&&head!==title?title+' — '+head:title;
- note.querySelector('span').textContent=desc.length>180?desc.slice(0,177)+'…':desc;
- const hint=document.createElement('i');hint.className='animHint';hint.textContent='HOVER · TAP';
+ const desc=(para||tag||'A living visual of intelligence in motion — data, models and human judgment working as one system.').replace(/\s+/g,' ');
+ const short=desc.length>118?desc.slice(0,115).trim()+'…':desc;
+ const name=camelCode(title), file=name+'.ai';
+ const note=document.createElement('div');note.className='animNote';note.setAttribute('aria-hidden','true');
+ note.innerHTML=`<div class="codeBar"><i></i><b>${escCode(file)}</b><em>essentia · ai</em></div>
+ <div class="codeBody">
+  <div class="ln"><span class="no">1</span><span><span class="kw">const</span> <span class="fn">${escCode(name)}</span> = <span class="fn">essentia</span>.visual({</span></div>
+  <div class="ln"><span class="no">2</span><span>&nbsp;&nbsp;title: <span class="str">"${escCode(head&&head!==title?title+' — '+head:title)}"</span>,</span></div>
+  <div class="ln"><span class="no">3</span><span>&nbsp;&nbsp;meaning: <span class="str">"${escCode(short)}"</span></span></div>
+  <div class="ln"><span class="no">4</span><span>}); <span class="cm">// hover to inspect</span><span class="cursor"></span></span></div>
+ </div>`;
+ const hint=document.createElement('i');hint.className='animHint';hint.textContent='INSPECT';
  el.append(hint,note);el.tabIndex=0;el.setAttribute('role','button');
  el.setAttribute('aria-label',title+': '+desc);
  el.addEventListener('click',e=>{const was=el.classList.contains('showNote');

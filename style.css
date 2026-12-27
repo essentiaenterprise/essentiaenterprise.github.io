@@ -442,17 +442,32 @@ body.js .faq:not(.open) p{max-height:0;overflow:hidden;opacity:0;margin:0}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)!important}section,.rich,.fill{padding-block:30px!important}.secHead{margin-bottom:18px!important}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-/* hover/tap explanation on animations */
-.viz,.tile{cursor:pointer}
-.animNote{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;padding:12px 14px;border-radius:14px;
-background:rgba(8,20,35,.88);color:#eef3f8;backdrop-filter:blur(10px);border:1px solid rgba(231,200,139,.35);
-opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:.45s var(--ease);text-align:left}
-.animNote b{display:block;font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.02em;color:var(--champ,#E7C88B);margin-bottom:4px}
-.animNote span{display:block;font-size:12.5px;line-height:1.55;color:#d7e1ec}
+/* hover/tap explanation — elegant code window */
+.viz,.tile{cursor:pointer;position:relative}
+.animNote{position:absolute;left:50%;top:calc(100% + 12px);z-index:30;width:min(360px,calc(100vw - 32px));
+transform:translate(-50%,-8px) scale(.97);opacity:0;pointer-events:none;transition:.38s var(--ease);
+background:linear-gradient(165deg,#10263f,#081827 72%);border:1px solid rgba(231,200,139,.38);border-radius:16px;
+box-shadow:0 30px 70px -22px rgba(4,15,28,.75),inset 0 1px 0 rgba(255,255,255,.09);overflow:hidden;text-align:left;
+font-family:"Space Grotesk",ui-monospace,SFMono-Regular,Menlo,monospace}
+.animNote:after{content:"";position:absolute;left:50%;top:-7px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);
+background:#0a1e33;border-left:1px solid rgba(231,200,139,.38);border-top:1px solid rgba(231,200,139,.38)}
+.codeBar{display:flex;align-items:center;gap:7px;padding:10px 13px;background:rgba(255,255,255,.055);
+border-bottom:1px solid rgba(255,255,255,.09);color:#9fb4c9;font-size:11px;letter-spacing:.04em}
+.codeBar i{width:10px;height:10px;border-radius:50%;background:#5e2326;box-shadow:17px 0 #c8a26a,34px 0 #7fa6c9;margin-right:42px}
+.codeBar b{font-weight:600;color:#d9e6f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codeBar em{margin-left:auto;font-style:normal;color:#e7c88b}
+.codeBody{padding:13px 15px 15px;font-size:12.5px;line-height:1.72;color:#dbe7f3;white-space:normal;overflow-wrap:anywhere}
+.codeBody .ln{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.codeBody .no{color:#607d99;text-align:right;user-select:none}
+.codeBody .kw{color:#e7c88b}.codeBody .fn{color:#9fd0ff}.codeBody .str{color:#cfe8c8}.codeBody .cm{color:#7d97b1;font-style:italic}
+.codeBody .cursor{display:inline-block;width:7px;height:14px;margin-left:3px;vertical-align:-2px;background:#e7c88b;animation:caretBlink 1s steps(1) infinite}
 .viz:hover .animNote,.tile:hover .animNote,.viz:focus-within .animNote,.tile:focus-within .animNote,
-.viz.showNote .animNote,.tile.showNote .animNote{opacity:1;transform:none}
-.viz,.tile{position:relative}
-.animHint{position:absolute;top:8px;right:10px;z-index:4;font-size:10px;font-weight:800;letter-spacing:.16em;
-color:var(--gold,#C8A26A);opacity:.75;transition:.3s;pointer-events:none}
+.viz.showNote .animNote,.tile.showNote .animNote{opacity:1;transform:translate(-50%,0) scale(1)}
+.animHint{position:absolute;top:8px;right:10px;z-index:4;font-family:"Space Grotesk",monospace;font-size:10px;font-weight:700;letter-spacing:.14em;
+color:var(--gold,#C8A26A);opacity:.8;transition:.3s;pointer-events:none}
+.animHint:before{content:"</> "}
 .viz:hover .animHint,.tile:hover .animHint,.showNote .animHint{opacity:0}
-@media(max-width:760px){.animNote{left:6px;right:6px;bottom:6px;padding:10px 12px}}
+@media(max-width:760px){.animNote{top:calc(100% + 8px);width:min(330px,calc(100vw - 24px))}.codeBody{font-size:12px;padding:11px 12px 13px}}
+@media(prefers-reduced-motion:reduce){.animNote{transition:none}.codeBody .cursor{animation:none}}
+
+.viz:hover,.tile:hover,.viz.showNote,.tile.showNote,.viz:focus-within,.tile:focus-within{opacity:1!important;z-index:40}
