@@ -1,9 +1,6 @@
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 addEventListener('load',()=>setTimeout(()=>$('.intro')?.classList.add('done'),sessionStorage.getItem('ess')?60:1250),sessionStorage.setItem('ess','1'));
-const menu=$('.menu'),btn=$('.explore');
-btn?.addEventListener('click',()=>{menu.classList.toggle('open');btn.firstChild.textContent=menu.classList.contains('open')?'Close ':'Explore '});
-$$('.menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
@@ -35,7 +32,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
  e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1?e.target.dataset.suffix||'':'');if(p<1)requestAnimationFrame(tick)})(st)}),{threshold:.5});
 $$('[data-count]').forEach(el=>cio.observe(el));
 // Magnetic buttons + card tilt (fine pointers only)
-if(matchMedia('(pointer:fine)').matches){$$('.btn,.explore').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+if(matchMedia('(pointer:fine)').matches){$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
  b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`});
  b.addEventListener('pointerleave',()=>b.style.transform='')});
  $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
