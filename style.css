@@ -1330,3 +1330,28 @@ body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E
 .orgCard:hover .orgCardImg img{transform:scale(1.045)}
 @media (prefers-reduced-motion:reduce){.orgCardImg img{transition:none}.orgCard:hover .orgCardImg img{transform:none}}
 /* featured10-end */
+
+/* ===== logo12: Celestial Thread symbol replaces every vortex ===== */
+:root{--logo:url('/assets/celestial-thread-symbol.svg?v=20261228-logo12')}
+.logo{background:var(--logo) center/contain no-repeat!important;border-radius:0!important;animation:logo12Float 7s ease-in-out infinite!important}
+header .brand .logo{width:58px;height:40px;flex:none}
+header .brand .logo canvas{display:none!important}
+footer .brand .logo{width:76px;height:50px}
+.rightsLogo{width:46px;height:30px;display:inline-block;vertical-align:middle}
+.orgFounderMark .logo{width:190px;height:124px}
+.core .logo{width:92%;height:92%;background-size:contain!important}
+@keyframes logo12Float{0%,100%{transform:translateY(0);filter:drop-shadow(0 3px 8px rgba(200,162,106,.25))}50%{transform:translateY(-2px);filter:drop-shadow(0 6px 14px rgba(200,162,106,.5))}}
+#gate.fxGate .fxThreadSymbol{width:clamp(230px,38vh,340px);height:auto;filter:drop-shadow(0 18px 34px rgba(12,26,44,.20));animation:logo12In 1.4s cubic-bezier(.22,1,.36,1) both,logo12Float 8s ease-in-out 1.5s infinite}
+@keyframes logo12In{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.essenceArt.celestialArt{width:min(460px,38vw);aspect-ratio:auto}
+.essenceArt.celestialArt img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid rgba(200,162,106,.5);box-shadow:0 34px 80px rgba(12,26,44,.35),0 0 44px rgba(200,162,106,.28);animation:logo12Float 9s ease-in-out infinite}
+.celestialLogoFig{margin:6px 0 34px;border-radius:28px;overflow:hidden;border:1px solid rgba(200,162,106,.5);box-shadow:0 30px 70px rgba(12,26,44,.28);background:#081426}
+.celestialLogoFig img{display:block;width:100%;height:auto}
+.celestialLogoFig figcaption{padding:13px 22px;font-family:'Space Grotesk',sans-serif;letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;color:#E7C88B;background:linear-gradient(90deg,#0C1A2C,#1A314D)}
+@media(max-width:900px){.essenceArt.celestialArt{width:300px;right:-70px;opacity:.5}header .brand .logo{width:50px;height:34px}}
+@media(max-width:560px){.essenceArt.celestialArt{width:240px;right:-80px;top:30%;opacity:.42}#gate.fxGate .fxThreadSymbol{width:min(250px,72vw)}}
+@media(prefers-reduced-motion:reduce){.logo,#gate.fxGate .fxThreadSymbol,.essenceArt.celestialArt img{animation:none!important}}
+
+header .brand .logo,footer .brand .logo,.rightsLogo,.orgFounderMark .logo,.core .logo{background-image:var(--logo)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+@media(max-width:560px){.essenceArt.celestialArt{display:none!important}}
+/* logo12-end */

@@ -57,35 +57,7 @@ addEventListener('scroll',()=>hdr?.classList.toggle('scrolled',scrollY>40),{pass
 /* copyright year: 2026 now, rolls over automatically every Jan 1 */
 $$('.copyYear').forEach(el=>el.textContent=new Date().getFullYear());
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* header vortex logo formed from points: scatter -> gather into the vortex -> breathe */
-(()=>{const host=document.querySelector('header .brand .logo');if(!host)return;
- const S=58,dpr=Math.min(devicePixelRatio||1,2);
- const cv=document.createElement('canvas');cv.width=S*dpr;cv.height=S*dpr;cv.setAttribute('aria-hidden','true');
- host.appendChild(cv);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
- const cx=S/2,cy=S/2,COLORS=['#1A314D','#243F5E','#C8A26A','#E7C88B','#5E2326'];
- const targets=[];
- for(let arm=0;arm<3;arm++)for(let i=0;i<42;i++){const t=i/41,a=arm*2.094+t*4.4,r=2.5+t*20;
-  targets.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.92,c:COLORS[(arm+(t>.72?2:0))%COLORS.length],r:1+t*1.35})}
- targets.push({x:cx,y:cy,c:'#E7C88B',r:2.6});
- const pts=targets.map(t=>({...t,sx:cx+(Math.random()-.5)*54,sy:cy+(Math.random()-.5)*54,ph:Math.random()*6.28}));
- let start=performance.now();
- const ease=t=>1-Math.pow(1-t,3);
- const frame=now=>{const el=(now-start)/1000,cycle=10,ph=(el%cycle)/cycle;
-  /* 0-.32 gather, .32-.82 hold+breathe, .82-1 soft scatter */
-  let k;if(ph<.22)k=ease(ph/.22);else if(ph<.88)k=1;else k=1-ease((ph-.88)/.12)*.5;
-  const rot=reducedMotion?0:Math.sin(now/2600)*.16+(ph>.22&&ph<.88?(ph-.22)*.45:0);
-  x.clearRect(0,0,S,S);
-  for(const p of pts){
-   const tx=cx+(p.x-cx)*Math.cos(rot)-(p.y-cy)*Math.sin(rot);
-   const ty=cy+(p.x-cx)*Math.sin(rot)+(p.y-cy)*Math.cos(rot);
-   const breathe=reducedMotion?0:Math.sin(now/700+p.ph)*.7*k;
-   const px=p.sx+(tx-p.sx)*k,py=p.sy+(ty-p.sy)*k+breathe*.4;
-   x.globalAlpha=.35+.65*k;x.fillStyle=p.c;
-   x.beginPath();x.arc(px,py,p.r*(0.7+0.45*k),0,6.29);x.fill()}
-  x.globalAlpha=1;
-  if(!reducedMotion)requestAnimationFrame(frame)};
- requestAnimationFrame(frame);
-})();
+/* logo12: header symbol is the Celestial Thread λ∞ (CSS background), symbol only */
 
 /* mobile2: keep active nav item visible in scrollable header */
 (function(){var nav=document.querySelector('nav.main'),on=nav&&nav.querySelector('a.on');
@@ -378,28 +350,9 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   name.insertAdjacentElement('afterend',ent);
   var h1=hero.querySelector('h1');
   hero.insertBefore(wrap,h1);
-  /* essence artwork: ocean vortex arms around a heart of light */
-  function arm(rot,col){
-    return '<path class="eaArm" stroke="'+col+'" transform="rotate('+rot+' 200 200)" '+
-      'd="M200 200 C 236 168, 292 176, 306 224 C 318 266, 288 306, 244 308"/>';
-  }
-  var art=document.createElement('div');art.className='essenceArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<svg viewBox="0 0 400 400">'+
-    '<defs><radialGradient id="eaGlow"><stop offset="0%" stop-color="#E7C88B" stop-opacity=".85"/>'+
-    '<stop offset="45%" stop-color="#C8A26A" stop-opacity=".32"/><stop offset="100%" stop-color="#C8A26A" stop-opacity="0"/></radialGradient></defs>'+
-    '<circle cx="200" cy="200" r="150" fill="url(#eaGlow)"/>'+
-    '<g class="eaSpinR"><circle class="eaRing" cx="200" cy="200" r="168" stroke="#243F5E"/>'+
-    '<circle class="eaRing" cx="200" cy="200" r="132" stroke="#C8A26A"/></g>'+
-    '<g class="eaSpin">'+arm(0,'#0C1A2C')+arm(120,'#C8A26A')+arm(240,'#5E2326')+'</g>'+
-    '<g class="eaSpinR">'+
-      '<circle class="eaNode" cx="200" cy="32" r="5" fill="#C8A26A"/>'+
-      '<circle class="eaNode" cx="345" cy="284" r="4" fill="#243F5E" style="animation-delay:.8s"/>'+
-      '<circle class="eaNode" cx="55" cy="284" r="4.5" fill="#5E2326" style="animation-delay:1.6s"/>'+
-      '<circle class="eaNode" cx="332" cy="200" r="3.4" fill="#C8A26A" style="animation-delay:2.2s"/>'+
-    '</g>'+
-    '<circle class="eaHeart" cx="200" cy="200" r="17" fill="#E7C88B"/>'+
-    '<circle class="eaHeart" cx="200" cy="200" r="8" fill="#FFF7E2"/>'+
-    '</svg>';
+  /* logo12: Celestial Thread full logo artwork (no heart) */
+  var art=document.createElement('div');art.className='essenceArt celestialArt';art.setAttribute('aria-hidden','true');
+  art.innerHTML='<img src="/assets/celestial-thread-logo.svg?v=20261228-logo12" alt="" width="1600" height="472">';
   hero.appendChild(art);
 })();
 /* hero7-end */
@@ -457,7 +410,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    node(92,200,13,ROY)+node(308,200,13,WINE,.9)+
    '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#FFF7E2"/>'+
    node(200,84,6,GOLD,.5)+node(200,316,6,ROY,1.4)+'</g>',
- /* Intro page hero: gate vortex miniature with code brackets */
+ /* Intro page hero: Celestial Thread symbol with code brackets */
  '/intro/':'<g class="phSpin">'+ring(150,GOLD)+'</g>'+
    '<path d="M128 128 L76 200 L128 272 M272 128 L324 200 L272 272" fill="none" stroke="'+ROY+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
    '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
