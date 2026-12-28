@@ -820,3 +820,61 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 .skoposCard strong{color:#fff}
 .skoposLead strong{color:#E7C88B!important}
 .pageMap,.skoposCard{scroll-margin-top:140px}
+
+
+
+/* projects1 organised layout */
+.orgMain{max-width:1180px;margin:0 auto;padding:130px 22px 90px}
+.orgHero{padding:56px 0 34px;max-width:860px}
+.orgHero h1{font-family:Manrope,sans-serif;font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.02em;color:#0C1A2C;margin:14px 0 18px}
+.orgHero h1 em{font-style:normal;background:linear-gradient(90deg,#C8A26A,#5E2326);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orgKicker{font-family:"Space Grotesk",monospace;letter-spacing:.22em;font-size:12px;color:#5E2326;font-weight:700;margin:0}
+.orgLead{font-size:clamp(17px,2.4vw,21px);line-height:1.65;color:#243F5E;max-width:720px}
+.orgCtas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.orgBtn{display:inline-block;padding:13px 22px;border-radius:999px;border:1px solid rgba(26,49,77,.35);color:#0C1A2C;font-weight:700;text-decoration:none;background:rgba(255,255,255,.65);transition:transform .25s,box-shadow .25s}
+.orgBtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(12,26,44,.14)}
+.orgBtn.primary{background:linear-gradient(135deg,#1A314D,#243F5E);color:#F5F7FA;border-color:transparent}
+.orgMap{margin:26px 0 10px;padding:26px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid rgba(200,162,106,.45);backdrop-filter:blur(8px)}
+.orgMap h2{font-family:Manrope,sans-serif;color:#0C1A2C;margin:0 0 16px;font-size:22px}
+.orgMapGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.orgMapGrid a{padding:16px;border-radius:16px;background:#fff;border:1px solid rgba(26,49,77,.12);text-decoration:none;transition:transform .25s,border-color .25s}
+.orgMapGrid a:hover{transform:translateY(-3px);border-color:#C8A26A}
+.orgMapGrid strong{display:block;color:#0C1A2C;font-family:Manrope,sans-serif;margin-bottom:4px}
+.orgMapGrid small{color:#5b6b7d;line-height:1.45}
+.orgDivision{padding:64px 0 8px;scroll-margin-top:110px}
+.orgDivHead{max-width:760px;margin-bottom:28px}
+.orgDivHead h2{font-family:Manrope,sans-serif;font-size:clamp(30px,4.5vw,44px);color:#0C1A2C;margin:10px 0 12px;letter-spacing:-.01em}
+.orgDivHead p:last-child{color:#40536a;line-height:1.65;font-size:17px}
+.orgDivHead{border-top:2px solid rgba(200,162,106,.55);padding-top:26px}
+.orgCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.orgCard{background:rgba(255,255,255,.78);border:1px solid rgba(26,49,77,.12);border-radius:22px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.orgCards>.orgCard:only-child{max-width:780px}
+.orgCard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(12,26,44,.12);border-color:rgba(200,162,106,.7)}
+.orgCard h3{font-family:Manrope,sans-serif;color:#0C1A2C;font-size:21px;margin:8px 0 10px;line-height:1.3}
+.orgCard p{color:#40536a;line-height:1.65}
+.orgTag{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.18em;color:#5E2326;font-weight:700;margin:0}
+.orgStatus{font-weight:700;color:#1A314D}
+.orgStatus.big{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(231,200,139,.35);border:1px solid rgba(200,162,106,.6)}
+.orgText{max-width:780px;font-size:18px;line-height:1.8;color:#243F5E}
+.orgList{max-width:820px;line-height:1.75;color:#243F5E;font-size:17px;padding-left:22px}
+.orgList li{margin:10px 0}
+.orgCrumb{color:#5b6b7d;font-weight:600}
+.orgCrumb a{color:#5E2326;text-decoration:none}
+.orgFounder{display:flex;gap:28px;align-items:center;background:linear-gradient(135deg,#0C1A2C,#1A314D);border-radius:26px;padding:38px;color:#F5F7FA;flex-wrap:wrap}
+.orgFounder h3{font-family:Manrope,sans-serif;font-size:32px;margin:8px 0 12px;color:#fff}
+.orgFounder p{color:#E8EDF3;line-height:1.7;max-width:640px}
+.orgFounder .orgTag{color:#E7C88B}
+.orgFounderMark .logo{width:110px;height:110px;display:block}
+.orgFounder .orgBtn{background:transparent;color:#F5F7FA;border-color:rgba(231,200,139,.7)}
+.orgFounder .orgBtn.primary{background:linear-gradient(135deg,#C8A26A,#E7C88B);color:#0C1A2C}
+.orgSitemap a{display:block}
+/* entrance + page transition polish */
+@keyframes orgEnter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.orgMain{animation:orgEnter .7s cubic-bezier(.22,1,.36,1) both}
+#pageVeil{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0;background:linear-gradient(160deg,#F5F7FA,#E8EDF3 55%,#E7C88B);transition:opacity .5s ease}
+#pageVeil.on{opacity:1;pointer-events:auto}
+#pageVeil i{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(200,162,106,.35),transparent 55%)}
+#gate.open .fxInner{animation:orgEnter .5s ease reverse both}
+@media(max-width:640px){.orgMain{padding:112px 16px 70px}.orgHero{padding-top:30px}.orgDivision{padding-top:46px}.orgFounder{padding:26px}.orgMap{padding:20px}}
+@media(prefers-reduced-motion:reduce){.orgMain{animation:none}.orgBtn,.orgCard,.orgMapGrid a{transition:none}#pageVeil{transition:none}}
+/* projects1-end */

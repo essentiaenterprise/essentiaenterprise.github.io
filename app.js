@@ -109,3 +109,6 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     out+=(i===target.length-1&&done>=target.length)?'<em>'+ch+'</em>':ch}
    word.innerHTML=out;if(p<1)setTimeout(function(){scr(performance.now())},55)})(start)}
 })();
+
+/* projects1 transitions: labelled veil between pages, calm entrance */
+(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.textContent='EΣΣΞNTIλ ∞';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
