@@ -343,15 +343,11 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var s=document.createElement('span');s.className='hn '+L[1];s.textContent=L[0];
     s.style.animationDelay=(i*.09)+'s,'+(1+i*.14)+'s';name.appendChild(s);
   });
-  var wrap=document.createElement('div');wrap.appendChild(name);
+  var wrap=document.createElement('div');wrap.className='heroLockup';var sym=document.createElement('img');sym.className='heroLockSymbol';sym.src='/assets/essentia-logo.svg?v=20261228-logo20';sym.alt='';sym.width=1200;sym.height=650;var lockText=document.createElement('span');lockText.className='heroLockText';lockText.appendChild(name);wrap.appendChild(sym);wrap.appendChild(lockText);
   var ent=document.createElement('span');ent.className='hnEnt';ent.textContent='ENTERPRISE';
-  name.insertAdjacentElement('afterend',ent);
+  lockText.appendChild(ent);
   var h1=hero.querySelector('h1');
   hero.insertBefore(wrap,h1);
-  /* logo12: Essence Wave Sigil artwork */
-  var art=document.createElement('div');art.className='essenceArt essenceLogoArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo19" alt="" width="1200" height="650">';
-  hero.appendChild(art);
 })();
 /* hero7-end */
 
