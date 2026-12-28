@@ -70,7 +70,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* projects1 transitions: labelled veil between pages, calm entrance */
-(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.innerHTML='EΣΣΞNTI<span style="color:#C8A26A">λ</span><small>ENTERPRISE</small>';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
+(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.innerHTML='EΣΣΞNTI<span style="color:#C2A164">λ</span><small>ENTERPRISE</small>';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#1B2A3A;font-size:20px';v.appendChild(b)}})();
 
 
 
@@ -270,7 +270,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
           dx=b.x-a.x; dy=b.y-a.y; d=dx*dx+dy*dy;
           if(d<linkDist*linkDist){
             var o=(1-Math.sqrt(d)/linkDist)*.34*alpha;
-            ctx.strokeStyle='rgba(36,63,94,'+o.toFixed(3)+')';
+            ctx.strokeStyle='rgba(62,109,156,'+o.toFixed(3)+')';
             ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
           }
         }
@@ -354,7 +354,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ===== heroes8: unique hero per page + title animation + intro AI orbit bg ===== */
 (function(){
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var INK='#0C1A2C',PET='#1A314D',ROY='#243F5E',GOLD='#C8A26A',CH='#E7C88B',WINE='#5E2326';
+ var INK='#1B2A3A',PET='#2C4E6E',ROY='#3E6D9C',GOLD='#C2A164',CH='#E3C98F',WINE='#335E84';
  function node(x,y,r,c,d){return '<circle class="phNode" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"'+(d?' style="animation-delay:'+d+'s"':'')+'/>'}
  function ring(r,c,cls,w){return '<circle class="'+(cls||'')+'" cx="200" cy="200" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+(w||1.4)+'" stroke-dasharray="3 9" opacity=".65"/>'}
  var ART={
@@ -365,13 +365,13 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    node(70,300,7,ROY)+node(330,300,7,GOLD,.6)+node(92,252,6,WINE,1.1)+node(308,252,6,ROY,1.6)+
    node(114,204,6,GOLD,.4)+node(286,204,6,WINE,2)+node(136,156,6,ROY,.9)+node(264,156,6,GOLD,1.4)+
    '<g class="phSpinR">'+ring(150,GOLD)+'</g>'+
-   '<circle class="phPulse" cx="200" cy="96" r="20" fill="'+CH+'"/><circle cx="200" cy="96" r="9" fill="#FFF7E2"/>'+
+   '<circle class="phPulse" cx="200" cy="96" r="20" fill="'+CH+'"/><circle cx="200" cy="96" r="9" fill="#F8FAFC"/>'+
    node(200,330,8,WINE,2.4)+'</g>',
  /* Projects: constellation map of project rooms around one essence */
  '/projects/':'<g class="phSpinR">'+ring(158,ROY)+ring(112,GOLD)+'</g>'+
    '<path class="phDash" d="M200 200 L200 52 M200 200 L328 140 M200 200 L292 306 M200 200 L108 306 M200 200 L72 140" fill="none" stroke="'+ROY+'" stroke-width="1.8"/>'+
    '<g class="phFloat">'+node(200,52,13,GOLD)+node(328,140,11,ROY,.7)+node(292,306,11,WINE,1.3)+node(108,306,11,ROY,1.9)+node(72,140,11,GOLD,2.5)+'</g>'+
-   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
+   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#F8FAFC"/>'+
    '<text x="200" y="207" text-anchor="middle" font-size="21" fill="'+INK+'" font-weight="800">∞</text>',
  /* Solutions: agent workflow pipeline with travelling check */
  '/solutions/':'<g class="phFloat">'+
@@ -394,7 +394,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  '/essence/':'<g class="phSpin">'+ring(164,GOLD,'',1.6)+'</g><g class="phSpinR">'+ring(126,ROY)+ring(88,WINE)+'</g>'+
    '<path class="phDash" d="M52 322 C130 250 96 150 200 200 C304 250 270 150 348 78" fill="none" stroke="'+GOLD+'" stroke-width="3.2" stroke-linecap="round"/>'+
    node(52,322,7,WINE)+node(348,78,7,ROY,1.2)+
-   '<circle class="phPulse" cx="200" cy="200" r="30" fill="'+CH+'"/><circle cx="200" cy="200" r="14" fill="#FFF7E2"/>'+
+   '<circle class="phPulse" cx="200" cy="200" r="30" fill="'+CH+'"/><circle cx="200" cy="200" r="14" fill="#F8FAFC"/>'+
    '<text x="200" y="209" text-anchor="middle" font-size="26" fill="'+INK+'" font-weight="800">λ</text>',
  /* Connect: two signal arcs meeting, conversation nodes */
  '/connect/':'<g class="phFloat">'+
@@ -402,12 +402,12 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    '<path class="phDash" d="M308 132 A128 128 0 0 1 308 268" fill="none" stroke="'+WINE+'" stroke-width="3"/>'+
    '<path class="phDash" d="M122 244 A92 92 0 0 1 122 156 M278 156 A92 92 0 0 1 278 244" fill="none" stroke="'+GOLD+'" stroke-width="2.4"/>'+
    node(92,200,13,ROY)+node(308,200,13,WINE,.9)+
-   '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#FFF7E2"/>'+
+   '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#F8FAFC"/>'+
    node(200,84,6,GOLD,.5)+node(200,316,6,ROY,1.4)+'</g>',
  /* Intro page hero: Essence Wave Sigil with code brackets */
  '/intro/':'<g class="phSpin">'+ring(150,GOLD)+'</g>'+
    '<path d="M128 128 L76 200 L128 272 M272 128 L324 200 L272 272" fill="none" stroke="'+ROY+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
-   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
+   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#F8FAFC"/>'+
    node(200,50,6,GOLD)+node(200,350,6,WINE,1.1)+node(50,200,5,ROY,.6)+node(350,200,5,GOLD,1.7)
  };
  var hero=document.querySelector('.orgHero');
@@ -529,7 +529,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
      /* breathing essence core glow */
      var br=.8+.2*Math.sin(t*1.6);
      var cg=ctx.createRadialGradient(cx,cy,0,cx,cy,190*br);
-     cg.addColorStop(0,'rgba(231,200,139,.30)');cg.addColorStop(1,'rgba(231,200,139,0)');
+     cg.addColorStop(0,'rgba(227,201,143,.30)');cg.addColorStop(1,'rgba(227,201,143,0)');
      ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,190*br,0,6.283);ctx.fill();
      if(!reduce)raf=requestAnimationFrame(frame);
    }
@@ -550,14 +550,14 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var hero=document.querySelector('.orgHero');
  if(hero&&location.pathname==='/'&&!hero.querySelector('.heroCreative')){
   var d=document.createElement('div');d.className='heroCreative';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<svg viewBox="0 0 400 400"><defs><radialGradient id="hcCore"><stop offset="0" stop-color="#FFF7E2"/><stop offset=".55" stop-color="#E7C88B"/><stop offset="1" stop-color="#C8A26A" stop-opacity=".15"/></radialGradient></defs>'
-  +'<g class="hcSpin"><circle cx="200" cy="200" r="158" fill="none" stroke="#243F5E" stroke-width="1.6" stroke-dasharray="3 11" opacity=".65"/><circle cx="200" cy="42" r="8" fill="#C8A26A"/><circle cx="337" cy="279" r="7" fill="#5E2326"/><circle cx="63" cy="279" r="7" fill="#243F5E"/></g>'
-  +'<g class="hcSpinR"><circle cx="200" cy="200" r="116" fill="none" stroke="#C8A26A" stroke-width="1.8" stroke-dasharray="4 9" opacity=".8"/><circle cx="316" cy="200" r="6" fill="#243F5E"/><circle cx="84" cy="200" r="6" fill="#C8A26A"/></g>'
-  +'<path class="hcDash" d="M62 292 C130 196 118 104 200 200 C282 296 270 104 338 108" fill="none" stroke="#5E2326" stroke-width="3" stroke-linecap="round" opacity=".72"/>'
-  +'<path class="hcDash" d="M54 150 C138 226 262 174 346 250" fill="none" stroke="#243F5E" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>'
-  +'<circle cx="200" cy="200" r="58" fill="url(#hcCore)"/><circle cx="200" cy="200" r="27" fill="#FFF7E2" opacity=".92"/>'
-  +'<text x="200" y="216" text-anchor="middle" font-size="42" font-weight="800" fill="#0C1A2C">λ</text>'
-  +'<circle class="hcNode" cx="116" cy="104" r="6" fill="#C8A26A"/><circle class="hcNode" cx="292" cy="92" r="5" fill="#5E2326" style="animation-delay:.8s"/><circle class="hcNode" cx="318" cy="302" r="6" fill="#243F5E" style="animation-delay:1.5s"/><circle class="hcNode" cx="88" cy="318" r="5" fill="#C8A26A" style="animation-delay:2.1s"/></svg>'
+  d.innerHTML='<svg viewBox="0 0 400 400"><defs><radialGradient id="hcCore"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".55" stop-color="#E3C98F"/><stop offset="1" stop-color="#C2A164" stop-opacity=".15"/></radialGradient></defs>'
+  +'<g class="hcSpin"><circle cx="200" cy="200" r="158" fill="none" stroke="#3E6D9C" stroke-width="1.6" stroke-dasharray="3 11" opacity=".65"/><circle cx="200" cy="42" r="8" fill="#C2A164"/><circle cx="337" cy="279" r="7" fill="#335E84"/><circle cx="63" cy="279" r="7" fill="#3E6D9C"/></g>'
+  +'<g class="hcSpinR"><circle cx="200" cy="200" r="116" fill="none" stroke="#C2A164" stroke-width="1.8" stroke-dasharray="4 9" opacity=".8"/><circle cx="316" cy="200" r="6" fill="#3E6D9C"/><circle cx="84" cy="200" r="6" fill="#C2A164"/></g>'
+  +'<path class="hcDash" d="M62 292 C130 196 118 104 200 200 C282 296 270 104 338 108" fill="none" stroke="#335E84" stroke-width="3" stroke-linecap="round" opacity=".72"/>'
+  +'<path class="hcDash" d="M54 150 C138 226 262 174 346 250" fill="none" stroke="#3E6D9C" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>'
+  +'<circle cx="200" cy="200" r="58" fill="url(#hcCore)"/><circle cx="200" cy="200" r="27" fill="#F8FAFC" opacity=".92"/>'
+  +'<text x="200" y="216" text-anchor="middle" font-size="42" font-weight="800" fill="#1B2A3A">λ</text>'
+  +'<circle class="hcNode" cx="116" cy="104" r="6" fill="#C2A164"/><circle class="hcNode" cx="292" cy="92" r="5" fill="#335E84" style="animation-delay:.8s"/><circle class="hcNode" cx="318" cy="302" r="6" fill="#3E6D9C" style="animation-delay:1.5s"/><circle class="hcNode" cx="88" cy="318" r="5" fill="#C2A164" style="animation-delay:2.1s"/></svg>'
   +'<span class="heroChip c1">AI CORE</span><span class="heroChip c2">PROJECTS</span><span class="heroChip c3">ESSENCE</span>';
   hero.appendChild(d);
  }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EΣΣΞNTIλ ENTERPRISE">
-<rect width="512" height="512" rx="96" fill="#0C1A2C"/>
-<text x="256" y="248" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Inter,Arial,sans-serif" font-size="82" font-weight="800" fill="#F5F7FA">EΣΣΞNTI<tspan fill="#E7C88B">λ</tspan></text>
-<line x1="116" y1="292" x2="396" y2="292" stroke="#C8A26A" stroke-width="5" stroke-linecap="round"/>
-<text x="262" y="352" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Inter,Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="10" fill="#D9A49B">ENTERPRISE</text>
+<rect width="512" height="512" rx="96" fill="#1B2A3A"/>
+<text x="256" y="248" text-anchor="middle" textLength="430" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Inter,Arial,sans-serif" font-size="82" font-weight="800" fill="#F2F5F8">EΣΣΞNTI<tspan fill="#E3C98F">λ</tspan></text>
+<line x1="116" y1="292" x2="396" y2="292" stroke="#C2A164" stroke-width="5" stroke-linecap="round"/>
+<text x="262" y="352" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Inter,Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="10" fill="#A9C4DC">ENTERPRISE</text>
 </svg>
