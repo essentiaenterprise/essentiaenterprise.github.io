@@ -104,16 +104,17 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 
+
 /* rich3 intro word cycle: many writings, fast, settling once on the new name */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
  var FINAL='EΣΣΞNTIλ <em>∞</em>';
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var words=['ESSENTIA','INTELLIGENCE','ESSENCE','AI CORE','AGENTS','MODELS','SYSTEMS','PROJECTS','VISION','SUSTAINABLE','ENTERPRISE','AUTOMATION','DECISIONS','DISCOVERY','RADAR ∞','SKOPOS','NOESIS','ΣΥΣΤΗΜΑ','ΟΥΣΙΑ','ΛΟΓΟΣ','ΑΛΗΘΕΙΑ','ΣΟΦΙΑ','ΚΑΙΡΟΣ','ΦΩΣ','EΣΣΞNTIA','ESSΞNTIA','EΣΣΞNTIλ','ESSENTIA ∞'];
  var i=0,start=performance.now()+250;
  (function step(now){if(!document.body.contains(word))return;
   if(now<start){requestAnimationFrame(step);return}
   if(i<words.length){word.textContent=words[i++];setTimeout(function(){requestAnimationFrame(step)},i<words.length-4?62:125)}
-  else{word.innerHTML=FINAL}
+  else{word.innerHTML=FINAL;word.classList.add('settled')}
  })(performance.now());
 })();

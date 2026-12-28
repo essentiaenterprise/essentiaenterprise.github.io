@@ -861,6 +861,12 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 
 
 
+
+
+
+
+
+
 /* projects1 organised layout */
 .orgMain{max-width:1180px;margin:0 auto;padding:130px 22px 90px}
 .orgHero{padding:56px 0 34px;max-width:860px}
@@ -1020,6 +1026,7 @@ body.orgPage{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 34%,#F7F1E6 72
 @keyframes richAurora3{from{transform:translate(0,0) scale(.96);opacity:.42}to{transform:translate(-6vmax,-7vmax) scale(1.1);opacity:.62}}
 #gate.fxGate .fxWord{min-height:1.15em;white-space:nowrap}
 #gate.fxGate .fxWord em{font-style:normal;color:#C8A26A}
+#gate.fxGate .fxWord.settled{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.06em}
 #gate.fxGate .fxFields{position:relative;z-index:2;margin-top:26px}
 #gate.fxGate .fxStrips i{background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE)!important;animation:none!important}
 #gate.fxGate.open .fxAurora{opacity:0;transition:opacity .5s ease}
