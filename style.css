@@ -1257,3 +1257,42 @@ body.orgPage{animation-duration:15s}
 @media(max-width:560px){.essenceArt{width:170px;right:-46px;top:34%;opacity:.45}}
 @media(prefers-reduced-motion:reduce){.heroName .hn,.heroName .hnInf,.hnEnt,.essenceArt .eaSpin,.essenceArt .eaSpinR,.essenceArt .eaHeart,.essenceArt .eaNode{animation:none!important;opacity:1}}
 /* hero7-end */
+
+/* ===== heroes8: per-page hero art + title animation + intro AI orbit bg ===== */
+#gate.fxGate .neuralGate{display:none!important}
+#gate.fxGate .aiOrbitBg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#gate.fxGate.open .aiOrbitBg{opacity:0;transition:opacity .45s ease}
+.pageHeroArt{position:absolute;right:clamp(8px,2.5vw,44px);top:50%;transform:translateY(-50%);width:min(330px,31vw);aspect-ratio:1;pointer-events:none;z-index:0}
+.pageHeroArt svg{width:100%;height:100%;overflow:visible}
+.orgHero.hasPageArt>*:not(.pageHeroArt){position:relative;z-index:1}
+.orgHero.hasPageArt .orgLead{max-width:min(640px,64%)}
+.orgHero.hasPageArt h1{max-width:72%}
+.phSpin{transform-origin:200px 200px;animation:phTurn 40s linear infinite}
+.phSpinR{transform-origin:200px 200px;animation:phTurnR 56s linear infinite}
+.phFloat{animation:phFloat 5.5s ease-in-out infinite}
+.phPulse{transform-origin:200px 200px;animation:phPulse 3.2s ease-in-out infinite}
+.phDash{stroke-dasharray:5 8;animation:phDash 7s linear infinite}
+.phNode{animation:phNode 3.4s ease-in-out infinite}
+.phBar{transform-origin:bottom;transform-box:fill-box;animation:phBars 3.8s ease-in-out infinite}
+.phSweep{transform-origin:200px 200px;animation:phTurn 8s linear infinite}
+@keyframes phTurn{to{transform:rotate(360deg)}}
+@keyframes phTurnR{to{transform:rotate(-360deg)}}
+@keyframes phFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes phPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.16);opacity:1}}
+@keyframes phDash{to{stroke-dashoffset:-130}}
+@keyframes phNode{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes phBars{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+/* title animation: word-by-word rise + sheen; section titles underline grow */
+.tw{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(5px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s}
+.twIn .tw{opacity:1;transform:none;filter:none}
+.orgHero h1 em,.orgHero h1 .tw em{font-style:normal}
+.orgDivision h2,.orgCard h3{position:relative}
+.orgDivision h2::after{content:"";position:absolute;left:0;bottom:-7px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--champ),var(--wine));transition:width 1.1s cubic-bezier(.22,1,.36,1) .15s}
+.orgDivision.twIn h2::after{width:min(150px,42%)}
+.orgKicker{animation:kickerGlow 4.5s ease-in-out infinite}
+@keyframes kickerGlow{0%,100%{box-shadow:0 0 0 rgba(200,162,106,0)}50%{box-shadow:0 0 18px rgba(200,162,106,.35)}}
+@media(max-width:900px){.pageHeroArt{width:205px;right:-30px;opacity:.5}.orgHero.hasPageArt .orgLead{max-width:100%}.orgHero.hasPageArt h1{max-width:100%}}
+@media(max-width:560px){.pageHeroArt{width:165px;right:-44px;top:32%;opacity:.42}}
+@media(prefers-reduced-motion:reduce){.phSpin,.phSpinR,.phFloat,.phPulse,.phDash,.phNode,.phBar,.phSweep,.orgKicker{animation:none!important}.tw{opacity:1;transform:none;filter:none;transition:none}.orgDivision h2::after{transition:none;width:min(150px,42%)}}
+.orgHero h1{background:none;color:var(--ink)}.orgHero h1 em .tw{background:linear-gradient(100deg,var(--gold),var(--champ) 45%,var(--wine) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* heroes8-end */

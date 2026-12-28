@@ -403,3 +403,197 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   hero.appendChild(art);
 })();
 /* hero7-end */
+
+/* ===== heroes8: unique hero per page + title animation + intro AI orbit bg ===== */
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var INK='#0C1A2C',PET='#1A314D',ROY='#243F5E',GOLD='#C8A26A',CH='#E7C88B',WINE='#5E2326';
+ function node(x,y,r,c,d){return '<circle class="phNode" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"'+(d?' style="animation-delay:'+d+'s"':'')+'/>'}
+ function ring(r,c,cls,w){return '<circle class="'+(cls||'')+'" cx="200" cy="200" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+(w||1.4)+'" stroke-dasharray="3 9" opacity=".65"/>'}
+ var ART={
+ /* AI Vision: transformer core — stacked layers feeding a neural heart */
+ '/ai-vision/':'<g class="phFloat">'+
+   '<path class="phDash" d="M70 300 H330 M92 252 H308 M114 204 H286 M136 156 H264" fill="none" stroke="'+ROY+'" stroke-width="2"/>'+
+   '<path class="phDash" d="M200 330 V84" fill="none" stroke="'+GOLD+'" stroke-width="2"/>'+
+   node(70,300,7,ROY)+node(330,300,7,GOLD,.6)+node(92,252,6,WINE,1.1)+node(308,252,6,ROY,1.6)+
+   node(114,204,6,GOLD,.4)+node(286,204,6,WINE,2)+node(136,156,6,ROY,.9)+node(264,156,6,GOLD,1.4)+
+   '<g class="phSpinR">'+ring(150,GOLD)+'</g>'+
+   '<circle class="phPulse" cx="200" cy="96" r="20" fill="'+CH+'"/><circle cx="200" cy="96" r="9" fill="#FFF7E2"/>'+
+   node(200,330,8,WINE,2.4)+'</g>',
+ /* Projects: constellation map of project rooms around one essence */
+ '/projects/':'<g class="phSpinR">'+ring(158,ROY)+ring(112,GOLD)+'</g>'+
+   '<path class="phDash" d="M200 200 L200 52 M200 200 L328 140 M200 200 L292 306 M200 200 L108 306 M200 200 L72 140" fill="none" stroke="'+ROY+'" stroke-width="1.8"/>'+
+   '<g class="phFloat">'+node(200,52,13,GOLD)+node(328,140,11,ROY,.7)+node(292,306,11,WINE,1.3)+node(108,306,11,ROY,1.9)+node(72,140,11,GOLD,2.5)+'</g>'+
+   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
+   '<text x="200" y="207" text-anchor="middle" font-size="21" fill="'+INK+'" font-weight="800">∞</text>',
+ /* Solutions: agent workflow pipeline with travelling check */
+ '/solutions/':'<g class="phFloat">'+
+   '<path class="phDash" d="M56 268 C120 268 120 132 184 132 C248 132 248 268 312 268" fill="none" stroke="'+ROY+'" stroke-width="2.4"/>'+
+   '<circle cx="56" cy="268" r="27" fill="none" stroke="'+ROY+'" stroke-width="3"/>'+
+   '<circle cx="184" cy="132" r="27" fill="none" stroke="'+GOLD+'" stroke-width="3"/>'+
+   '<circle cx="312" cy="268" r="27" fill="none" stroke="'+WINE+'" stroke-width="3"/>'+
+   node(56,268,8,ROY)+node(184,132,8,GOLD,.8)+node(312,268,8,WINE,1.6)+
+   '<path d="M292 268 L306 282 L334 248" fill="none" stroke="'+WINE+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<path class="phDash" d="M84 330 H316" fill="none" stroke="'+GOLD+'" stroke-width="2"/>'+
+   node(120,330,5,GOLD,.4)+node(200,330,5,ROY,1.2)+node(280,330,5,WINE,2)+'</g>',
+ /* Insights: open book with signal waves rising */
+ '/insights/':'<g class="phFloat">'+
+   '<path d="M200 150 C168 128 122 124 84 138 V300 C122 286 168 290 200 312 C232 290 278 286 316 300 V138 C278 124 232 128 200 150 Z M200 150 V312" fill="rgba(255,255,255,.55)" stroke="'+ROY+'" stroke-width="2.6" stroke-linejoin="round"/>'+
+   '<path class="phDash" d="M104 178 C132 168 164 170 186 182 M104 216 C132 206 164 208 186 220 M104 254 C132 244 164 246 186 258" fill="none" stroke="'+GOLD+'" stroke-width="2.4"/>'+
+   '<path class="phDash" d="M214 182 C236 170 268 168 296 178 M214 220 C236 208 268 206 296 216 M214 258 C236 246 268 244 296 254" fill="none" stroke="'+WINE+'" stroke-width="2.4"/>'+
+   '<path class="phDash" d="M138 104 C166 78 190 118 214 92 C232 72 252 92 268 76" fill="none" stroke="'+GOLD+'" stroke-width="2.6"/>'+
+   node(138,104,6,GOLD)+node(214,92,6,WINE,.8)+node(268,76,6,ROY,1.6)+'</g>',
+ /* Essence: golden thread through concentric essence rings */
+ '/essence/':'<g class="phSpin">'+ring(164,GOLD,'',1.6)+'</g><g class="phSpinR">'+ring(126,ROY)+ring(88,WINE)+'</g>'+
+   '<path class="phDash" d="M52 322 C130 250 96 150 200 200 C304 250 270 150 348 78" fill="none" stroke="'+GOLD+'" stroke-width="3.2" stroke-linecap="round"/>'+
+   node(52,322,7,WINE)+node(348,78,7,ROY,1.2)+
+   '<circle class="phPulse" cx="200" cy="200" r="30" fill="'+CH+'"/><circle cx="200" cy="200" r="14" fill="#FFF7E2"/>'+
+   '<text x="200" y="209" text-anchor="middle" font-size="26" fill="'+INK+'" font-weight="800">λ</text>',
+ /* Connect: two signal arcs meeting, conversation nodes */
+ '/connect/':'<g class="phFloat">'+
+   '<path class="phDash" d="M92 268 A128 128 0 0 1 92 132" fill="none" stroke="'+ROY+'" stroke-width="3"/>'+
+   '<path class="phDash" d="M308 132 A128 128 0 0 1 308 268" fill="none" stroke="'+WINE+'" stroke-width="3"/>'+
+   '<path class="phDash" d="M122 244 A92 92 0 0 1 122 156 M278 156 A92 92 0 0 1 278 244" fill="none" stroke="'+GOLD+'" stroke-width="2.4"/>'+
+   node(92,200,13,ROY)+node(308,200,13,WINE,.9)+
+   '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#FFF7E2"/>'+
+   node(200,84,6,GOLD,.5)+node(200,316,6,ROY,1.4)+'</g>',
+ /* Intro page hero: gate vortex miniature with code brackets */
+ '/intro/':'<g class="phSpin">'+ring(150,GOLD)+'</g>'+
+   '<path d="M128 128 L76 200 L128 272 M272 128 L324 200 L272 272" fill="none" stroke="'+ROY+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
+   node(200,50,6,GOLD)+node(200,350,6,WINE,1.1)+node(50,200,5,ROY,.6)+node(350,200,5,GOLD,1.7)
+ };
+ var hero=document.querySelector('.orgHero');
+ var art=ART[location.pathname];
+ if(hero&&art&&!hero.querySelector('.pageHeroArt')){
+   var d=document.createElement('div');d.className='pageHeroArt';d.setAttribute('aria-hidden','true');
+   d.innerHTML='<svg viewBox="0 0 400 400">'+art+'</svg>';
+   hero.appendChild(d);hero.classList.add('hasPageArt');
+ }
+ /* title animation: split h1 + division h2 words, reveal on view */
+ function split(el){
+   if(!el||el.dataset.tw)return; el.dataset.tw='1';
+   var idx=0;
+   (function walk(n){
+     [...n.childNodes].forEach(function(c){
+       if(c.nodeType===3){
+         var frag=document.createDocumentFragment();
+         c.textContent.split(/(\s+)/).forEach(function(w){
+           if(!w)return;
+           if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(' '));return}
+           var s=document.createElement('span');s.className='tw';s.textContent=w;
+           s.style.transitionDelay=(idx++*0.09)+'s';frag.appendChild(s);
+         });
+         n.replaceChild(frag,c);
+       }else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}
+     });
+   })(el);
+ }
+ var titles=[];
+ document.querySelectorAll('.orgHero h1').forEach(function(h){split(h);titles.push(h)});
+ document.querySelectorAll('.orgDivision').forEach(function(sec){
+   var h=sec.querySelector('h2'); if(h){split(h);titles.push(sec)}
+ });
+ if(reduce||!('IntersectionObserver' in window)){
+   titles.forEach(function(t){t.classList.add('twIn')});
+ }else{
+   var io=new IntersectionObserver(function(es){
+     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('twIn');io.unobserve(e.target)}});
+   },{threshold:.25});
+   titles.forEach(function(t){io.observe(t)});
+   setTimeout(function(){document.querySelectorAll('.orgHero h1').forEach(function(h){h.classList.add('twIn')})},350);
+ }
+ /* intro background: agent-orbit constellation (distinct from site neural mesh) */
+ var gate=document.getElementById('gate');
+ if(gate&&!gate.querySelector('.aiOrbitBg')){
+   var cv=document.createElement('canvas');cv.className='aiOrbitBg';cv.setAttribute('aria-hidden','true');
+   var inner=gate.querySelector('.fxInner');gate.insertBefore(cv,inner||null);
+   var ctx=cv.getContext('2d'),W=0,H=0,raf=0,running=true,t=Math.random()*10;
+   var COLS=['36,63,94','200,162,106','94,35,38'];
+   var orbits=[
+     {rx:.42,ry:.20,tilt:-.32,sp:.055,n:9},
+     {rx:.34,ry:.30,tilt:.24,sp:-.04,n:7},
+     {rx:.50,ry:.36,tilt:-.12,sp:.028,n:11},
+     {rx:.24,ry:.14,tilt:.5,sp:-.075,n:5}
+   ];
+   var agents=[];
+   orbits.forEach(function(o,oi){
+     for(var i=0;i<o.n;i++)agents.push({o:o,ph:(i/o.n)*6.283+oi*1.3,col:COLS[(i+oi)%3],r:1.6+((i*7+oi*3)%3),hub:i===0});
+   });
+   var pulses=[];
+   function resize(){
+     var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+     W=Math.max(1,r.width);H=Math.max(1,r.height);
+     cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+   }
+   function pos(a){
+     var o=a.o,ang=a.ph+t*o.sp*6.283;
+     var x=Math.cos(ang)*o.rx*Math.min(W,1200),y=Math.sin(ang)*o.ry*H;
+     var ct=Math.cos(o.tilt),st=Math.sin(o.tilt);
+     return {x:W/2+x*ct-y*st,y:H*0.46+x*st+y*ct,depth:(Math.sin(ang)+1)/2};
+   }
+   function frame(){
+     if(!running)return;
+     t+=.016;ctx.clearRect(0,0,W,H);
+     var cx=W/2,cy=H*0.46;
+     /* faint orbit paths */
+     orbits.forEach(function(o,oi){
+       ctx.save();ctx.translate(cx,cy);ctx.rotate(o.tilt);
+       ctx.strokeStyle='rgba('+(oi%2?'200,162,106':'36,63,94')+',.16)';
+       ctx.lineWidth=1;ctx.setLineDash([2,7]);ctx.lineDashOffset=-t*14*(oi%2?-1:1);
+       ctx.beginPath();ctx.ellipse(0,0,o.rx*Math.min(W,1200),o.ry*H,0,0,6.283);ctx.stroke();
+       ctx.restore();
+     });
+     ctx.setLineDash([]);
+     /* links from agents to centre essence */
+     var pts=agents.map(pos);
+     pts.forEach(function(p,i){
+       var a=agents[i];
+       if(a.hub){
+         ctx.strokeStyle='rgba('+a.col+',.20)';ctx.lineWidth=1;
+         ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);ctx.stroke();
+       }
+     });
+     /* pulses travelling inward to the essence */
+     if(Math.random()<.10&&pulses.length<14){
+       var i=(Math.random()*agents.length)|0;
+       pulses.push({p:0,sp:.008+Math.random()*.01,from:pts[i],col:agents[i].col});
+     }
+     for(var i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.p+=pu.sp;
+       if(pu.p>=1){pulses.splice(i,1);continue}
+       var e=pu.p*pu.p*(3-2*pu.p);
+       var x=pu.from.x+(cx-pu.from.x)*e,y=pu.from.y+(cy-pu.from.y)*e;
+       var fade=Math.sin(pu.p*Math.PI);
+       var g=ctx.createRadialGradient(x,y,0,x,y,11);
+       g.addColorStop(0,'rgba('+pu.col+','+(.9*fade)+')');g.addColorStop(1,'rgba('+pu.col+',0)');
+       ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,11,0,6.283);ctx.fill();
+     }
+     /* agents on orbits, depth-scaled */
+     pts.forEach(function(p,i){
+       var a=agents[i],r=a.r*(0.65+p.depth*0.8),al=.35+p.depth*.6;
+       if(a.hub){
+         var hg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,18);
+         hg.addColorStop(0,'rgba('+a.col+',.34)');hg.addColorStop(1,'rgba('+a.col+',0)');
+         ctx.fillStyle=hg;ctx.beginPath();ctx.arc(p.x,p.y,18,0,6.283);ctx.fill();
+       }
+       ctx.fillStyle='rgba('+a.col+','+al.toFixed(3)+')';
+       ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.283);ctx.fill();
+     });
+     /* breathing essence core glow */
+     var br=.8+.2*Math.sin(t*1.6);
+     var cg=ctx.createRadialGradient(cx,cy,0,cx,cy,190*br);
+     cg.addColorStop(0,'rgba(231,200,139,.30)');cg.addColorStop(1,'rgba(231,200,139,0)');
+     ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,190*br,0,6.283);ctx.fill();
+     if(!reduce)raf=requestAnimationFrame(frame);
+   }
+   resize();frame();
+   var rto;addEventListener('resize',function(){clearTimeout(rto);rto=setTimeout(function(){resize();if(reduce)frame()},180)});
+   document.addEventListener('visibilitychange',function(){
+     if(document.hidden){running=false;cancelAnimationFrame(raf)}
+     else if(!reduce&&cv.isConnected){running=true;raf=requestAnimationFrame(frame)}
+   });
+   new MutationObserver(function(){if(!gate.isConnected){running=false;cancelAnimationFrame(raf)}})
+     .observe(document.body,{childList:true});
+ }
+})();
+/* heroes8-end */
