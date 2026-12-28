@@ -57,7 +57,7 @@ addEventListener('scroll',()=>hdr?.classList.toggle('scrolled',scrollY>40),{pass
 /* copyright year: 2026 now, rolls over automatically every Jan 1 */
 $$('.copyYear').forEach(el=>el.textContent=new Date().getFullYear());
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* logo12: header symbol is the Lambda Infinity λ∞ (CSS background), symbol only */
+/* logo12: header symbol is the Essence Wave Sigil (CSS background), symbol only */
 
 /* mobile2: keep active nav item visible in scrollable header */
 (function(){var nav=document.querySelector('nav.main'),on=nav&&nav.querySelector('a.on');
@@ -70,7 +70,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* projects1 transitions: labelled veil between pages, calm entrance */
-(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.textContent='EΣΣΞNTIλ ∞';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
+(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.textContent='EΣΣΞNTIλ';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
 
 
 
@@ -85,7 +85,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var word=$('#fxWord');if(!word)return;
  var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var glyphs='ΣΞλΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
  word.classList.add('scrambling');
  var timer=setInterval(function(){
@@ -106,7 +106,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var word=$('#fxWord');if(!word)return;
  var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var glyphs='ΣΞλΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
  word.classList.add('scrambling');
  var timer=setInterval(function(){
@@ -127,7 +127,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var word=$('#fxWord');if(!word)return;
  var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var glyphs='ΣΞλΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
  word.classList.add('scrambling');
  var timer=setInterval(function(){
@@ -148,7 +148,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var word=$('#fxWord');if(!word)return;
  var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var glyphs='ΣΞλΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
  word.classList.add('scrambling');
  var timer=setInterval(function(){
@@ -169,7 +169,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var word=$('#fxWord');if(!word)return;
  var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var glyphs='ΣΞλΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
  word.classList.add('scrambling');
  var timer=setInterval(function(){
@@ -337,22 +337,20 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
   var hero=document.querySelector('.orgHero'); if(!hero||hero.querySelector('.heroName'))return;
   var name=document.createElement('div'); name.className='heroName';
-  name.setAttribute('aria-label','EΣΣΞNTIλ ∞ Enterprise');
+  name.setAttribute('aria-label','EΣΣΞNTIλ Enterprise');
   var letters=[['E',''],['Σ','royal'],['Σ',''],['Ξ','wine'],['N',''],['T','royal'],['I',''],['λ','gold']];
   letters.forEach(function(L,i){
     var s=document.createElement('span');s.className='hn '+L[1];s.textContent=L[0];
     s.style.animationDelay=(i*.09)+'s,'+(1+i*.14)+'s';name.appendChild(s);
   });
-  var inf=document.createElement('span');inf.className='hn hnInf';inf.textContent='∞';
-  inf.style.animationDelay='.78s,1.2s';name.appendChild(inf);
   var wrap=document.createElement('div');wrap.appendChild(name);
   var ent=document.createElement('span');ent.className='hnEnt';ent.textContent='ENTERPRISE';
   name.insertAdjacentElement('afterend',ent);
   var h1=hero.querySelector('h1');
   hero.insertBefore(wrap,h1);
-  /* logo12: Lambda Infinity symbol artwork */
+  /* logo12: Essence Wave Sigil artwork */
   var art=document.createElement('div');art.className='essenceArt essenceLogoArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo18" alt="" width="900" height="686">';
+  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo19" alt="" width="1200" height="650">';
   hero.appendChild(art);
 })();
 /* hero7-end */
@@ -410,7 +408,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    node(92,200,13,ROY)+node(308,200,13,WINE,.9)+
    '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#FFF7E2"/>'+
    node(200,84,6,GOLD,.5)+node(200,316,6,ROY,1.4)+'</g>',
- /* Intro page hero: Lambda Infinity symbol with code brackets */
+ /* Intro page hero: Essence Wave Sigil with code brackets */
  '/intro/':'<g class="phSpin">'+ring(150,GOLD)+'</g>'+
    '<path d="M128 128 L76 200 L128 272 M272 128 L324 200 L272 272" fill="none" stroke="'+ROY+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
    '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+

@@ -1,5 +1,5 @@
 
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326;--mut:#5b6b7d;--line:rgba(12,26,44,.12)}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326;--mut:#5b6b7d;--line:rgba(12,26,44,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff,var(--cloud) 40%,#fff);line-height:1.65;overflow-x:hidden}
 body.locked{overflow:hidden}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.08;margin:0 0 14px}h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.03em}h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em}h3{font-size:19px}p{margin:0 0 12px;color:#33465c}a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:0 22px}
 #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--gold),var(--wine));width:0;z-index:90}
@@ -1006,7 +1006,7 @@ body.orgPage{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 34%,#F7F1E6 72
 /* page transition: pearl curtain sweep with gold edge, logo + wordmark */
 #pageVeil{position:fixed;inset:0;z-index:999;pointer-events:none;visibility:hidden;background:linear-gradient(155deg,#FFFFFF,#F5F7FA 45%,#E8EDF3 78%,#E7C88B 135%);clip-path:inset(0 0 100% 0 round 0 0 30px 30px);transition:clip-path .46s cubic-bezier(.76,0,.24,1),visibility 0s .5s;opacity:1}
 #pageVeil::before{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:3px;transform:none;background:linear-gradient(90deg,#1A314D,#C8A26A,#5E2326)}
-#pageVeil::after{content:"EΣΣΞNTIλ ∞";position:absolute;left:50%;right:auto;top:50%;bottom:auto;width:auto;height:auto;background:none;white-space:nowrap;transform:translate(-50%,-38%);font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.16em;color:#0C1A2C;font-size:clamp(17px,3vw,24px);opacity:0;transition:opacity .3s ease .12s,transform .46s cubic-bezier(.22,1,.36,1) .05s}
+#pageVeil::after{content:"EΣΣΞNTIλ";position:absolute;left:50%;right:auto;top:50%;bottom:auto;width:auto;height:auto;background:none;white-space:nowrap;transform:translate(-50%,-38%);font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.16em;color:#0C1A2C;font-size:clamp(17px,3vw,24px);opacity:0;transition:opacity .3s ease .12s,transform .46s cubic-bezier(.22,1,.36,1) .05s}
 #pageVeil i{position:absolute;left:50%;right:auto;bottom:auto;top:calc(50% - 92px);width:74px;height:74px;margin-left:-37px;background:none;text-align:center;font-family:Manrope,sans-serif;font-weight:800;font-size:118px;line-height:74px;color:#C8A26A}opacity:0;transform:scale(.82) rotate(-14deg);transition:opacity .32s ease .1s,transform .5s cubic-bezier(.22,1,.36,1) .05s}
 #pageVeil.on{visibility:visible;clip-path:inset(0 0 0 0 round 0 0 0 0);transition:clip-path .46s cubic-bezier(.76,0,.24,1)}
 #pageVeil.on::after{opacity:1;transform:translate(-50%,-50%)}
@@ -1332,7 +1332,7 @@ body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E
 /* featured10-end */
 
 /* ===== logo12: Lambda Infinity symbol replaces every vortex ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19')}
 .logo{background:var(--logo) center/contain no-repeat!important;border-radius:0!important;animation:logo12Float 7s ease-in-out infinite!important}
 header .brand .logo{width:58px;height:40px;flex:none}
 header .brand .logo canvas{display:none!important}
@@ -1357,7 +1357,7 @@ header .brand .logo,footer .brand .logo,.rightsLogo,.orgFounderMark .logo,.core 
 /* logo12-end */
 
 /* ===== logo13: name inside infinity, coordinated with backgrounds ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19')}
 .logo{background:var(--logo) center/contain no-repeat!important}
 header .brand .logo{width:64px!important;height:42px!important}
 footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shadow(0 4px 12px rgba(231,200,139,.35))}
@@ -1385,7 +1385,7 @@ footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shado
 @media(max-width:560px){.essenceLogoFig{padding:16px 16px 0}.essenceLogoFig figcaption{margin:12px -16px 0}}
 
 /* ===== logo14: integrated Lambda Infinity symbol in every logo place ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19')}
 header .brand .logo{width:62px!important;height:50px!important}
 footer .brand .logo{width:76px!important;height:60px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:16px!important;padding:2px;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 24px rgba(231,200,139,.22)}
 .rightsLogo{width:48px!important;height:38px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:10px!important}
@@ -1402,14 +1402,14 @@ footer .brand .logo{width:76px!important;height:60px!important;background:rgba(2
 /* logo14-end */
 
 /* ===== logo16: gold-main Lambda Infinity; previous pearl/navy/gold/burgundy theme restored & re-asserted ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
 html{background:#F6F1E7}
 body{background:linear-gradient(180deg,#FFFDF8 0%,#F8F3E9 34%,#F1F4F7 68%,#EDF1F5 100%)!important}
 footer .brand .logo,.rightsLogo{background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important}
 /* logo16-end */
 
 /* ===== logo17: neat aligned integrated Lambda Infinity; gold main, dark navy touch, rare red; previous theme restored ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
 html{background:#F6F1E7}
 body{background:linear-gradient(180deg,#FFFDF8 0%,#F8F3E9 34%,#F1F4F7 68%,#EDF1F5 100%)!important}
 header .brand{display:flex!important;align-items:center!important;gap:12px!important}
@@ -1433,7 +1433,7 @@ footer .brand .logo{width:72px!important;height:55px!important;flex:none!importa
 /* logo17-end */
 
 /* ===== logo18: redesigned clean Lambda Infinity symbol; gold main, navy hairline, rare burgundy essence ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo18')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19')}
 header .brand .logo{width:58px!important;height:40px!important}
 footer .brand .logo{width:76px!important;height:53px!important}
 .rightsLogo{width:44px!important;height:31px!important}
@@ -1445,3 +1445,28 @@ footer .brand .logo{width:76px!important;height:53px!important}
 @media(max-width:900px){header .brand .logo{width:52px!important;height:36px!important}}
 @media(max-width:560px){header .brand .logo{width:48px!important;height:33px!important}#gate.fxGate .fxFullLogo{width:min(220px,58vw)!important}footer .brand .logo{width:66px!important;height:46px!important}}
 /* logo18-end */
+
+/* ===== logo19: Essence Wave Sigil coordinated with name/site/intro; animated; footer direct on navy ===== */
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo19');--logo-light:url('/assets/essentia-symbol-light.svg?v=20261228-logo19')}
+@keyframes waveSigilFloat{0%,100%{transform:translateY(0) rotate(-.35deg);filter:drop-shadow(0 4px 10px rgba(200,162,106,.28))}50%{transform:translateY(-3px) rotate(.35deg);filter:drop-shadow(0 9px 18px rgba(200,162,106,.48))}}
+header .brand{display:flex!important;align-items:center!important;gap:11px!important}
+header .brand .logo{width:66px!important;height:36px!important;flex:none!important;background:var(--logo) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;animation:waveSigilFloat 7s ease-in-out infinite!important}
+header .brand b,footer .brand b{letter-spacing:.08em!important}
+header .brand small,footer .brand small{margin-top:1px!important;letter-spacing:.34em!important}
+footer{background:linear-gradient(180deg,#10233B 0%,#0C1A2C 58%,#081426 100%)!important}
+footer .brand{display:flex!important;align-items:center!important;gap:13px!important}
+footer .brand .logo{width:82px!important;height:45px!important;flex:none!important;background:var(--logo-light) center/contain no-repeat!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important;animation:waveSigilFloat 8s ease-in-out infinite!important}
+.rightsLogo{width:52px!important;height:29px!important;background:var(--logo-light) center/contain no-repeat!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important;vertical-align:middle!important}
+.orgFounderMark .logo{width:190px!important;height:104px!important;background:var(--logo) center/contain no-repeat!important}
+#gate.fxGate .fxFullLogo{display:block!important;width:min(340px,74vw)!important;height:auto!important;margin:0 auto!important;border-radius:0!important;filter:drop-shadow(0 18px 32px rgba(12,26,44,.18))!important;animation:logo12In 1.4s cubic-bezier(.22,1,.36,1) both,waveSigilFloat 8s ease-in-out 1.5s infinite!important}
+#gate.fxGate .fxWord{margin-top:8px!important}
+.essenceArt.essenceLogoArt{width:min(380px,33vw)!important;right:clamp(28px,4vw,64px)!important;top:52%!important;transform:translateY(-50%)!important;opacity:.98!important}
+.essenceArt.essenceLogoArt img{display:block!important;width:100%!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:waveSigilFloat 9s ease-in-out infinite!important}
+.essenceLogoFig{text-align:center!important;background:linear-gradient(145deg,#FFFDF7,#F7F0E2 58%,#EFE3CC)!important}
+.essenceLogoFig img{width:min(460px,86%)!important;margin:14px auto 20px!important;animation:waveSigilFloat 10s ease-in-out infinite!important}
+.footWord.footLogo{max-width:520px!important;margin:28px auto 10px!important;padding:10px 18px 4px!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important}
+.footWord.footLogo img{display:block!important;width:min(330px,76%)!important;height:auto!important;margin:0 auto!important;content:url('/assets/essentia-symbol-light.svg?v=20261228-logo19')!important;filter:drop-shadow(0 10px 24px rgba(231,200,139,.28))!important;animation:waveSigilFloat 10s ease-in-out infinite!important}
+@media(max-width:900px){.essenceArt.essenceLogoArt{display:none!important}header .brand .logo{width:58px!important;height:32px!important}}
+@media(max-width:560px){header .brand .logo{width:52px!important;height:29px!important}#gate.fxGate .fxFullLogo{width:min(270px,76vw)!important}footer .brand .logo{width:70px!important;height:39px!important}.footWord.footLogo img{width:min(270px,82%)!important}}
+@media(prefers-reduced-motion:reduce){header .brand .logo,footer .brand .logo,#gate.fxGate .fxFullLogo,.essenceArt.essenceLogoArt img,.essenceLogoFig img,.footWord.footLogo img{animation:none!important}}
+/* logo19-end */
