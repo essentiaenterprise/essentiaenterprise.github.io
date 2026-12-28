@@ -105,16 +105,42 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 
-/* rich3 intro word cycle: many writings, fast, settling once on the new name */
+
+
+
+/* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
- var words=['ESSENTIA','INTELLIGENCE','ESSENCE','AI CORE','AGENTS','MODELS','SYSTEMS','PROJECTS','VISION','SUSTAINABLE','ENTERPRISE','AUTOMATION','DECISIONS','DISCOVERY','RADAR ∞','SKOPOS','NOESIS','ΣΥΣΤΗΜΑ','ΟΥΣΙΑ','ΛΟΓΟΣ','ΑΛΗΘΕΙΑ','ΣΟΦΙΑ','ΚΑΙΡΟΣ','ΦΩΣ','EΣΣΞNTIA','ESSΞNTIA','EΣΣΞNTIλ','ESSENTIA ∞'];
- var i=0,start=performance.now()+250;
- (function step(now){if(!document.body.contains(word))return;
-  if(now<start){requestAnimationFrame(step);return}
-  if(i<words.length){word.textContent=words[i++];setTimeout(function(){requestAnimationFrame(step)},i<words.length-4?62:125)}
-  else{word.innerHTML=FINAL;word.classList.add('settled')}
- })(performance.now());
+ var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var frames=58,frame=0;
+ word.classList.add('scrambling');
+ var timer=setInterval(function(){
+  frame++;
+  var lock=Math.floor(Math.pow(frame/frames,1.55)*TARGET.length),out='';
+  for(var i=0;i<TARGET.length;i++){
+   if(TARGET[i]===' '){out+=' ';continue}
+   out+= i<lock ? TARGET[i] : glyphs[Math.floor(Math.random()*glyphs.length)];
+  }
+  word.textContent=out;
+  if(frame>=frames){clearInterval(timer);word.innerHTML=FINAL;word.classList.remove('scrambling');word.classList.add('settled')}
+ },46);
+})();
+
+/* visual4 aurora background + frameless animated AI visuals with code explanations */
+(function(){
+ if(!document.querySelector('.orgAurora')){var a=document.createElement('div');a.className='orgAurora';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';document.body.prepend(a)}
+ var kinds=[
+  {name:'neural.core',desc:'Nodes exchange signals; intelligence emerges from connection.',svg:'<path class="vLine" d="M18 88 C55 30 82 96 112 44 S160 26 176 62"/><path class="vLine gold" d="M18 34 C60 78 96 18 132 70 S168 92 178 40"/><circle class="vNode navy" cx="18" cy="88" r="6"/><circle class="vNode" cx="70" cy="58" r="7"/><circle class="vNode wine" cx="112" cy="44" r="6"/><circle class="vNode" cx="150" cy="72" r="7"/><circle class="vNode navy" cx="176" cy="40" r="5"/>'},
+  {name:'orbit.system',desc:'Projects orbit one essence; learning travels between rooms.',svg:'<ellipse class="vOrbit" cx="95" cy="59" rx="82" ry="34"/><ellipse class="vOrbit rev" cx="95" cy="59" rx="62" ry="48"/><circle class="vNode" cx="95" cy="59" r="11"/><circle class="vNode navy" cx="177" cy="59" r="6"/><circle class="vNode wine" cx="52" cy="24" r="5"/><circle class="vNode" cx="128" cy="98" r="5"/>'},
+  {name:'signal.radar',desc:'Scanning the horizon for tools worth discovering early.',svg:'<circle class="vOrbit" cx="95" cy="59" r="24"/><circle class="vOrbit rev" cx="95" cy="59" r="42"/><circle class="vOrbit" cx="95" cy="59" r="56"/><path class="vSweep" d="M95 59 L95 3 A56 56 0 0 1 134 19 Z"/><circle class="vNode wine" cx="95" cy="59" r="6"/><circle class="vNode" cx="126" cy="36" r="5"/><circle class="vNode navy" cx="64" cy="82" r="5"/>'},
+  {name:'data.flow',desc:'Evidence flows in; decisions flow out, clearer each cycle.',svg:'<rect class="vBar" x="28" y="62" width="13" height="42" rx="6"/><rect class="vBar gold" x="56" y="44" width="13" height="60" rx="6" style="animation-delay:.4s"/><rect class="vBar wine" x="84" y="70" width="13" height="34" rx="6" style="animation-delay:.8s"/><rect class="vBar" x="112" y="32" width="13" height="72" rx="6" style="animation-delay:1.2s"/><rect class="vBar gold" x="140" y="52" width="13" height="52" rx="6" style="animation-delay:1.6s"/><path class="vLine gold" d="M20 58 C60 30 104 74 172 24"/>'},
+  {name:'essence.loop',desc:'Distil, design, build, prove — then begin again, wiser.',svg:'<path class="vLine gold" d="M95 59 C55 14 14 44 34 78 C52 108 88 84 95 59 C102 34 138 10 156 42 C172 70 132 104 95 59"/><circle class="vNode wine" cx="95" cy="59" r="7"/><circle class="vNode" cx="34" cy="78" r="5"/><circle class="vNode navy" cx="156" cy="42" r="5"/>'}
+ ];
+ function viz(i,title){var k=kinds[i%kinds.length];var d=document.createElement('div');d.className='orgViz';d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label',k.name+' — '+k.desc);
+  d.innerHTML='<svg viewBox="0 0 190 118" aria-hidden="true">'+k.svg+'</svg><span class="vizTip"><b>// '+k.name+'</b>section: "'+title+'"<br>'+k.desc+'</span>';
+  d.addEventListener('click',function(){d.classList.toggle('open')});return d}
+ document.querySelectorAll('.orgDivision').forEach(function(sec,i){var head=sec.querySelector('.orgDivHead');if(!head||head.querySelector('.orgViz'))return;var t=(sec.querySelector('h2')||{}).textContent||'Essentia';head.appendChild(viz(i,t.trim()));head.classList.add('hasViz')});
+ var hero=document.querySelector('.orgHero');if(hero&&!hero.querySelector('.heroViz')){var hv=viz(1,'Essentia');hv.classList.add('heroViz');hv.removeAttribute('tabindex');hero.appendChild(hv)}
 })();
