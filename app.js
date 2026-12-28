@@ -544,3 +544,35 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  }
 })();
 /* heroes8-end */
+
+/* ===== motion22: creative hero, projects rail + indexes ===== */
+(function(){
+ var hero=document.querySelector('.orgHero');
+ if(hero&&location.pathname==='/'&&!hero.querySelector('.heroCreative')){
+  var d=document.createElement('div');d.className='heroCreative';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 400 400"><defs><radialGradient id="hcCore"><stop offset="0" stop-color="#FFF7E2"/><stop offset=".55" stop-color="#E7C88B"/><stop offset="1" stop-color="#C8A26A" stop-opacity=".15"/></radialGradient></defs>'
+  +'<g class="hcSpin"><circle cx="200" cy="200" r="158" fill="none" stroke="#243F5E" stroke-width="1.6" stroke-dasharray="3 11" opacity=".65"/><circle cx="200" cy="42" r="8" fill="#C8A26A"/><circle cx="337" cy="279" r="7" fill="#5E2326"/><circle cx="63" cy="279" r="7" fill="#243F5E"/></g>'
+  +'<g class="hcSpinR"><circle cx="200" cy="200" r="116" fill="none" stroke="#C8A26A" stroke-width="1.8" stroke-dasharray="4 9" opacity=".8"/><circle cx="316" cy="200" r="6" fill="#243F5E"/><circle cx="84" cy="200" r="6" fill="#C8A26A"/></g>'
+  +'<path class="hcDash" d="M62 292 C130 196 118 104 200 200 C282 296 270 104 338 108" fill="none" stroke="#5E2326" stroke-width="3" stroke-linecap="round" opacity=".72"/>'
+  +'<path class="hcDash" d="M54 150 C138 226 262 174 346 250" fill="none" stroke="#243F5E" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>'
+  +'<circle cx="200" cy="200" r="58" fill="url(#hcCore)"/><circle cx="200" cy="200" r="27" fill="#FFF7E2" opacity=".92"/>'
+  +'<text x="200" y="216" text-anchor="middle" font-size="42" font-weight="800" fill="#0C1A2C">λ</text>'
+  +'<circle class="hcNode" cx="116" cy="104" r="6" fill="#C8A26A"/><circle class="hcNode" cx="292" cy="92" r="5" fill="#5E2326" style="animation-delay:.8s"/><circle class="hcNode" cx="318" cy="302" r="6" fill="#243F5E" style="animation-delay:1.5s"/><circle class="hcNode" cx="88" cy="318" r="5" fill="#C8A26A" style="animation-delay:2.1s"/></svg>'
+  +'<span class="heroChip c1">AI CORE</span><span class="heroChip c2">PROJECTS</span><span class="heroChip c3">ESSENCE</span>';
+  hero.appendChild(d);
+ }
+ if(location.pathname==='/projects/'){
+  var map=document.querySelector('.orgMap');
+  if(map&&!document.querySelector('.projRail')){
+   var rail=document.createElement('nav');rail.className='projRail';rail.setAttribute('aria-label','Project categories');
+   rail.innerHTML='<a href="#tools-repositories">Tools & Repositories</a><a href="#websites-platforms">Websites & Platforms</a><a href="#publications">Publications</a><a href="#in-formation">In Formation</a>';
+   map.insertAdjacentElement('afterend',rail);
+  }
+  var n=0;
+  document.querySelectorAll('.orgCard .orgCardImg').forEach(function(img){
+   var card=img.closest('.orgCard');if(!card||card.querySelector('.projIndex'))return;n++;
+   var b=document.createElement('span');b.className='projIndex';b.textContent=String(n).padStart(2,'0');card.appendChild(b);
+  });
+ }
+})();
+/* motion22-end */
