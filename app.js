@@ -238,3 +238,168 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('.orgDivision').forEach(function(sec,i){var head=sec.querySelector('.orgDivHead');if(!head||head.querySelector('.orgViz'))return;var t=(sec.querySelector('h2')||{}).textContent||'Essentia';head.appendChild(viz(i,t.trim()));head.classList.add('hasViz')});
  var hero=document.querySelector('.orgHero');if(hero&&!hero.querySelector('.heroViz')){var hv=viz(1,'Essentia');hv.classList.add('heroViz');hv.removeAttribute('tabindex');hero.appendChild(hv)}
 })();
+
+/* ===== neuralbg6: AI neural-network background =====
+   Drifting nodes, distance-based connections, travelling data pulses.
+   Navy / gold / burgundy on ivory. Nothing follows the cursor. */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLS = [
+    {c:'36,63,94',  w:.52},   /* royal navy  */
+    {c:'200,162,106',w:.30},  /* gold        */
+    {c:'94,35,38',  w:.18}    /* burgundy    */
+  ];
+  function pickCol(){var r=Math.random(),a=0;for(var i=0;i<COLS.length;i++){a+=COLS[i].w;if(r<a)return COLS[i].c}return COLS[0].c}
+  function makeNet(canvas, density, linkDist, alpha){
+    var ctx = canvas.getContext('2d');
+    var W=0,H=0,nodes=[],pulses=[],raf=0,running=true,t=0;
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(devicePixelRatio||1, 1.5);
+      W = Math.max(1,r.width); H = Math.max(1,r.height);
+      canvas.width = W*dpr; canvas.height = H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.round(Math.min(110, Math.max(34, W*H/density)));
+      nodes = [];
+      for(var i=0;i<n;i++){
+        var hub = Math.random()<.09;
+        nodes.push({
+          x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22,
+          r: hub? 2.6+Math.random()*1.4 : 1.1+Math.random()*1.5,
+          col:pickCol(), hub:hub, ph:Math.random()*6.283
+        });
+      }
+      pulses = [];
+    }
+    function spawnPulse(){
+      if(pulses.length>26 || nodes.length<2) return;
+      var a = nodes[(Math.random()*nodes.length)|0];
+      var best=null,bd=1e9;
+      for(var i=0;i<nodes.length;i++){var b=nodes[i];if(b===a)continue;
+        var dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;
+        if(d<bd && d<linkDist*linkDist){bd=d;best=b}}
+      if(best) pulses.push({a:a,b:best,p:0,sp:.006+Math.random()*.010,col:Math.random()<.6?'200,162,106':a.col});
+    }
+    function frame(){
+      if(!running) return;
+      t += .016;
+      ctx.clearRect(0,0,W,H);
+      var i,j,a,b,dx,dy,d;
+      for(i=0;i<nodes.length;i++){a=nodes[i];
+        a.x+=a.vx; a.y+=a.vy;
+        if(a.x<-20)a.x=W+20; if(a.x>W+20)a.x=-20;
+        if(a.y<-20)a.y=H+20; if(a.y>H+20)a.y=-20;
+      }
+      /* connections */
+      ctx.lineWidth = 1;
+      for(i=0;i<nodes.length;i++){a=nodes[i];
+        for(j=i+1;j<nodes.length;j++){b=nodes[j];
+          dx=b.x-a.x; dy=b.y-a.y; d=dx*dx+dy*dy;
+          if(d<linkDist*linkDist){
+            var o=(1-Math.sqrt(d)/linkDist)*.34*alpha;
+            ctx.strokeStyle='rgba(36,63,94,'+o.toFixed(3)+')';
+            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          }
+        }
+      }
+      /* data pulses travelling along links */
+      if(Math.random()<.30) spawnPulse();
+      for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.p+=pu.sp;
+        if(pu.p>=1){pulses.splice(i,1);continue}
+        var x=pu.a.x+(pu.b.x-pu.a.x)*pu.p, y=pu.a.y+(pu.b.y-pu.a.y)*pu.p;
+        var fade=Math.sin(pu.p*Math.PI);
+        var g=ctx.createRadialGradient(x,y,0,x,y,9);
+        g.addColorStop(0,'rgba('+pu.col+','+(.85*fade*alpha)+')');
+        g.addColorStop(1,'rgba('+pu.col+',0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,9,0,6.283);ctx.fill();
+        ctx.fillStyle='rgba('+pu.col+','+(.95*fade*alpha)+')';
+        ctx.beginPath();ctx.arc(x,y,1.8,0,6.283);ctx.fill();
+      }
+      /* nodes with soft breathing glow */
+      for(i=0;i<nodes.length;i++){a=nodes[i];
+        var br=.75+.25*Math.sin(t*1.4+a.ph);
+        if(a.hub){
+          var hg=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,16);
+          hg.addColorStop(0,'rgba('+a.col+','+(.30*br*alpha)+')');
+          hg.addColorStop(1,'rgba('+a.col+',0)');
+          ctx.fillStyle=hg;ctx.beginPath();ctx.arc(a.x,a.y,16,0,6.283);ctx.fill();
+          ctx.strokeStyle='rgba('+a.col+','+(.45*br*alpha)+')';
+          ctx.beginPath();ctx.arc(a.x,a.y,a.r+4.5+Math.sin(t*1.4+a.ph)*1.2,0,6.283);ctx.stroke();
+        }
+        ctx.fillStyle='rgba('+a.col+','+((a.hub?.95:.72)*br*alpha)+')';
+        ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.283);ctx.fill();
+      }
+      if(!reduce) raf=requestAnimationFrame(frame);
+    }
+    resize();
+    frame(); /* one frame always (static under reduced-motion) */
+    var rto; addEventListener('resize',function(){clearTimeout(rto);rto=setTimeout(function(){resize();if(reduce)frame()},180)});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){running=false;cancelAnimationFrame(raf)}
+      else if(!reduce && canvas.isConnected){running=true;raf=requestAnimationFrame(frame)}
+    });
+    return {stop:function(){running=false;cancelAnimationFrame(raf)}};
+  }
+  /* site-wide background */
+  var site=document.createElement('canvas');
+  site.id='neuralBg'; site.setAttribute('aria-hidden','true');
+  document.body.prepend(site);
+  makeNet(site, 21000, 132, .8);
+  /* intro gate background (stronger, denser) */
+  var gate=document.getElementById('gate');
+  if(gate){
+    var gc=document.createElement('canvas');
+    gc.className='neuralGate'; gc.setAttribute('aria-hidden','true');
+    var inner=gate.querySelector('.fxInner');
+    gate.insertBefore(gc, inner||null);
+    var net=makeNet(gc, 13000, 148, 1);
+    new MutationObserver(function(){ if(!gate.isConnected) net.stop(); })
+      .observe(document.body,{childList:true});
+  }
+})();
+/* neuralbg6-end */
+
+/* ===== hero7: animated wordmark + essence artwork (home only) ===== */
+(function(){
+  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+  var hero=document.querySelector('.orgHero'); if(!hero||hero.querySelector('.heroName'))return;
+  var name=document.createElement('div'); name.className='heroName';
+  name.setAttribute('aria-label','EΣΣΞNTIλ ∞ Enterprise');
+  var letters=[['E',''],['Σ','royal'],['Σ',''],['Ξ','wine'],['N',''],['T','royal'],['I',''],['λ','gold']];
+  letters.forEach(function(L,i){
+    var s=document.createElement('span');s.className='hn '+L[1];s.textContent=L[0];
+    s.style.animationDelay=(i*.09)+'s,'+(1+i*.14)+'s';name.appendChild(s);
+  });
+  var inf=document.createElement('span');inf.className='hn hnInf';inf.textContent='∞';
+  inf.style.animationDelay='.78s,1.2s';name.appendChild(inf);
+  var wrap=document.createElement('div');wrap.appendChild(name);
+  var ent=document.createElement('span');ent.className='hnEnt';ent.textContent='ENTERPRISE';
+  name.insertAdjacentElement('afterend',ent);
+  var h1=hero.querySelector('h1');
+  hero.insertBefore(wrap,h1);
+  /* essence artwork: ocean vortex arms around a heart of light */
+  function arm(rot,col){
+    return '<path class="eaArm" stroke="'+col+'" transform="rotate('+rot+' 200 200)" '+
+      'd="M200 200 C 236 168, 292 176, 306 224 C 318 266, 288 306, 244 308"/>';
+  }
+  var art=document.createElement('div');art.className='essenceArt';art.setAttribute('aria-hidden','true');
+  art.innerHTML='<svg viewBox="0 0 400 400">'+
+    '<defs><radialGradient id="eaGlow"><stop offset="0%" stop-color="#E7C88B" stop-opacity=".85"/>'+
+    '<stop offset="45%" stop-color="#C8A26A" stop-opacity=".32"/><stop offset="100%" stop-color="#C8A26A" stop-opacity="0"/></radialGradient></defs>'+
+    '<circle cx="200" cy="200" r="150" fill="url(#eaGlow)"/>'+
+    '<g class="eaSpinR"><circle class="eaRing" cx="200" cy="200" r="168" stroke="#243F5E"/>'+
+    '<circle class="eaRing" cx="200" cy="200" r="132" stroke="#C8A26A"/></g>'+
+    '<g class="eaSpin">'+arm(0,'#0C1A2C')+arm(120,'#C8A26A')+arm(240,'#5E2326')+'</g>'+
+    '<g class="eaSpinR">'+
+      '<circle class="eaNode" cx="200" cy="32" r="5" fill="#C8A26A"/>'+
+      '<circle class="eaNode" cx="345" cy="284" r="4" fill="#243F5E" style="animation-delay:.8s"/>'+
+      '<circle class="eaNode" cx="55" cy="284" r="4.5" fill="#5E2326" style="animation-delay:1.6s"/>'+
+      '<circle class="eaNode" cx="332" cy="200" r="3.4" fill="#C8A26A" style="animation-delay:2.2s"/>'+
+    '</g>'+
+    '<circle class="eaHeart" cx="200" cy="200" r="17" fill="#E7C88B"/>'+
+    '<circle class="eaHeart" cx="200" cy="200" r="8" fill="#FFF7E2"/>'+
+    '</svg>';
+  hero.appendChild(art);
+})();
+/* hero7-end */

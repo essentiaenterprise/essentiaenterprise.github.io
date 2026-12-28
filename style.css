@@ -1223,3 +1223,37 @@ body.orgPage{animation-duration:15s}
 @media(max-width:760px){.orgDivision{padding:28px 0 4px}.orgKicker{font-size:10px;letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){body.orgPage,.orgAurora i,.orgAurora::after,#gate.fxGate .fxVortex,#gate.fxGate .fxAurora i,#gate.fxGate .fxAurora::before,#gate.fxGate .fxAurora::after,header .brand .logo canvas,footer .brand .logo,.rightsLogo,.core .logo{animation:none!important}}
 /* polish5-end */
+
+/* ===== neuralbg6: AI neural background (intro + site) ===== */
+#neuralBg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85}
+#gate.fxGate .neuralGate{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
+#gate.fxGate.open .neuralGate{opacity:0;transition:opacity .45s ease}
+@media(prefers-reduced-motion:reduce){#neuralBg,#gate.fxGate .neuralGate{opacity:.6}}
+/* neuralbg6-end */
+
+/* ===== hero7: animated wordmark + essence artwork (home hero) ===== */
+.heroName{display:flex;align-items:baseline;gap:.10em;margin:16px 0 2px;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,54px);letter-spacing:.10em;line-height:1;color:var(--ink)}
+.heroName .hn{display:inline-block;opacity:0;animation:hnRise .9s cubic-bezier(.22,1,.36,1) forwards,hnFloat 5.2s ease-in-out infinite}
+.heroName .hn.gold{color:var(--gold)} .heroName .hn.wine{color:var(--wine)} .heroName .hn.royal{color:var(--royal)}
+.heroName .hnInf{color:var(--gold);font-size:.82em;animation:hnRise .9s cubic-bezier(.22,1,.36,1) forwards,hnPulse 2.8s ease-in-out infinite;text-shadow:0 0 22px rgba(200,162,106,.55)}
+.hnEnt{display:block;font-size:11px;letter-spacing:.52em;color:var(--wine);font-weight:800;margin-top:7px;opacity:0;animation:hnRise 1s cubic-bezier(.22,1,.36,1) .85s forwards}
+@keyframes hnRise{from{opacity:0;transform:translateY(22px) rotateX(55deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hnFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes hnPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.14);opacity:1}}
+.essenceArt{position:absolute;right:clamp(10px,3vw,54px);top:50%;transform:translateY(-50%);width:min(340px,32vw);aspect-ratio:1;pointer-events:none;z-index:0}
+.essenceArt svg{width:100%;height:100%;overflow:visible}
+.essenceArt .eaSpin{transform-origin:200px 200px;animation:eaTurn 38s linear infinite}
+.essenceArt .eaSpinR{transform-origin:200px 200px;animation:eaTurnR 52s linear infinite}
+.essenceArt .eaArm{fill:none;stroke-linecap:round;stroke-width:13}
+.essenceArt .eaRing{fill:none;stroke-width:1.4;stroke-dasharray:3 9;opacity:.65}
+.essenceArt .eaHeart{transform-origin:200px 200px;animation:eaHeart 3s ease-in-out infinite}
+.essenceArt .eaNode{animation:eaNode 3.4s ease-in-out infinite}
+@keyframes eaTurn{to{transform:rotate(360deg)}}
+@keyframes eaTurnR{to{transform:rotate(-360deg)}}
+@keyframes eaHeart{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.18);opacity:1}}
+@keyframes eaNode{0%,100%{opacity:.45}50%{opacity:1}}
+.orgHero .heroViz{display:none!important}
+@media(max-width:900px){.essenceArt{width:210px;right:-34px;opacity:.55}.heroName{font-size:clamp(26px,8vw,40px)}}
+@media(max-width:560px){.essenceArt{width:170px;right:-46px;top:34%;opacity:.45}}
+@media(prefers-reduced-motion:reduce){.heroName .hn,.heroName .hnInf,.hnEnt,.essenceArt .eaSpin,.essenceArt .eaSpinR,.essenceArt .eaHeart,.essenceArt .eaNode{animation:none!important;opacity:1}}
+/* hero7-end */
