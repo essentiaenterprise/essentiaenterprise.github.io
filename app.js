@@ -352,7 +352,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   hero.insertBefore(wrap,h1);
   /* logo12: Lambda Infinity symbol artwork */
   var art=document.createElement('div');art.className='essenceArt essenceLogoArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo15" alt="" width="900" height="686">';
+  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo17" alt="" width="900" height="686">';
   hero.appendChild(art);
 })();
 /* hero7-end */
