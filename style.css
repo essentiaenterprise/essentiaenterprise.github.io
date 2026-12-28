@@ -823,6 +823,16 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* projects1 organised layout */
 .orgMain{max-width:1180px;margin:0 auto;padding:130px 22px 90px}
 .orgHero{padding:56px 0 34px;max-width:860px}
@@ -878,3 +888,91 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 @media(max-width:640px){.orgMain{padding:112px 16px 70px}.orgHero{padding-top:30px}.orgDivision{padding-top:46px}.orgFounder{padding:26px}.orgMap{padding:20px}}
 @media(prefers-reduced-motion:reduce){.orgMain{animation:none}.orgBtn,.orgCard,.orgMapGrid a{transition:none}#pageVeil{transition:none}}
 /* projects1-end */
+
+/* polish2 deep organisation + intro/transition animation (content/layout of intro unchanged) */
+body.orgPage{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 34%,#F7F1E6 72%,#E8EDF3 100%)}
+.orgMain{max-width:1240px;padding:126px 26px 96px;animation:polishEnter .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes polishEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.orgHero{position:relative;overflow:hidden;max-width:none;padding:clamp(38px,6vw,72px);border-radius:34px;border:1px solid rgba(200,162,106,.45);background:radial-gradient(720px 420px at 88% -10%,rgba(231,200,139,.55),transparent 62%),radial-gradient(560px 420px at -8% 115%,rgba(36,63,94,.18),transparent 62%),linear-gradient(135deg,rgba(255,255,255,.92),rgba(245,247,250,.78));box-shadow:0 30px 70px rgba(12,26,44,.10)}
+.orgHero::after{content:none}
+.orgHero>*{position:relative;z-index:1}
+.orgHero h1{font-size:clamp(40px,6vw,68px);max-width:760px}
+.orgLead{max-width:680px}
+.orgMap{position:sticky;top:104px;z-index:40;margin:22px 0 6px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.82);box-shadow:0 16px 40px rgba(12,26,44,.08)}
+.orgMap h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#5E2326;margin:2px 4px 10px;font-family:"Space Grotesk",monospace}
+.orgMapGrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.orgMapGrid a{padding:12px 14px;border-radius:14px;background:rgba(245,247,250,.9)}
+.orgMapGrid strong{font-size:15px}
+.orgMapGrid small{font-size:13px}
+.orgDivision{padding:58px 0 4px;scroll-margin-top:210px}
+.orgDivHead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:48px;align-items:end;max-width:none;margin-bottom:24px}
+.orgDivHead .orgKicker{grid-column:1/-1}
+.orgDivHead h2{margin:8px 0 0}
+.orgDivHead p:last-child{margin:0;max-width:520px;justify-self:end}
+.orgCards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.orgCard{position:relative;overflow:hidden;padding:26px 26px 24px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,250,.88))}
+.orgCard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#1A314D,#C8A26A 55%,#5E2326);opacity:.85}
+.orgCards>.orgCard:only-child{max-width:none}
+.orgCard .orgBtn{margin-top:8px}
+.orgCard .orgStatus{display:block;width:fit-content;margin:14px 0 12px}
+.orgStatus{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(231,200,139,.32);border:1px solid rgba(200,162,106,.55);font-size:13px}
+.orgDivision>.orgText,.orgDivision>.orgList{background:rgba(255,255,255,.82);border:1px solid rgba(26,49,77,.12);border-radius:22px;padding:28px 30px;max-width:880px}
+.orgDivision>.orgList{padding-left:48px}
+.reveal{transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+/* page transition: pearl curtain sweep with gold edge, logo + wordmark */
+#pageVeil{position:fixed;inset:0;z-index:999;pointer-events:none;visibility:hidden;background:linear-gradient(155deg,#FFFFFF,#F5F7FA 45%,#E8EDF3 78%,#E7C88B 135%);clip-path:inset(0 0 100% 0 round 0 0 30px 30px);transition:clip-path .46s cubic-bezier(.76,0,.24,1),visibility 0s .5s;opacity:1}
+#pageVeil::before{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:3px;transform:none;background:linear-gradient(90deg,#1A314D,#C8A26A,#5E2326)}
+#pageVeil::after{content:"EΣΣΞNTIλ ∞";position:absolute;left:50%;right:auto;top:50%;bottom:auto;width:auto;height:auto;background:none;white-space:nowrap;transform:translate(-50%,-38%);font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.16em;color:#0C1A2C;font-size:clamp(17px,3vw,24px);opacity:0;transition:opacity .3s ease .12s,transform .46s cubic-bezier(.22,1,.36,1) .05s}
+#pageVeil i{position:absolute;left:50%;right:auto;bottom:auto;top:calc(50% - 92px);width:74px;height:74px;margin-left:-37px;background:none;text-align:center;font-family:Manrope,sans-serif;font-weight:800;font-size:118px;line-height:74px;color:#C8A26A}opacity:0;transform:scale(.82) rotate(-14deg);transition:opacity .32s ease .1s,transform .5s cubic-bezier(.22,1,.36,1) .05s}
+#pageVeil.on{visibility:visible;clip-path:inset(0 0 0 0 round 0 0 0 0);transition:clip-path .46s cubic-bezier(.76,0,.24,1)}
+#pageVeil.on::after{opacity:1;transform:translate(-50%,-50%)}
+#pageVeil.on i{opacity:1;transform:scale(1) rotate(0)}
+#pageVeil i::after{content:"∞"}
+#pageVeil b{display:none}
+/* intro animation only: same page, same content, same order */
+#gate.fxGate .fxStrips i{margin-left:-1px}
+#gate.fxGate .fxStrips i:first-child{margin-left:0}
+#gate.fxGate .fxStrips i,#gate.fxGate .fxStrips i:nth-child(2),#gate.fxGate .fxStrips i:nth-child(3),#gate.fxGate .fxStrips i:nth-child(4),#gate.fxGate .fxStrips i:nth-child(5){background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE);background-size:100% 220%;animation:polishBg 18s ease-in-out infinite alternate;transition:transform .88s cubic-bezier(.76,0,.24,1)}
+@keyframes polishBg{from{background-position:50% 0%}to{background-position:50% 100%}}
+#gate.fxGate .fxGlow{animation:polishGlow 11s ease-in-out infinite alternate}
+@keyframes polishGlow{from{opacity:.82;transform:scale(1)}to{opacity:1;transform:scale(1.045)}}
+#gate.fxGate .fxWaves path{animation:fxDash 34s linear infinite}
+#gate.fxGate .fxTop{animation:polishFadeDown .9s cubic-bezier(.22,1,.36,1) .15s both}
+@keyframes polishFadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#gate.fxGate .fxVortex{animation:polishVortexIn 1.5s cubic-bezier(.22,1,.36,1) both,polishVortexIdle 16s ease-in-out 1.6s infinite}
+@keyframes polishVortexIn{from{opacity:0;transform:scale(.9) rotate(-16deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes polishVortexIdle{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(7deg) translateY(-5px)}}
+#gate.fxGate .fxArm{stroke-dasharray:100;stroke-dashoffset:100;animation:polishDraw 1.25s cubic-bezier(.65,0,.25,1) forwards}
+#gate.fxGate .fxArm.a1{animation-delay:.18s}
+#gate.fxGate .fxArm.a2{animation-delay:.36s}
+@keyframes polishDraw{to{stroke-dashoffset:0}}
+#gate.fxGate .fxDot{opacity:0;animation:polishDot .7s ease forwards}
+#gate.fxGate .fxDot:nth-of-type(1){animation-delay:1.05s}#gate.fxGate .fxDot:nth-of-type(2){animation-delay:1.15s}#gate.fxGate .fxDot:nth-of-type(3){animation-delay:1.25s}#gate.fxGate .fxDot:nth-of-type(4){animation-delay:1.35s}#gate.fxGate .fxDot:nth-of-type(5){animation-delay:1.45s}#gate.fxGate .fxDot:nth-of-type(6){animation-delay:1.55s}#gate.fxGate .fxDot:nth-of-type(7){animation-delay:1.65s}
+@keyframes polishDot{from{opacity:0}to{opacity:.9}}
+#gate.fxGate .fxHeart{animation:polishHeart 3.2s ease-in-out 1.2s infinite;transform-origin:100px 100px}
+@keyframes polishHeart{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.22);opacity:1}}
+#gate.fxGate .fxWord{animation:polishRiseBlur 1s cubic-bezier(.22,1,.36,1) .45s both;font-variant-numeric:tabular-nums}
+#gate.fxGate .fxTag{animation:polishRiseBlur .9s cubic-bezier(.22,1,.36,1) 1s both}
+#gate.fxGate .fxCode{animation:polishRiseBlur .9s cubic-bezier(.22,1,.36,1) 1.14s both}
+#gate.fxGate .fxEntry{animation:polishRiseBlur .9s cubic-bezier(.22,1,.36,1) 1.28s both}
+#gate.fxGate .hint{animation:polishFade .8s ease 1.45s both}
+#gate.fxGate .fxFields{animation:polishFade .8s ease 1.55s both}
+@keyframes polishRiseBlur{from{opacity:0;transform:translateY(20px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes polishFade{from{opacity:0}to{opacity:1}}
+#gate.fxGate .caret{animation:polishCaret 1.1s ease-in-out infinite}
+@keyframes polishCaret{0%,100%{opacity:1}50%{opacity:.15}}
+#gate.fxGate #enterBtn{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+#gate.fxGate #enterBtn:hover{transform:translateY(-2px)}
+#gate.fxGate .fxCount{animation:polishFade .8s ease .35s both}
+#gate.fxGate .fxCount span{font-variant-numeric:tabular-nums}
+#gate.fxGate .fxBar i{transform-origin:left;transition:none}
+#gate.fxGate.open .fxInner{opacity:0;transform:scale(.985) translateY(-10px);filter:blur(5px);transition:opacity .38s ease,transform .5s cubic-bezier(.22,1,.36,1),filter .38s ease;animation:none}
+#gate.fxGate.open .fxGlow{opacity:0;transition:opacity .45s ease}
+#gate.fxGate.open .fxStrips i{transform:translateY(-101%)}
+#gate.fxGate.open .fxStrips i:nth-child(2){transition-delay:.055s}
+#gate.fxGate.open .fxStrips i:nth-child(3){transition-delay:.11s}
+#gate.fxGate.open .fxStrips i:nth-child(4){transition-delay:.165s}
+#gate.fxGate.open .fxStrips i:nth-child(5){transition-delay:.22s}
+@media(max-width:760px){.orgMain{padding:118px 16px 72px}.orgMap{position:static}.orgHero{padding:34px 24px;border-radius:26px}.orgMap{top:118px}.orgDivision{scroll-margin-top:250px}.orgDivHead{grid-template-columns:1fr}.orgDivHead p:last-child{justify-self:start}.orgCards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.orgMain,#gate.fxGate .fxStrips i,#gate.fxGate .fxGlow,#gate.fxGate .fxWaves path,#gate.fxGate .fxTop,#gate.fxGate .fxVortex,#gate.fxGate .fxArm,#gate.fxGate .fxDot,#gate.fxGate .fxHeart,#gate.fxGate .fxWord,#gate.fxGate .fxTag,#gate.fxGate .fxCode,#gate.fxGate .fxEntry,#gate.fxGate .hint,#gate.fxGate .fxFields,#gate.fxGate .fxCount{animation:none!important}#gate.fxGate .fxArm{stroke-dashoffset:0}#gate.fxGate .fxDot{opacity:.9}#pageVeil,#pageVeil::after,#pageVeil i{transition:none!important}}
+/* polish2-end */
