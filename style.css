@@ -881,6 +881,42 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* projects1 organised layout */
 .orgMain{max-width:1180px;margin:0 auto;padding:130px 22px 90px}
 .orgHero{padding:56px 0 34px;max-width:860px}
@@ -1129,3 +1165,61 @@ footer{margin-top:38px}
 @media(max-width:760px){.orgMain{padding:104px 14px 52px}.orgDivision{padding:30px 0 2px}.orgProse{columns:1;padding:22px 20px}.orgCards{grid-template-columns:1fr}.orgDivHead.hasViz{grid-template-columns:minmax(0,1fr) 128px;column-gap:14px}.orgViz{width:128px;height:86px}.vizTip{right:-8px}header{width:calc(100% - 14px);padding:8px 10px;gap:8px;border-radius:20px}nav.main{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:none;padding:8px 12px}header .brand b{font-size:13.5px}header .brand small{font-size:8px;letter-spacing:.26em}}
 @media(prefers-reduced-motion:reduce){body.orgPage,.orgAurora i,#gate.fxGate .fxAurora::after,.orgViz .vLine,.orgViz .vOrbit,.orgViz .vNode,.orgViz .vBar,.orgViz .vSweep{animation:none!important}nav.main a,nav.main a::after,.cmdBtn,.vizTip{transition:none!important}}
 /* visual4-end */
+
+/* polish5 heading colours + continuous vortex + living backgrounds + section order */
+/* --- heading colour & format system (PDF palette only) --- */
+.orgKicker{display:inline-flex;justify-self:start;align-self:start;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:linear-gradient(120deg,rgba(94,35,38,.10),rgba(200,162,106,.16));border:1px solid rgba(200,162,106,.45);color:var(--wine);font-size:11px;letter-spacing:.20em}
+.orgKicker::before{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--champ),var(--gold) 60%,var(--wine));flex:none}
+.orgHero h1{background:linear-gradient(102deg,var(--ink) 18%,var(--petrol) 46%,var(--royal) 72%,var(--wine) 118%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orgHero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--champ) 45%,var(--wine) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orgDivHead{position:relative}
+.orgDivHead::before{content:"";position:absolute;top:-1px;left:0;width:min(220px,42%);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--wine),var(--gold),var(--champ),transparent)}
+.orgDivHead h2{background:linear-gradient(100deg,var(--ink) 30%,var(--petrol) 62%,var(--royal));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.12}
+.orgDivHead>p:last-of-type{color:#3d5269}
+.orgCard h3{color:var(--petrol)}
+.orgCard:nth-child(3n+1) h3{color:var(--ink)}
+.orgCard:nth-child(3n+2) h3{color:var(--royal)}
+.orgCard:nth-child(3n) h3{color:var(--wine)}
+.orgTag{color:var(--gold);font-family:"Space Grotesk",monospace;letter-spacing:.16em;font-size:11px;font-weight:700;text-transform:uppercase}
+.orgCard:nth-child(3n) .orgTag{color:var(--wine)}
+.orgCard:nth-child(3n+2) .orgTag{color:var(--royal)}
+.orgMap h2{color:var(--ink);font-family:Manrope,sans-serif}
+.orgMapGrid strong{color:var(--petrol)}
+.orgMapGrid a:hover strong{color:var(--wine)}
+footer h4{color:var(--champ);letter-spacing:.18em}
+.footCta h2 em{font-style:normal;color:var(--gold)}
+.orgCrumb a{color:var(--wine);font-weight:700}
+/* --- tidier sections: rhythm, balance, no giant gaps --- */
+.orgDivision{padding:34px 0 6px}
+.orgDivHead{margin-bottom:16px;padding-top:22px}
+.orgCards{gap:16px}
+.orgCard{border-top:3px solid rgba(200,162,106,.55)}
+.orgCard:nth-child(3n+2){border-top-color:rgba(36,63,94,.55)}
+.orgCard:nth-child(3n){border-top-color:rgba(94,35,38,.55)}
+.orgProse{margin-bottom:16px}
+.orgMap{margin:18px 0 4px}
+.orgHero{margin-bottom:6px}
+/* --- vortex keeps moving, everywhere it appears --- */
+@keyframes polish5VortexTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes polish5VortexSway{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.05)}}
+#gate.fxGate .fxVortex{animation:polishVortexIn 1.5s cubic-bezier(.22,1,.36,1) both,polish5VortexTurn 34s linear 1.6s infinite;transform-origin:50% 50%}
+header .brand .logo canvas{animation:polish5VortexSway 11s ease-in-out infinite;transform-origin:50% 50%}
+footer .brand .logo,.rightsLogo{animation:polish5VortexTurn 40s linear infinite;transform-origin:50% 50%}
+.core .logo{animation:polish5VortexTurn 44s linear infinite!important}
+/* --- living animated backgrounds: site + intro, clearly moving, calm --- */
+body.orgPage{animation-duration:15s}
+.orgAurora i{opacity:.9}
+.orgAurora i:nth-child(1){animation-duration:13s}
+.orgAurora i:nth-child(2){animation-duration:16s}
+.orgAurora i:nth-child(3){animation-duration:14s}
+.orgAurora::after{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 32%,rgba(231,200,139,.20) 46%,rgba(255,255,255,.28) 52%,rgba(94,35,38,.10) 60%,transparent 72%);animation:polish5Sheen 11s ease-in-out infinite alternate;pointer-events:none;filter:blur(28px);opacity:.75}
+@keyframes polish5Sheen{from{transform:translateX(-14%) rotate(0deg)}to{transform:translateX(14%) rotate(2deg)}}
+#gate.fxGate .fxAurora i{opacity:.85}
+#gate.fxGate .fxAurora i:nth-child(1){animation-duration:11s}
+#gate.fxGate .fxAurora i:nth-child(2){animation-duration:14s}
+#gate.fxGate .fxAurora i:nth-child(3){animation-duration:12s}
+#gate.fxGate .fxAurora::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 42%,transparent 0deg,rgba(231,200,139,.20) 55deg,transparent 120deg,rgba(36,63,94,.14) 190deg,transparent 255deg,rgba(94,35,38,.12) 315deg,transparent 360deg);animation:polish5VortexTurn 46s linear infinite;pointer-events:none}
+#gate.fxGate .fxAurora::after{animation-duration:17s;opacity:.65}
+@media(max-width:760px){.orgDivision{padding:28px 0 4px}.orgKicker{font-size:10px;letter-spacing:.16em}}
+@media(prefers-reduced-motion:reduce){body.orgPage,.orgAurora i,.orgAurora::after,#gate.fxGate .fxVortex,#gate.fxGate .fxAurora i,#gate.fxGate .fxAurora::before,#gate.fxGate .fxAurora::after,header .brand .logo canvas,footer .brand .logo,.rightsLogo,.core .logo{animation:none!important}}
+/* polish5-end */

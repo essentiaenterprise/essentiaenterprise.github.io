@@ -128,6 +128,90 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  },46);
 })();
 
+
+/* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var word=$('#fxWord');if(!word)return;
+ var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
+ var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var frames=58,frame=0;
+ word.classList.add('scrambling');
+ var timer=setInterval(function(){
+  frame++;
+  var lock=Math.floor(Math.pow(frame/frames,1.55)*TARGET.length),out='';
+  for(var i=0;i<TARGET.length;i++){
+   if(TARGET[i]===' '){out+=' ';continue}
+   out+= i<lock ? TARGET[i] : glyphs[Math.floor(Math.random()*glyphs.length)];
+  }
+  word.textContent=out;
+  if(frame>=frames){clearInterval(timer);word.innerHTML=FINAL;word.classList.remove('scrambling');word.classList.add('settled')}
+ },46);
+})();
+
+
+/* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var word=$('#fxWord');if(!word)return;
+ var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
+ var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var frames=58,frame=0;
+ word.classList.add('scrambling');
+ var timer=setInterval(function(){
+  frame++;
+  var lock=Math.floor(Math.pow(frame/frames,1.55)*TARGET.length),out='';
+  for(var i=0;i<TARGET.length;i++){
+   if(TARGET[i]===' '){out+=' ';continue}
+   out+= i<lock ? TARGET[i] : glyphs[Math.floor(Math.random()*glyphs.length)];
+  }
+  word.textContent=out;
+  if(frame>=frames){clearInterval(timer);word.innerHTML=FINAL;word.classList.remove('scrambling');word.classList.add('settled')}
+ },46);
+})();
+
+
+/* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var word=$('#fxWord');if(!word)return;
+ var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
+ var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var frames=58,frame=0;
+ word.classList.add('scrambling');
+ var timer=setInterval(function(){
+  frame++;
+  var lock=Math.floor(Math.pow(frame/frames,1.55)*TARGET.length),out='';
+  for(var i=0;i<TARGET.length;i++){
+   if(TARGET[i]===' '){out+=' ';continue}
+   out+= i<lock ? TARGET[i] : glyphs[Math.floor(Math.random()*glyphs.length)];
+  }
+  word.textContent=out;
+  if(frame>=frames){clearInterval(timer);word.innerHTML=FINAL;word.classList.remove('scrambling');word.classList.add('settled')}
+ },46);
+})();
+
+
+/* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var word=$('#fxWord');if(!word)return;
+ var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
+ var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
+ var frames=58,frame=0;
+ word.classList.add('scrambling');
+ var timer=setInterval(function(){
+  frame++;
+  var lock=Math.floor(Math.pow(frame/frames,1.55)*TARGET.length),out='';
+  for(var i=0;i<TARGET.length;i++){
+   if(TARGET[i]===' '){out+=' ';continue}
+   out+= i<lock ? TARGET[i] : glyphs[Math.floor(Math.random()*glyphs.length)];
+  }
+  word.textContent=out;
+  if(frame>=frames){clearInterval(timer);word.innerHTML=FINAL;word.classList.remove('scrambling');word.classList.add('settled')}
+ },46);
+})();
+
 /* visual4 aurora background + frameless animated AI visuals with code explanations */
 (function(){
  if(!document.querySelector('.orgAurora')){var a=document.createElement('div');a.className='orgAurora';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';document.body.prepend(a)}
@@ -136,9 +220,19 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   {name:'orbit.system',desc:'Projects orbit one essence; learning travels between rooms.',svg:'<ellipse class="vOrbit" cx="95" cy="59" rx="82" ry="34"/><ellipse class="vOrbit rev" cx="95" cy="59" rx="62" ry="48"/><circle class="vNode" cx="95" cy="59" r="11"/><circle class="vNode navy" cx="177" cy="59" r="6"/><circle class="vNode wine" cx="52" cy="24" r="5"/><circle class="vNode" cx="128" cy="98" r="5"/>'},
   {name:'signal.radar',desc:'Scanning the horizon for tools worth discovering early.',svg:'<circle class="vOrbit" cx="95" cy="59" r="24"/><circle class="vOrbit rev" cx="95" cy="59" r="42"/><circle class="vOrbit" cx="95" cy="59" r="56"/><path class="vSweep" d="M95 59 L95 3 A56 56 0 0 1 134 19 Z"/><circle class="vNode wine" cx="95" cy="59" r="6"/><circle class="vNode" cx="126" cy="36" r="5"/><circle class="vNode navy" cx="64" cy="82" r="5"/>'},
   {name:'data.flow',desc:'Evidence flows in; decisions flow out, clearer each cycle.',svg:'<rect class="vBar" x="28" y="62" width="13" height="42" rx="6"/><rect class="vBar gold" x="56" y="44" width="13" height="60" rx="6" style="animation-delay:.4s"/><rect class="vBar wine" x="84" y="70" width="13" height="34" rx="6" style="animation-delay:.8s"/><rect class="vBar" x="112" y="32" width="13" height="72" rx="6" style="animation-delay:1.2s"/><rect class="vBar gold" x="140" y="52" width="13" height="52" rx="6" style="animation-delay:1.6s"/><path class="vLine gold" d="M20 58 C60 30 104 74 172 24"/>'},
+  {name:'agents.mesh',desc:'Agents hand work to each other around one goal.',svg:'<path class="vLine" d="M95 22 L40 52 L95 86 L150 52 Z M40 52 H150 M95 22 V86"/><circle class="vNode wine" cx="95" cy="22" r="6"/><circle class="vNode" cx="40" cy="52" r="6"/><circle class="vNode navy" cx="150" cy="52" r="6"/><circle class="vNode" cx="95" cy="86" r="7"/><circle class="vNode navy" cx="95" cy="54" r="5"/>'},
+  {name:'model.layers',desc:'Transformer layers refine meaning step by step.',svg:'<path class="vLine gold" d="M35 28 H155 M45 48 H145 M55 68 H135 M65 88 H125"/><circle class="vNode" cx="35" cy="28" r="5"/><circle class="vNode navy" cx="145" cy="48" r="5"/><circle class="vNode wine" cx="55" cy="68" r="5"/><circle class="vNode" cx="125" cy="88" r="5"/><path class="vLine" d="M95 18 V100"/>'},
+  {name:'vector.space',desc:'Knowledge mapped as vectors, retrieved by meaning.',svg:'<path class="vLine" d="M25 100 L95 18 L168 100 M95 18 V100 M52 70 H140"/><circle class="vNode wine" cx="95" cy="18" r="6"/><circle class="vNode" cx="52" cy="70" r="5"/><circle class="vNode navy" cx="140" cy="70" r="5"/><circle class="vNode" cx="95" cy="100" r="6"/><circle class="vNode navy" cx="74" cy="46" r="4"/><circle class="vNode" cx="118" cy="46" r="4"/>'},
+  {name:'training.loop',desc:'Train, evaluate, adjust — the loop that learns.',svg:'<path class="vLine gold" d="M150 34 A52 34 0 1 0 158 74"/><path class="vLine wine" d="M158 58 L158 78 L138 70"/><circle class="vNode navy" cx="95" cy="59" r="8"/><path class="vLine" d="M62 92 C80 78 112 78 130 92"/>'},
+  {name:'command.shell',desc:'One clear command; the system answers with work.',svg:'<path class="vLine gold" d="M34 34 L62 54 L34 74"/><path class="vLine" d="M76 78 H142"/><circle class="vNode wine" cx="158" cy="78" r="5"/><circle class="vNode" cx="34" cy="34" r="4"/><circle class="vNode navy" cx="34" cy="74" r="4"/>'},
+  {name:'project.map',desc:'Every project placed, classified and connected.',svg:'<path class="vLine" d="M30 88 C58 40 84 96 108 48 C126 14 150 34 166 26"/><circle class="vNode navy" cx="30" cy="88" r="6"/><circle class="vNode" cx="78" cy="72" r="6"/><circle class="vNode wine" cx="108" cy="48" r="6"/><circle class="vNode" cx="166" cy="26" r="6"/><path class="vLine gold" d="M30 88 L78 72 L108 48 L166 26"/>'},
+  {name:'trust.shield',desc:'Trust checked before anything is promoted.',svg:'<path class="vLine gold" d="M95 16 C116 28 138 30 152 26 C152 66 132 92 95 106 C58 92 38 66 38 26 C52 30 74 28 95 16 Z"/><path class="vLine wine" d="M72 58 L90 76 L122 40"/>'},
+  {name:'vision.compass',desc:'Direction first: essence points the way.',svg:'<circle class="vOrbit" cx="95" cy="59" r="44"/><path class="vLine wine" d="M95 59 L122 30 L104 68 Z"/><path class="vLine gold" d="M95 59 L68 88 L86 50 Z"/><circle class="vNode navy" cx="95" cy="59" r="6"/>'},
+  {name:'book.pages',desc:'Writing that thinks slowly, so systems act wisely.',svg:'<path class="vLine" d="M95 30 C76 18 52 16 34 24 V92 C52 84 76 86 95 98 C114 86 138 84 156 92 V24 C138 16 114 18 95 30 Z M95 30 V98"/><path class="vLine gold" d="M46 42 C60 37 76 38 86 44 M104 44 C116 38 132 37 144 42 M46 62 C60 57 76 58 86 64 M104 64 C116 58 132 57 144 62"/>'},
+  {name:'sustainable.wave',desc:'Light systems, flowing without waste.',svg:'<path class="vLine gold" d="M14 44 C44 20 66 68 96 44 C126 20 148 68 178 44"/><path class="vLine" d="M14 68 C44 44 66 92 96 68 C126 44 148 92 178 68"/><path class="vLine wine" d="M14 90 C44 70 66 110 96 90 C126 70 148 110 178 90"/><circle class="vNode" cx="96" cy="44" r="5"/>'},
   {name:'essence.loop',desc:'Distil, design, build, prove — then begin again, wiser.',svg:'<path class="vLine gold" d="M95 59 C55 14 14 44 34 78 C52 108 88 84 95 59 C102 34 138 10 156 42 C172 70 132 104 95 59"/><circle class="vNode wine" cx="95" cy="59" r="7"/><circle class="vNode" cx="34" cy="78" r="5"/><circle class="vNode navy" cx="156" cy="42" r="5"/>'}
  ];
- function viz(i,title){var k=kinds[i%kinds.length];var d=document.createElement('div');d.className='orgViz';d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label',k.name+' — '+k.desc);
+ var pageSeed=[...location.pathname].reduce(function(a,c){return a+c.charCodeAt(0)},0);function viz(i,title){var k=kinds[(i*2+pageSeed)%kinds.length];var d=document.createElement('div');d.className='orgViz';d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label',k.name+' — '+k.desc);
   d.innerHTML='<svg viewBox="0 0 190 118" aria-hidden="true">'+k.svg+'</svg><span class="vizTip"><b>// '+k.name+'</b>section: "'+title+'"<br>'+k.desc+'</span>';
   d.addEventListener('click',function(){d.classList.toggle('open')});return d}
  document.querySelectorAll('.orgDivision').forEach(function(sec,i){var head=sec.querySelector('.orgDivHead');if(!head||head.querySelector('.orgViz'))return;var t=(sec.querySelector('h2')||{}).textContent||'Essentia';head.appendChild(viz(i,t.trim()));head.classList.add('hasViz')});
