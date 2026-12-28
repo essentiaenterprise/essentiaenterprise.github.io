@@ -95,24 +95,25 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* renewal1: staggered reveals (no cursor tracking anywhere) */
 (function(){var groups={};$$('.reveal').forEach(function(el){var p=el.parentElement;var k=p?(p.className||p.tagName):'x';groups[k]=(groups[k]||0)+1;el.style.transitionDelay=Math.min((groups[k]-1)%6,5)*70+'ms'})})();
 
-/* polish2 intro animation: synchronised counter, bar and scramble (same intro page) */
-(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
- var num=$('#fxNum'),bar=$('#fxBarFill'),word=$('#fxWord');
- var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var DUR=reduced?10:1650,t0=performance.now();
- var easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- (function tick(now){var p=Math.min(1,(now-t0)/DUR),e=easeIO(p),v=Math.round(e*100);
-  if(num)num.textContent=String(v).padStart(3,'0');
-  if(bar){bar.style.width='100%';bar.style.transform='scaleX('+e+')'}
-  if(p<1)requestAnimationFrame(tick)})(t0);
- if(word&&!reduced){var target='ESSENTIA',glyphs='ΣΞ∞01',start=performance.now()+420,last=0;
-  (function scr(now){if(now-last<72){requestAnimationFrame(scr);return}last=now;
-   var p=Math.min(1,Math.max(0,(now-start)/1180)),done=Math.floor(easeIO(p)*target.length),out='';
-   for(var i=0;i<target.length;i++){var ch=i<done?target[i]:glyphs[(i*3+Math.floor(now/140))%glyphs.length];
-    out+=(i===target.length-1&&done>=target.length)?'<em>'+ch+'</em>':ch}
-   word.innerHTML=out;if(p<1)requestAnimationFrame(scr);else word.innerHTML='ESSENTI<em>A</em>'})(start)}
-})();
 
 
 /* projects1 transitions: labelled veil between pages, calm entrance */
 (function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.textContent='EΣΣΞNTIλ ∞';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
+
+
+
+
+
+/* rich3 intro word cycle: many writings, fast, settling once on the new name */
+(function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
+ var word=$('#fxWord');if(!word)return;
+ var FINAL='EΣΣΞNTIλ <em>∞</em>';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;return}
+ var words=['ESSENTIA','INTELLIGENCE','ESSENCE','AI CORE','AGENTS','MODELS','SYSTEMS','PROJECTS','VISION','SUSTAINABLE','ENTERPRISE','AUTOMATION','DECISIONS','DISCOVERY','RADAR ∞','SKOPOS','NOESIS','ΣΥΣΤΗΜΑ','ΟΥΣΙΑ','ΛΟΓΟΣ','ΑΛΗΘΕΙΑ','ΣΟΦΙΑ','ΚΑΙΡΟΣ','ΦΩΣ','EΣΣΞNTIA','ESSΞNTIA','EΣΣΞNTIλ','ESSENTIA ∞'];
+ var i=0,start=performance.now()+250;
+ (function step(now){if(!document.body.contains(word))return;
+  if(now<start){requestAnimationFrame(step);return}
+  if(i<words.length){word.textContent=words[i++];setTimeout(function(){requestAnimationFrame(step)},i<words.length-4?62:125)}
+  else{word.innerHTML=FINAL}
+ })(performance.now());
+})();

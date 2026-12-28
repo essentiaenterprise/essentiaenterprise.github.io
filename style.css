@@ -833,6 +833,34 @@ main .card p,main .tile p,main .prin p,main .faq p{max-width:62ch}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* projects1 organised layout */
 .orgMain{max-width:1180px;margin:0 auto;padding:130px 22px 90px}
 .orgHero{padding:56px 0 34px;max-width:860px}
@@ -976,3 +1004,25 @@ body.orgPage{background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 34%,#F7F1E6 72
 @media(max-width:760px){.orgMain{padding:118px 16px 72px}.orgMap{position:static}.orgHero{padding:34px 24px;border-radius:26px}.orgMap{top:118px}.orgDivision{scroll-margin-top:250px}.orgDivHead{grid-template-columns:1fr}.orgDivHead p:last-child{justify-self:start}.orgCards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.orgMain,#gate.fxGate .fxStrips i,#gate.fxGate .fxGlow,#gate.fxGate .fxWaves path,#gate.fxGate .fxTop,#gate.fxGate .fxVortex,#gate.fxGate .fxArm,#gate.fxGate .fxDot,#gate.fxGate .fxHeart,#gate.fxGate .fxWord,#gate.fxGate .fxTag,#gate.fxGate .fxCode,#gate.fxGate .fxEntry,#gate.fxGate .hint,#gate.fxGate .fxFields,#gate.fxGate .fxCount{animation:none!important}#gate.fxGate .fxArm{stroke-dashoffset:0}#gate.fxGate .fxDot{opacity:.9}#pageVeil,#pageVeil::after,#pageVeil i{transition:none!important}}
 /* polish2-end */
+
+/* rich3 restored richness + intro aurora + fast word cycle */
+.orgProse{max-width:880px;background:rgba(255,255,255,.82);border:1px solid rgba(26,49,77,.12);border-radius:22px;padding:30px 34px;margin-bottom:18px}
+.orgProse p{font-size:17.5px;line-height:1.85;color:#243F5E;margin:0 0 16px}
+.orgProse p:last-child{margin-bottom:0}
+#gate.fxGate .fxWaves,#gate.fxGate .fxCount,#gate.fxGate .fxBar{display:none!important}
+#gate.fxGate .fxAurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#gate.fxGate .fxAurora i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform,opacity}
+#gate.fxGate .fxAurora i:nth-child(1){width:62vmax;height:62vmax;left:-18vmax;top:-26vmax;background:radial-gradient(circle,rgba(231,200,139,.85),rgba(231,200,139,0) 65%);animation:richAurora1 16s ease-in-out infinite alternate}
+#gate.fxGate .fxAurora i:nth-child(2){width:56vmax;height:56vmax;right:-20vmax;top:-14vmax;background:radial-gradient(circle,rgba(36,63,94,.42),rgba(36,63,94,0) 65%);animation:richAurora2 20s ease-in-out infinite alternate}
+#gate.fxGate .fxAurora i:nth-child(3){width:58vmax;height:58vmax;left:22vw;bottom:-34vmax;background:radial-gradient(circle,rgba(94,35,38,.34),rgba(200,162,106,.28) 45%,rgba(94,35,38,0) 68%);animation:richAurora3 18s ease-in-out infinite alternate}
+@keyframes richAurora1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,6vmax) scale(1.12)}}
+@keyframes richAurora2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-8vmax,9vmax) scale(.96)}}
+@keyframes richAurora3{from{transform:translate(0,0) scale(.96);opacity:.42}to{transform:translate(-6vmax,-7vmax) scale(1.1);opacity:.62}}
+#gate.fxGate .fxWord{min-height:1.15em;white-space:nowrap}
+#gate.fxGate .fxWord em{font-style:normal;color:#C8A26A}
+#gate.fxGate .fxFields{position:relative;z-index:2;margin-top:26px}
+#gate.fxGate .fxStrips i{background:linear-gradient(180deg,#FFFFFF,#F5F7FA 42%,#E8EDF3 78%,#DCE5EE)!important;animation:none!important}
+#gate.fxGate.open .fxAurora{opacity:0;transition:opacity .5s ease}
+@media(max-width:640px){.orgProse{padding:24px 20px}#gate.fxGate .fxWord{font-size:clamp(34px,11vw,54px)}}
+@media(prefers-reduced-motion:reduce){#gate.fxGate .fxAurora i{animation:none!important}}
+/* rich3-end */
