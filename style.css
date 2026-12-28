@@ -1,5 +1,5 @@
 
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326;--mut:#5b6b7d;--line:rgba(12,26,44,.12)}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326;--mut:#5b6b7d;--line:rgba(12,26,44,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff,var(--cloud) 40%,#fff);line-height:1.65;overflow-x:hidden}
 body.locked{overflow:hidden}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.08;margin:0 0 14px}h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.03em}h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em}h3{font-size:19px}p{margin:0 0 12px;color:#33465c}a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:0 22px}
 #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--gold),var(--wine));width:0;z-index:90}
@@ -1332,7 +1332,7 @@ body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E
 /* featured10-end */
 
 /* ===== logo12: Lambda Infinity symbol replaces every vortex ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21')}
 .logo{background:var(--logo) center/contain no-repeat!important;border-radius:0!important;animation:logo12Float 7s ease-in-out infinite!important}
 header .brand .logo{width:58px;height:40px;flex:none}
 header .brand .logo canvas{display:none!important}
@@ -1357,7 +1357,7 @@ header .brand .logo,footer .brand .logo,.rightsLogo,.orgFounderMark .logo,.core 
 /* logo12-end */
 
 /* ===== logo13: name inside infinity, coordinated with backgrounds ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21')}
 .logo{background:var(--logo) center/contain no-repeat!important}
 header .brand .logo{width:64px!important;height:42px!important}
 footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shadow(0 4px 12px rgba(231,200,139,.35))}
@@ -1385,7 +1385,7 @@ footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shado
 @media(max-width:560px){.essenceLogoFig{padding:16px 16px 0}.essenceLogoFig figcaption{margin:12px -16px 0}}
 
 /* ===== logo14: integrated Lambda Infinity symbol in every logo place ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21')}
 header .brand .logo{width:62px!important;height:50px!important}
 footer .brand .logo{width:76px!important;height:60px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:16px!important;padding:2px;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 24px rgba(231,200,139,.22)}
 .rightsLogo{width:48px!important;height:38px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:10px!important}
@@ -1402,14 +1402,14 @@ footer .brand .logo{width:76px!important;height:60px!important;background:rgba(2
 /* logo14-end */
 
 /* ===== logo16: gold-main Lambda Infinity; previous pearl/navy/gold/burgundy theme restored & re-asserted ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
 html{background:#F6F1E7}
 body{background:linear-gradient(180deg,#FFFDF8 0%,#F8F3E9 34%,#F1F4F7 68%,#EDF1F5 100%)!important}
 footer .brand .logo,.rightsLogo{background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important}
 /* logo16-end */
 
 /* ===== logo17: neat aligned integrated Lambda Infinity; gold main, dark navy touch, rare red; previous theme restored ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21');--w:#fff;--cloud:#F5F7FA;--silver:#E8EDF3;--ink:#0C1A2C;--petrol:#1A314D;--royal:#243F5E;--gold:#C8A26A;--champ:#E7C88B;--wine:#5E2326}
 html{background:#F6F1E7}
 body{background:linear-gradient(180deg,#FFFDF8 0%,#F8F3E9 34%,#F1F4F7 68%,#EDF1F5 100%)!important}
 header .brand{display:flex!important;align-items:center!important;gap:12px!important}
@@ -1433,7 +1433,7 @@ footer .brand .logo{width:72px!important;height:55px!important;flex:none!importa
 /* logo17-end */
 
 /* ===== logo18: redesigned clean Lambda Infinity symbol; gold main, navy hairline, rare burgundy essence ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21')}
 header .brand .logo{width:58px!important;height:40px!important}
 footer .brand .logo{width:76px!important;height:53px!important}
 .rightsLogo{width:44px!important;height:31px!important}
@@ -1447,7 +1447,7 @@ footer .brand .logo{width:76px!important;height:53px!important}
 /* logo18-end */
 
 /* ===== logo19: Essence Wave Sigil coordinated with name/site/intro; animated; footer direct on navy ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20');--logo-light:url('/assets/essentia-symbol-light.svg?v=20261228-logo20')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21');--logo-light:url('/assets/essentia-symbol-light.svg?v=20261229-wordmark21')}
 @keyframes waveSigilFloat{0%,100%{transform:translateY(0) rotate(-.35deg);filter:drop-shadow(0 4px 10px rgba(200,162,106,.28))}50%{transform:translateY(-3px) rotate(.35deg);filter:drop-shadow(0 9px 18px rgba(200,162,106,.48))}}
 header .brand{display:flex!important;align-items:center!important;gap:11px!important}
 header .brand .logo{width:66px!important;height:36px!important;flex:none!important;background:var(--logo) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;animation:waveSigilFloat 7s ease-in-out infinite!important}
@@ -1465,14 +1465,14 @@ footer .brand .logo{width:82px!important;height:45px!important;flex:none!importa
 .essenceLogoFig{text-align:center!important;background:linear-gradient(145deg,#FFFDF7,#F7F0E2 58%,#EFE3CC)!important}
 .essenceLogoFig img{width:min(460px,86%)!important;margin:14px auto 20px!important;animation:waveSigilFloat 10s ease-in-out infinite!important}
 .footWord.footLogo{max-width:520px!important;margin:28px auto 10px!important;padding:10px 18px 4px!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important}
-.footWord.footLogo img{display:block!important;width:min(330px,76%)!important;height:auto!important;margin:0 auto!important;content:url('/assets/essentia-symbol-light.svg?v=20261228-logo20')!important;filter:drop-shadow(0 10px 24px rgba(231,200,139,.28))!important;animation:waveSigilFloat 10s ease-in-out infinite!important}
+.footWord.footLogo img{display:block!important;width:min(330px,76%)!important;height:auto!important;margin:0 auto!important;content:url('/assets/essentia-symbol-light.svg?v=20261229-wordmark21')!important;filter:drop-shadow(0 10px 24px rgba(231,200,139,.28))!important;animation:waveSigilFloat 10s ease-in-out infinite!important}
 @media(max-width:900px){.essenceArt.essenceLogoArt{display:none!important}header .brand .logo{width:58px!important;height:32px!important}}
 @media(max-width:560px){header .brand .logo{width:52px!important;height:29px!important}#gate.fxGate .fxFullLogo{width:min(270px,76vw)!important}footer .brand .logo{width:70px!important;height:39px!important}.footWord.footLogo img{width:min(270px,82%)!important}}
 @media(prefers-reduced-motion:reduce){header .brand .logo,footer .brand .logo,#gate.fxGate .fxFullLogo,.essenceArt.essenceLogoArt img,.essenceLogoFig img,.footWord.footLogo img{animation:none!important}}
 /* logo19-end */
 
 /* ===== logo20: one lockup everywhere — symbol left, EΣΣΞNTIλ navy right, ENTERPRISE burgundy beneath ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo20');--logo-light:url('/assets/essentia-symbol-light.svg?v=20261228-logo20');--brand-ink:#0C1A2C;--brand-burgundy:#5E2326;--brand-burgundy-light:#D9A49B}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261229-wordmark21');--logo-light:url('/assets/essentia-symbol-light.svg?v=20261229-wordmark21');--brand-ink:#0C1A2C;--brand-burgundy:#5E2326;--brand-burgundy-light:#D9A49B}
 .brand{display:flex!important;align-items:center!important;text-decoration:none!important}
 .brand>span:last-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;line-height:1!important}
 .brand b{display:block!important;color:var(--brand-ink)!important;font-family:Manrope,Inter,sans-serif!important;font-weight:800!important;letter-spacing:.045em!important;line-height:1!important;white-space:nowrap!important}
@@ -1513,3 +1513,46 @@ footer .brand b{font-size:24px!important;color:#F5F7FA!important}footer .brand s
 }
 @media(prefers-reduced-motion:reduce){.heroLockup .heroLockSymbol{animation:none!important}}
 /* logo20-end */
+
+/* ===== wordmark21: no symbol anywhere — EΣΣΞNTIλ itself is the logo, ENTERPRISE beneath ===== */
+:root{--logo:none;--logo-light:none;--brand-ink:#0C1A2C;--brand-gold:#C8A26A;--brand-burgundy:#5E2326;--brand-burgundy-light:#D9A49B}
+.logo,.rightsLogo,.fxFullLogo,.heroLockSymbol,.footWord.footLogo,#pageVeil i,.essenceArt.essenceLogoArt{display:none!important}
+.brand{gap:0!important}
+.brand>span:last-child,.lockupFigText,.heroLockText,#gate.fxGate .fxLockText{display:inline-flex!important;flex-direction:column!important;align-items:stretch!important;line-height:1!important}
+.brand b,.lockupFigText b{color:var(--brand-ink)!important;font-family:Manrope,Inter,sans-serif!important;font-weight:800!important;letter-spacing:.055em!important;line-height:1!important;white-space:nowrap!important}
+.wmLambda{color:var(--brand-gold)!important}
+.brand small,.lockupFigText small,.hnEnt,#gate.fxGate .fxLockText small{display:block!important;color:var(--brand-burgundy)!important;font-family:Manrope,Inter,sans-serif!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;text-align:left!important}
+header .brand b{font-size:21px!important}
+header .brand small{font-size:8px!important;letter-spacing:.86em!important;margin-top:5px!important;margin-right:-.86em!important}
+footer .brand b{font-size:26px!important;color:#F5F7FA!important}
+footer .brand small{font-size:10px!important;letter-spacing:.86em!important;margin-top:6px!important;margin-right:-.86em!important;color:var(--brand-burgundy-light)!important}
+.rights{gap:8px!important}
+#gate.fxGate .fxLockup{display:block!important;width:fit-content!important;max-width:94vw!important;margin:0 auto!important;text-align:center!important}
+#gate.fxGate .fxLockText{align-items:stretch!important;text-align:center!important}
+#gate.fxGate .fxLockText .fxWord{margin:0!important;color:var(--brand-ink)!important;font-size:clamp(58px,8vw,92px)!important;font-weight:800!important;letter-spacing:.055em!important;line-height:1!important;text-align:center!important}
+#gate.fxGate .fxLockText small{font-size:clamp(14px,2vw,21px)!important;letter-spacing:1.55em!important;margin-top:14px!important;margin-right:-1.55em!important;text-align:center!important}
+.heroLockup{display:block!important;width:fit-content!important;max-width:100%!important;margin:0 0 28px!important}
+.heroName{display:flex!important;color:var(--brand-ink)!important;font-size:50px!important;font-weight:800!important;letter-spacing:.055em!important;line-height:1!important}
+.heroName .hn{color:var(--brand-ink)!important}
+.heroName .hn.gold{color:var(--brand-gold)!important}
+.hnEnt{font-size:13px!important;letter-spacing:1.28em!important;margin-top:10px!important;margin-right:-1.28em!important}
+.essenceLogoFig .lockupFig{display:flex!important;align-items:center!important;justify-content:center!important;margin:26px auto 30px!important}
+.lockupFigText{align-items:stretch!important;text-align:center!important}
+.lockupFigText b{font-size:54px!important;text-align:center!important}
+.lockupFigText small{font-size:14px!important;letter-spacing:1.35em!important;margin-top:11px!important;margin-right:-1.35em!important;text-align:center!important}
+.orgFounderMark{display:block!important;width:fit-content!important}
+.orgFounderMark .lockupFigText{align-items:stretch!important;text-align:left!important}
+.orgFounderMark .lockupFigText b{font-size:30px!important;text-align:left!important}
+.orgFounderMark .lockupFigText small{font-size:9px!important;letter-spacing:.86em!important;margin-top:6px!important;margin-right:-.86em!important;text-align:left!important}
+#pageVeil b{font-family:Manrope,Inter,sans-serif!important;font-weight:800!important;letter-spacing:.055em!important;color:var(--brand-ink)!important;text-align:center!important;line-height:1.5!important}
+#pageVeil b small{display:block!important;color:var(--brand-burgundy)!important;font-size:8px!important;letter-spacing:.86em!important;margin-right:-.86em!important}
+@media(max-width:900px){header .brand b{font-size:18px!important}header .brand small{font-size:7px!important}}
+@media(max-width:560px){
+ header .brand b{font-size:16px!important}header .brand small{font-size:6.5px!important;letter-spacing:.78em!important;margin-right:-.78em!important;margin-top:4px!important}
+ #gate.fxGate .fxLockText .fxWord{font-size:46px!important}#gate.fxGate .fxLockText small{font-size:11px!important;letter-spacing:1.45em!important;margin-right:-1.45em!important;margin-top:10px!important}
+ .heroName{font-size:36px!important}.hnEnt{font-size:10px!important;letter-spacing:1.18em!important;margin-right:-1.18em!important;margin-top:8px!important}
+ footer .brand b{font-size:22px!important}footer .brand small{font-size:8.5px!important}
+ .lockupFigText b{font-size:38px!important}.lockupFigText small{font-size:10.5px!important;letter-spacing:1.25em!important;margin-right:-1.25em!important}
+ .orgFounderMark .lockupFigText b{font-size:26px!important}
+}
+/* wordmark21-end */

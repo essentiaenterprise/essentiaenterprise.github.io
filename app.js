@@ -70,7 +70,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* projects1 transitions: labelled veil between pages, calm entrance */
-(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.textContent='EΣΣΞNTIλ';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
+(function(){var v=document.getElementById('pageVeil');if(v&&!v.querySelector('b')){var b=document.createElement('b');b.innerHTML='EΣΣΞNTI<span style="color:#C8A26A">λ</span><small>ENTERPRISE</small>';b.style.cssText='position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Manrope,sans-serif;letter-spacing:.14em;color:#0C1A2C;font-size:20px';v.appendChild(b)}})();
 
 
 
@@ -343,7 +343,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var s=document.createElement('span');s.className='hn '+L[1];s.textContent=L[0];
     s.style.animationDelay=(i*.09)+'s,'+(1+i*.14)+'s';name.appendChild(s);
   });
-  var wrap=document.createElement('div');wrap.className='heroLockup';var sym=document.createElement('img');sym.className='heroLockSymbol';sym.src='/assets/essentia-logo.svg?v=20261228-logo20';sym.alt='';sym.width=1200;sym.height=650;var lockText=document.createElement('span');lockText.className='heroLockText';lockText.appendChild(name);wrap.appendChild(sym);wrap.appendChild(lockText);
+  var wrap=document.createElement('div');wrap.className='heroLockup';var lockText=document.createElement('span');lockText.className='heroLockText';lockText.appendChild(name);wrap.appendChild(lockText);
   var ent=document.createElement('span');ent.className='hnEnt';ent.textContent='ENTERPRISE';
   lockText.appendChild(ent);
   var h1=hero.querySelector('h1');
