@@ -1331,8 +1331,8 @@ body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E
 @media (prefers-reduced-motion:reduce){.orgCardImg img{transition:none}.orgCard:hover .orgCardImg img{transform:none}}
 /* featured10-end */
 
-/* ===== logo12: Essence Infinity symbol replaces every vortex ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo13')}
+/* ===== logo12: Lambda Infinity symbol replaces every vortex ===== */
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo14')}
 .logo{background:var(--logo) center/contain no-repeat!important;border-radius:0!important;animation:logo12Float 7s ease-in-out infinite!important}
 header .brand .logo{width:58px;height:40px;flex:none}
 header .brand .logo canvas{display:none!important}
@@ -1357,7 +1357,7 @@ header .brand .logo,footer .brand .logo,.rightsLogo,.orgFounderMark .logo,.core 
 /* logo12-end */
 
 /* ===== logo13: name inside infinity, coordinated with backgrounds ===== */
-:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo13')}
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo14')}
 .logo{background:var(--logo) center/contain no-repeat!important}
 header .brand .logo{width:64px!important;height:42px!important}
 footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shadow(0 4px 12px rgba(231,200,139,.35))}
@@ -1383,3 +1383,20 @@ footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shado
 .essenceLogoFig{max-width:980px;margin-left:auto;margin-right:auto;padding:26px 34px 0}
 .essenceLogoFig figcaption{margin:18px -34px 0}
 @media(max-width:560px){.essenceLogoFig{padding:16px 16px 0}.essenceLogoFig figcaption{margin:12px -16px 0}}
+
+/* ===== logo14: integrated Lambda Infinity symbol in every logo place ===== */
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo14')}
+header .brand .logo{width:62px!important;height:50px!important}
+footer .brand .logo{width:76px!important;height:60px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:16px!important;padding:2px;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 24px rgba(231,200,139,.22)}
+.rightsLogo{width:48px!important;height:38px!important;background:rgba(255,253,247,.94) var(--logo) center/88% no-repeat!important;border-radius:10px!important}
+.orgFounderMark .logo{width:210px!important;height:166px!important}
+#gate.fxGate .fxFullLogo{width:min(430px,76vw)!important;height:auto;border-radius:0!important;filter:drop-shadow(0 24px 40px rgba(12,26,44,.20))}
+.essenceArt.essenceLogoArt{width:min(480px,40vw)}
+.essenceArt.essenceLogoArt img{filter:drop-shadow(0 28px 46px rgba(12,26,44,.20))}
+.essenceLogoFig{text-align:center}
+.essenceLogoFig img{width:min(560px,86%)!important;margin:8px auto 18px}
+.footWord.footLogo{max-width:520px;text-align:center}
+.footWord.footLogo img{width:min(330px,78%)!important;margin:0 auto}
+@media(max-width:900px){header .brand .logo{width:54px!important;height:44px!important}.essenceArt.essenceLogoArt{width:320px}}
+@media(max-width:560px){header .brand .logo{width:48px!important;height:39px!important}#gate.fxGate .fxFullLogo{width:min(320px,82vw)!important}footer .brand .logo{width:64px!important;height:51px!important}}
+/* logo14-end */

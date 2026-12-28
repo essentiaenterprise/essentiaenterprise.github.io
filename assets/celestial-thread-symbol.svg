@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" role="img" aria-label="Celestial Thread symbol: lambda woven by a golden thread into infinity">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" role="img" aria-label="Lambda Infinity symbol: lambda woven by a golden infinity ribbon into infinity">
 <defs><linearGradient id="thread" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E2326"/><stop offset=".35" stop-color="#C8A26A"/><stop offset=".7" stop-color="#E7C88B"/><stop offset="1" stop-color="#C8A26A"/></linearGradient>
 <linearGradient id="lam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243F5E"/><stop offset="1" stop-color="#0C1A2C"/></linearGradient></defs>
 <path d="M10 118 C35 82 52 132 78 108 C98 90 112 88 130 88 M185 88 C168 60 130 60 130 88 C130 116 168 116 185 88 C202 60 240 60 240 88 C240 116 202 116 185 88 Z" fill="none" stroke="url(#thread)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="640" stroke-dashoffset="640"><animate attributeName="stroke-dashoffset" values="640;0" dur="2.4s" fill="freeze"/></path>

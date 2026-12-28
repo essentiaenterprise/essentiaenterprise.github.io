@@ -57,7 +57,7 @@ addEventListener('scroll',()=>hdr?.classList.toggle('scrolled',scrollY>40),{pass
 /* copyright year: 2026 now, rolls over automatically every Jan 1 */
 $$('.copyYear').forEach(el=>el.textContent=new Date().getFullYear());
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* logo12: header symbol is the Essence Infinity λ∞ (CSS background), symbol only */
+/* logo12: header symbol is the Lambda Infinity λ∞ (CSS background), symbol only */
 
 /* mobile2: keep active nav item visible in scrollable header */
 (function(){var nav=document.querySelector('nav.main'),on=nav&&nav.querySelector('a.on');
@@ -350,9 +350,9 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   name.insertAdjacentElement('afterend',ent);
   var h1=hero.querySelector('h1');
   hero.insertBefore(wrap,h1);
-  /* logo12: Essence Infinity full logo artwork (no heart) */
+  /* logo12: Lambda Infinity symbol artwork */
   var art=document.createElement('div');art.className='essenceArt essenceLogoArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo13" alt="" width="1600" height="618">';
+  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo14" alt="" width="900" height="707">';
   hero.appendChild(art);
 })();
 /* hero7-end */
@@ -396,7 +396,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    '<path class="phDash" d="M214 182 C236 170 268 168 296 178 M214 220 C236 208 268 206 296 216 M214 258 C236 246 268 244 296 254" fill="none" stroke="'+WINE+'" stroke-width="2.4"/>'+
    '<path class="phDash" d="M138 104 C166 78 190 118 214 92 C232 72 252 92 268 76" fill="none" stroke="'+GOLD+'" stroke-width="2.6"/>'+
    node(138,104,6,GOLD)+node(214,92,6,WINE,.8)+node(268,76,6,ROY,1.6)+'</g>',
- /* Essence: golden infinity ribbon through concentric essence rings */
+ /* Essence: lambda intertwined with infinity through concentric essence rings */
  '/essence/':'<g class="phSpin">'+ring(164,GOLD,'',1.6)+'</g><g class="phSpinR">'+ring(126,ROY)+ring(88,WINE)+'</g>'+
    '<path class="phDash" d="M52 322 C130 250 96 150 200 200 C304 250 270 150 348 78" fill="none" stroke="'+GOLD+'" stroke-width="3.2" stroke-linecap="round"/>'+
    node(52,322,7,WINE)+node(348,78,7,ROY,1.2)+
@@ -410,7 +410,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
    node(92,200,13,ROY)+node(308,200,13,WINE,.9)+
    '<circle class="phPulse" cx="200" cy="200" r="19" fill="'+CH+'"/><circle cx="200" cy="200" r="8.5" fill="#FFF7E2"/>'+
    node(200,84,6,GOLD,.5)+node(200,316,6,ROY,1.4)+'</g>',
- /* Intro page hero: Essence Infinity symbol with code brackets */
+ /* Intro page hero: Lambda Infinity symbol with code brackets */
  '/intro/':'<g class="phSpin">'+ring(150,GOLD)+'</g>'+
    '<path d="M128 128 L76 200 L128 272 M272 128 L324 200 L272 272" fill="none" stroke="'+ROY+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'+
    '<circle class="phPulse" cx="200" cy="200" r="24" fill="'+CH+'"/><circle cx="200" cy="200" r="11" fill="#FFF7E2"/>'+
