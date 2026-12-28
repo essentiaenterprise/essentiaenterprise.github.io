@@ -83,7 +83,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
@@ -104,7 +104,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
@@ -125,7 +125,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
@@ -146,7 +146,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
@@ -167,7 +167,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* rich3 intro scramble: symbols, numbers and technical letters inside the name, settling once */
 (function(){var g=$('#gate');if(!g||!g.classList.contains('fxGate'))return;
  var word=$('#fxWord');if(!word)return;
- var TARGET='EΣΣΞNTIλ ∞',FINAL='EΣΣΞNTIλ <em>∞</em>';
+ var TARGET='EΣΣΞNTIλ',FINAL='EΣΣΞNTIλ';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){word.innerHTML=FINAL;word.classList.add('settled');return}
  var glyphs='ΣΞλ∞ΦΩΨΔΘΛΠ0123456789#<>/_=+*ABCDEFNTIS';
  var frames=58,frame=0;
@@ -352,7 +352,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   hero.insertBefore(wrap,h1);
   /* logo12: Lambda Infinity symbol artwork */
   var art=document.createElement('div');art.className='essenceArt essenceLogoArt';art.setAttribute('aria-hidden','true');
-  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo17" alt="" width="900" height="686">';
+  art.innerHTML='<img src="/assets/essentia-logo.svg?v=20261228-logo18" alt="" width="900" height="686">';
   hero.appendChild(art);
 })();
 /* hero7-end */
