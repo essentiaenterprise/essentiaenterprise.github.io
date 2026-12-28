@@ -44,7 +44,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   if(u.origin!==location.origin||u.pathname===location.pathname&&u.hash)return;
   e.preventDefault();veil.style.setProperty('--vx','50%');veil.style.setProperty('--vy','50%');
   requestAnimationFrame(()=>veil.classList.add('on'));
-  setTimeout(()=>location.href=u.href,470);
+  setTimeout(()=>location.href=u.href,360);
  });
  addEventListener('pageshow',()=>veil.classList.remove('on'));
 }
@@ -317,7 +317,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var site=document.createElement('canvas');
   site.id='neuralBg'; site.setAttribute('aria-hidden','true');
   document.body.prepend(site);
-  makeNet(site, 21000, 132, .8);
+  makeNet(site, 42000, 118, .55);
   /* intro gate background (stronger, denser) */
   var gate=document.getElementById('gate');
   if(gate){
@@ -325,7 +325,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     gc.className='neuralGate'; gc.setAttribute('aria-hidden','true');
     var inner=gate.querySelector('.fxInner');
     gate.insertBefore(gc, inner||null);
-    var net=makeNet(gc, 13000, 148, 1);
+    var net=makeNet(gc, 22000, 132, .85);
     new MutationObserver(function(){ if(!gate.isConnected) net.stop(); })
       .observe(document.body,{childList:true});
   }
@@ -576,3 +576,8 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  }
 })();
 /* motion22-end */
+
+/* world24-prefetch: warm next page before click */
+(function(){var seen={};function warm(a){try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||seen[u.pathname])return;seen[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l)}catch(e){}}
+document.addEventListener('pointerover',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)warm(a)},{passive:true});
+document.addEventListener('touchstart',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)warm(a)},{passive:true});})();
