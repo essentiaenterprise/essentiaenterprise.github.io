@@ -355,7 +355,7 @@ footer .foot a{padding:4px 0;font-size:14px}
 /* ===== points1: living points background, particle header logo, cursor life ===== */
 #sitePoints{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.62}
 main,footer{position:relative;z-index:1}
-#cursorHalo{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:3;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(231,200,139,.20),rgba(200,162,106,.08) 38%,transparent 68%);mix-blend-mode:multiply;will-change:transform}
+#cursorHalo{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:3;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(231,200,139,.20),rgba(200,162,106,.08) 38%,transparent 68%);will-change:transform}
 #cursorHalo.on{opacity:1}#cursorHalo.hot{background:radial-gradient(circle,rgba(231,200,139,.30),rgba(94,35,38,.10) 42%,transparent 70%)}
 /* header logo formed from points (canvas injected by app.js) */
 header .brand .logo{position:relative;background:none!important;animation:none;overflow:visible;flex:none}
@@ -1331,8 +1331,8 @@ body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E
 @media (prefers-reduced-motion:reduce){.orgCardImg img{transition:none}.orgCard:hover .orgCardImg img{transform:none}}
 /* featured10-end */
 
-/* ===== logo12: Celestial Thread symbol replaces every vortex ===== */
-:root{--logo:url('/assets/celestial-thread-symbol.svg?v=20261228-logo12')}
+/* ===== logo12: Essence Infinity symbol replaces every vortex ===== */
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo13')}
 .logo{background:var(--logo) center/contain no-repeat!important;border-radius:0!important;animation:logo12Float 7s ease-in-out infinite!important}
 header .brand .logo{width:58px;height:40px;flex:none}
 header .brand .logo canvas{display:none!important}
@@ -1343,15 +1343,43 @@ footer .brand .logo{width:76px;height:50px}
 @keyframes logo12Float{0%,100%{transform:translateY(0);filter:drop-shadow(0 3px 8px rgba(200,162,106,.25))}50%{transform:translateY(-2px);filter:drop-shadow(0 6px 14px rgba(200,162,106,.5))}}
 #gate.fxGate .fxThreadSymbol{width:clamp(230px,38vh,340px);height:auto;filter:drop-shadow(0 18px 34px rgba(12,26,44,.20));animation:logo12In 1.4s cubic-bezier(.22,1,.36,1) both,logo12Float 8s ease-in-out 1.5s infinite}
 @keyframes logo12In{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
-.essenceArt.celestialArt{width:min(460px,38vw);aspect-ratio:auto}
-.essenceArt.celestialArt img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid rgba(200,162,106,.5);box-shadow:0 34px 80px rgba(12,26,44,.35),0 0 44px rgba(200,162,106,.28);animation:logo12Float 9s ease-in-out infinite}
-.celestialLogoFig{margin:6px 0 34px;border-radius:28px;overflow:hidden;border:1px solid rgba(200,162,106,.5);box-shadow:0 30px 70px rgba(12,26,44,.28);background:#081426}
-.celestialLogoFig img{display:block;width:100%;height:auto}
-.celestialLogoFig figcaption{padding:13px 22px;font-family:'Space Grotesk',sans-serif;letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;color:#E7C88B;background:linear-gradient(90deg,#0C1A2C,#1A314D)}
-@media(max-width:900px){.essenceArt.celestialArt{width:300px;right:-70px;opacity:.5}header .brand .logo{width:50px;height:34px}}
-@media(max-width:560px){.essenceArt.celestialArt{width:240px;right:-80px;top:30%;opacity:.42}#gate.fxGate .fxThreadSymbol{width:min(250px,72vw)}}
-@media(prefers-reduced-motion:reduce){.logo,#gate.fxGate .fxThreadSymbol,.essenceArt.celestialArt img{animation:none!important}}
+.essenceArt.essenceLogoArt{width:min(460px,38vw);aspect-ratio:auto}
+.essenceArt.essenceLogoArt img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid rgba(200,162,106,.5);box-shadow:0 34px 80px rgba(12,26,44,.35),0 0 44px rgba(200,162,106,.28);animation:logo12Float 9s ease-in-out infinite}
+.essenceLogoFig{margin:6px 0 34px;border-radius:28px;overflow:hidden;border:1px solid rgba(200,162,106,.5);box-shadow:0 30px 70px rgba(12,26,44,.28);background:#081426}
+.essenceLogoFig img{display:block;width:100%;height:auto}
+.essenceLogoFig figcaption{padding:13px 22px;font-family:'Space Grotesk',sans-serif;letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;color:#E7C88B;background:linear-gradient(90deg,#0C1A2C,#1A314D)}
+@media(max-width:900px){.essenceArt.essenceLogoArt{width:300px;right:-70px;opacity:.5}header .brand .logo{width:50px;height:34px}}
+@media(max-width:560px){.essenceArt.essenceLogoArt{width:240px;right:-80px;top:30%;opacity:.42}#gate.fxGate .fxThreadSymbol{width:min(250px,72vw)}}
+@media(prefers-reduced-motion:reduce){.logo,#gate.fxGate .fxThreadSymbol,.essenceArt.essenceLogoArt img{animation:none!important}}
 
 header .brand .logo,footer .brand .logo,.rightsLogo,.orgFounderMark .logo,.core .logo{background-image:var(--logo)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
-@media(max-width:560px){.essenceArt.celestialArt{display:none!important}}
+@media(max-width:560px){.essenceArt.essenceLogoArt{display:none!important}}
 /* logo12-end */
+
+/* ===== logo13: name inside infinity, coordinated with backgrounds ===== */
+:root{--logo:url('/assets/essentia-symbol.svg?v=20261228-logo13')}
+.logo{background:var(--logo) center/contain no-repeat!important}
+header .brand .logo{width:64px!important;height:42px!important}
+footer .brand .logo{width:70px!important;height:46px!important;filter:drop-shadow(0 4px 12px rgba(231,200,139,.35))}
+.rightsLogo{width:44px!important;height:29px!important}
+#gate.fxGate .fxFullLogo{width:min(720px,90vw);height:auto;filter:drop-shadow(0 22px 38px rgba(12,26,44,.16));animation:logo12In 1.5s cubic-bezier(.22,1,.36,1) both,logo12Float 9s ease-in-out 1.6s infinite}
+.essenceArt.essenceLogoArt{width:min(560px,42vw);aspect-ratio:auto}
+.essenceArt.essenceLogoArt img{display:block;width:100%;height:auto;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 26px 44px rgba(12,26,44,.18));animation:logo12Float 9s ease-in-out infinite}
+.essenceLogoFig{margin:6px 0 34px;border-radius:30px;overflow:hidden;border:1px solid rgba(200,162,106,.55);box-shadow:0 30px 70px rgba(12,26,44,.16);background:linear-gradient(145deg,#FFFDF7,#F7F0E2 55%,#F1E7D3)}
+.essenceLogoFig img{display:block;width:100%;height:auto;}
+.essenceLogoFig figcaption{padding:14px 24px;font-family:'Space Grotesk',sans-serif;letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;color:#E7C88B;background:linear-gradient(90deg,#0C1A2C,#1A314D)}
+.footWord.footLogo{max-width:680px;margin:30px auto 8px;padding:18px 26px 10px;border-radius:28px;background:linear-gradient(145deg,#FFFDF7,#F7F0E2 58%,#EFE3CC);border:1px solid rgba(200,162,106,.55);box-shadow:0 28px 64px rgba(0,0,0,.30),0 0 44px rgba(231,200,139,.16);white-space:normal;-webkit-text-stroke:0;animation:logo12Float 10s ease-in-out infinite}
+.footWord.footLogo img{display:block;width:100%;height:auto;}
+@media(max-width:900px){.essenceArt.essenceLogoArt{width:340px;right:-80px;opacity:.55}header .brand .logo{width:54px!important;height:36px!important}}
+@media(max-width:560px){.essenceArt.essenceLogoArt{display:none!important}#gate.fxGate .fxFullLogo{width:min(430px,94vw)}.footWord.footLogo{padding:12px 14px 6px;border-radius:22px}header .brand .logo{width:48px!important;height:32px!important}}
+@media(prefers-reduced-motion:reduce){#gate.fxGate .fxFullLogo,.essenceArt.essenceLogoArt img,.footWord.footLogo{animation:none!important}}
+/* logo13-end */
+
+/* logo13 feathered blend */
+#gate.fxGate .fxFullLogo{width:min(640px,90vw);border-radius:34px;}
+#gate.fxGate .fxWord{font-size:clamp(44px,7vw,84px)!important;margin-top:2px!important}
+.essenceArt.essenceLogoArt img{}
+@media(max-width:560px){#gate.fxGate .fxFullLogo{width:min(400px,94vw)}#gate.fxGate .fxWord{font-size:clamp(38px,11vw,54px)!important}}
+.essenceLogoFig{max-width:980px;margin-left:auto;margin-right:auto;padding:26px 34px 0}
+.essenceLogoFig figcaption{margin:18px -34px 0}
+@media(max-width:560px){.essenceLogoFig{padding:16px 16px 0}.essenceLogoFig figcaption{margin:12px -16px 0}}

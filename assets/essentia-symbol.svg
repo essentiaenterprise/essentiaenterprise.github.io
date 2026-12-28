@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" role="img" aria-label="Essentia symbol: lambda woven inside a golden infinity ribbon">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6A34"/><stop offset=".3" stop-color="#E7C88B"/><stop offset=".55" stop-color="#C8A26A"/><stop offset=".8" stop-color="#F0D9A8"/><stop offset="1" stop-color="#A87F45"/></linearGradient>
+<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243F5E"/><stop offset="1" stop-color="#0C1A2C"/></linearGradient></defs>
+<path d="M130 88 C104 42 58 30 38 52 C16 76 30 122 66 128 C96 133 116 112 130 88 C144 64 164 43 194 38 C230 32 250 72 232 104 C214 136 156 132 130 88 Z" fill="none" stroke="#5E2326" stroke-width="2.4" opacity=".75" transform="translate(2 4)"/>
+<path d="M130 85 C104 39 58 27 38 49 C16 73 30 119 66 125 C96 130 116 109 130 85 C144 61 164 40 194 35 C230 29 250 69 232 101 C214 133 156 129 130 85 Z" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="760" stroke-dashoffset="760"><animate attributeName="stroke-dashoffset" values="760;0" dur="2.2s" fill="freeze"/></path>
+<path d="M130 85 C104 39 58 27 38 49 C16 73 30 119 66 125 C96 130 116 109 130 85 C144 61 164 40 194 35 C230 29 250 69 232 101 C214 133 156 129 130 85 Z" fill="none" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-180" dur="7s" repeatCount="indefinite"/></path>
+<text x="130" y="112" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="76" font-weight="700" fill="url(#n)">λ</text>
+<path d="M82 122 C104 104 128 96 154 82" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="130" cy="85" r="5" fill="#E7C88B" stroke="#8A6A34" stroke-width="1.4"><animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/></circle>
+<g fill="#C8A26A"><circle cx="52" cy="112" r="3"/><circle cx="76" cy="122" r="2.4"/><circle cx="196" cy="118" r="3"/><circle cx="216" cy="106" r="2.4"/></g>
+<g stroke="#243F5E" stroke-opacity=".4" stroke-width="1.2"><path d="M52 112 L76 122 M196 118 L216 106" fill="none"/></g>
+</svg>
