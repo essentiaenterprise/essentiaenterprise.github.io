@@ -1296,3 +1296,27 @@ body.orgPage{animation-duration:15s}
 @media(prefers-reduced-motion:reduce){.phSpin,.phSpinR,.phFloat,.phPulse,.phDash,.phNode,.phBar,.phSweep,.orgKicker{animation:none!important}.tw{opacity:1;transform:none;filter:none;transition:none}.orgDivision h2::after{transition:none;width:min(150px,42%)}}
 .orgHero h1{background:none;color:var(--ink)}.orgHero h1 em .tw{background:linear-gradient(100deg,var(--gold),var(--champ) 45%,var(--wine) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* heroes8-end */
+
+/* ===== access9: How to Get It + nicer animated site background ===== */
+.orgSteps{max-width:860px;margin:6px 0 22px;padding-left:0;list-style:none;counter-reset:accStep;display:grid;gap:12px}
+.orgSteps li{counter-increment:accStep;position:relative;padding:16px 20px 16px 66px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(245,247,250,.75));border:1px solid rgba(26,49,77,.12);border-radius:18px;line-height:1.7;color:#243F5E;font-size:16.5px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.orgSteps li:hover{transform:translateY(-2px);border-color:#C8A26A;box-shadow:0 14px 30px rgba(12,26,44,.10)}
+.orgSteps li::before{content:counter(accStep);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#F5F7FA;background:linear-gradient(135deg,#1A314D,#243F5E);box-shadow:0 0 0 4px rgba(200,162,106,.22)}
+.orgSteps li:nth-child(2)::before{background:linear-gradient(135deg,#C8A26A,#E7C88B);color:#0C1A2C}
+.orgSteps li:nth-child(3)::before{background:linear-gradient(135deg,#5E2326,#7c3034)}
+.orgSteps li:nth-child(4)::before{background:linear-gradient(135deg,#243F5E,#C8A26A)}
+.orgSteps code{background:rgba(12,26,44,.08);padding:2px 8px;border-radius:8px;font-size:14.5px;color:#0C1A2C}
+.orgAccessNote{max-width:860px;margin-top:18px;padding:14px 18px;border-left:3px solid #C8A26A;background:rgba(231,200,139,.14);border-radius:0 14px 14px 0;line-height:1.7;color:#243F5E;font-size:15.5px}
+/* animated AI background, richer: breathing aurora wash under the neural mesh */
+body{background:linear-gradient(160deg,#FCFBFB 0%,#F5F7FA 38%,#EEF1F6 68%,#F7F1E6 100%)}
+.orgAurora{position:fixed;inset:-12%;z-index:-2;pointer-events:none;overflow:hidden}
+.orgAurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.orgAurora i:nth-child(1){width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(36,63,94,.34),transparent 65%);animation:accDrift1 26s ease-in-out infinite alternate}
+.orgAurora i:nth-child(2){width:46vw;height:46vw;right:-12vw;top:22vh;background:radial-gradient(circle,rgba(231,200,139,.50),transparent 65%);animation:accDrift2 32s ease-in-out infinite alternate}
+.orgAurora i:nth-child(3){width:40vw;height:40vw;left:26vw;bottom:-20vw;background:radial-gradient(circle,rgba(94,35,38,.26),transparent 65%);animation:accDrift3 38s ease-in-out infinite alternate}
+@keyframes accDrift1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,7vh) scale(1.16)}}
+@keyframes accDrift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-8vw,10vh) scale(.94)}}
+@keyframes accDrift3{from{transform:translate(0,0) scale(.95)}to{transform:translate(7vw,-8vh) scale(1.14)}}
+#neuralBg{opacity:.85}
+@media (prefers-reduced-motion:reduce){.orgAurora i{animation:none}.orgSteps li{transition:none}}
+/* access9-end */
