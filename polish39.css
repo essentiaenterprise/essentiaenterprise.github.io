@@ -1,0 +1,61 @@
+
+/* polish39 — open editorial section pattern (no numbered panel, no live card) */
+/* 1) section: open flow, no box; animated gradient rail on the left */
+body.rebuild27.atlas28.atlasLight29 .orgDivision{
+ position:relative!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;border-radius:0!important;
+ padding:34px 0 10px 34px!important;margin-top:34px!important;gap:20px!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivision::before{
+ content:"";position:absolute;left:7px;top:44px;bottom:6px;width:3px;border-radius:99px;
+ background:linear-gradient(180deg,#C2A164,#3E6D9C 55%,rgba(62,109,156,.08));
+ background-size:100% 220%;animation:p39Rail 7s ease-in-out infinite}
+body.rebuild27.atlas28.atlasLight29 .orgDivision::after{
+ content:"";position:absolute;left:0;top:34px;width:17px;height:17px;border-radius:50%;
+ background:#fff;border:4px solid #C2A164;box-shadow:0 0 0 5px rgba(194,161,100,.18);
+ animation:p39Dot 3.4s ease-in-out infinite}
+@keyframes p39Rail{0%,100%{background-position:50% 0}50%{background-position:50% 100%}}
+@keyframes p39Dot{0%,100%{box-shadow:0 0 0 4px rgba(194,161,100,.20)}50%{box-shadow:0 0 0 9px rgba(194,161,100,.08)}}
+body.rebuild27.atlas28.atlasLight29 .orgDivision.p39-alt::before{
+ background:linear-gradient(180deg,#3E6D9C,#C2A164 55%,rgba(194,161,100,.08));
+ background-size:100% 220%}
+body.rebuild27.atlas28.atlasLight29 .orgDivision.p39-alt::after{border-color:#3E6D9C;
+ box-shadow:0 0 0 5px rgba(62,109,156,.16)}
+/* 2) header: kicker, then TITLE, then lead — always in that order */
+body.rebuild27.atlas28.atlasLight29 .atlasNum{display:none!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead{
+ display:block!important;max-width:900px;border-top:0!important;padding-top:0!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead .orgKicker{margin:0 0 12px!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2{margin:0!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead>p{
+ grid-column:auto!important;grid-row:auto!important;border-left:0!important;
+ padding-left:0!important;margin:14px 0 0!important;max-width:68ch;
+ font-size:17px!important;line-height:1.75!important;color:#3D5266!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead>p:empty{display:none!important}
+/* 3) visual: slim frameless strip, no card, no LIVE SYSTEM label */
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner{
+ height:auto!important;min-height:0!important;background:transparent!important;border:0!important;
+ border-left:0!important;border-radius:0!important;box-shadow:none!important;
+ justify-content:flex-start!important}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner::before{content:none!important;display:none!important}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner::after{display:none!important;content:none!important}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg{
+ height:auto!important;max-height:110px;width:min(680px,100%)!important;transform:none!important}
+/* 4) prose open on the page, cards keep soft modern style */
+body.rebuild27.atlas28.atlasLight29 .orgProse{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:0!important;border-radius:0!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.orgText,
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.orgList{
+ background:rgba(255,255,255,.72)!important;border:1px solid rgba(53,100,143,.13)!important;
+ border-radius:20px!important;padding:24px 28px!important}
+body.rebuild27.atlas28.atlasLight29 .orgCard{border-radius:20px!important}
+@media(max-width:820px){
+ body.rebuild27.atlas28.atlasLight29 .orgDivision{
+  padding:26px 0 6px 24px!important;margin-top:26px!important}
+ body.rebuild27.atlas28.atlasLight29 .orgDivision::before{left:5px;top:36px}
+ body.rebuild27.atlas28.atlasLight29 .orgDivision::after{top:26px;width:13px;height:13px;border-width:3px}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner{height:auto!important}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg{height:auto!important;max-height:92px;width:100%!important}}
+@media(prefers-reduced-motion:reduce){
+ body.rebuild27.atlas28.atlasLight29 .orgDivision::before,
+ body.rebuild27.atlas28.atlasLight29 .orgDivision::after{animation:none!important}}
