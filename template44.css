@@ -41,8 +41,8 @@ border:1px solid rgba(194,161,100,.35);border-radius:24px;padding:2.4rem clamp(1
 .hero{padding:7.5rem 1.2rem 3.5rem;min-height:auto;
 background:linear-gradient(180deg,rgba(5,13,22,.9) 30%,rgba(5,13,22,.45) 62%,#050d16 98%),
 var(--img-hero) 72% 58%/cover no-repeat #050d16}
-.heroArt{min-height:300px}
-.glassChip{right:0;left:0;margin-inline:auto;width:fit-content;bottom:0}
+.heroArt{min-height:280px;display:flex;align-items:flex-end;justify-content:center}
+.glassChip{position:relative;right:auto;left:auto;bottom:auto;margin:0 auto;width:fit-content}
 #gate{background:linear-gradient(180deg,rgba(5,13,22,.88) 26%,rgba(5,13,22,.5) 60%,rgba(5,13,22,.94)),
 var(--img-hero) 70% 40%/cover no-repeat #050d16}
 .gPage::before{height:120px}
