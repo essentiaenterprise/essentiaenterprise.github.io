@@ -1,0 +1,107 @@
+
+/* polish37 — diversified titles, modern buttons, smooth transitions, Home hero */
+/* 1) page transitions: native View Transitions + soft veil fallback */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:p37Out .38s ease both}
+::view-transition-new(root){animation:p37In .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes p37Out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes p37In{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#pageVeil{transition:opacity .38s ease,visibility 0s .42s!important}
+#pageVeil.on{transition:opacity .38s ease!important}
+/* 2) modern buttons */
+body.rebuild27.atlas28.atlasLight29 .orgBtn,
+body.rebuild27.atlas28.atlasLight29 .btn,
+body.rebuild27.atlas28.atlasLight29 .gBtn{
+ border-radius:16px!important;padding:15px 26px!important;font-weight:800!important;
+ letter-spacing:.01em;position:relative;overflow:hidden;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s!important}
+body.rebuild27.atlas28.atlasLight29 .orgBtn.primary{
+ background:linear-gradient(120deg,#142433,#335E84 55%,#C2A164 140%)!important;
+ color:#F8FAFC!important;border:0!important;
+ box-shadow:0 16px 36px rgba(51,94,132,.32)!important}
+body.rebuild27.atlas28.atlasLight29 .orgBtn:not(.primary){
+ background:#FFFFFF!important;color:#142433!important;
+ border:1.5px solid rgba(53,100,143,.35)!important;
+ box-shadow:0 10px 26px rgba(27,42,58,.08)!important}
+body.rebuild27.atlas28.atlasLight29 .orgBtn:hover{
+ transform:translateY(-3px)!important;box-shadow:0 22px 44px rgba(51,94,132,.34)!important}
+body.rebuild27.atlas28.atlasLight29 .orgBtn:active{transform:translateY(-1px) scale(.99)!important}
+/* 3) diversified section titles: 4 coordinated variants, animated */
+@keyframes p37Title{from{opacity:0;transform:translateY(20px);filter:blur(5px)}
+ to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes p37Rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2{
+ animation:p37Title .85s cubic-bezier(.22,1,.36,1) both!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2::after{
+ animation:p37Rule .95s cubic-bezier(.22,1,.36,1) .3s both!important}
+/* variant A: gold bar + ink-steel gradient (default from polish36) */
+/* variant B: steel bar, reversed gradient, wider rule */
+body.rebuild27.atlas28.atlasLight29 .p37-t2 .orgDivHead h2{
+ background:linear-gradient(100deg,#335E84 10%,#142433 55%,#3E6D9C 105%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t2 .orgDivHead h2::before{
+ background:linear-gradient(180deg,#3E6D9C,#335E84,#C2A164)!important;width:7px!important;border-radius:3px!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t2 .orgDivHead h2::after{
+ width:130px!important;background:linear-gradient(90deg,#3E6D9C,#C2A164)!important}
+/* variant C: gold-dominant, dotted rule */
+body.rebuild27.atlas28.atlasLight29 .p37-t3 .orgDivHead h2{
+ background:linear-gradient(100deg,#8A6D35 5%,#142433 52%,#335E84 105%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t3 .orgDivHead h2::before{
+ background:repeating-linear-gradient(180deg,#C2A164 0 8px,transparent 8px 14px)!important;width:5px!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t3 .orgDivHead h2::after{
+ width:64px!important;height:6px!important;border-radius:99px!important;
+ background:radial-gradient(circle,#C2A164 3px,transparent 3.5px) left center/16px 6px repeat-x!important}
+/* variant D: deep ink, short thick gold rule, larger tracking */
+body.rebuild27.atlas28.atlasLight29 .p37-t4 .orgDivHead h2{
+ background:linear-gradient(100deg,#0E1B29 30%,#24425F 70%,#C2A164 125%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;letter-spacing:-.01em!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t4 .orgDivHead h2::before{
+ background:linear-gradient(180deg,#142433,#C2A164)!important;width:9px!important;border-radius:99px!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t4 .orgDivHead h2::after{
+ width:46px!important;height:7px!important;background:#C2A164!important}
+/* kicker variants follow the title variant */
+body.rebuild27.atlas28.atlasLight29 .p37-t2 .orgKicker{
+ background:rgba(62,109,156,.13)!important;border-color:rgba(62,109,156,.45)!important;color:#2A5278!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t3 .orgKicker{
+ background:#142433!important;border-color:#142433!important;color:#E3C98F!important}
+body.rebuild27.atlas28.atlasLight29 .p37-t4 .orgKicker{
+ background:transparent!important;border:1.5px dashed rgba(194,161,100,.7)!important;color:#8A6D35!important}
+/* 4) Home hero visual (replaces the Index console on Home only) */
+.p37Hero{position:relative;border-radius:30px;overflow:hidden;min-height:520px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ padding:44px 30px;text-align:center;color:#F2F5F8;
+ background:radial-gradient(560px 380px at 82% -10%,rgba(194,161,100,.38),transparent 62%),
+  radial-gradient(520px 420px at 8% 112%,rgba(62,109,156,.55),transparent 60%),
+  linear-gradient(160deg,#101F2E,#142433 52%,#24425F);
+ border:1px solid rgba(227,201,143,.35);box-shadow:0 36px 84px rgba(20,36,51,.34)}
+.p37Hero::before{content:"";position:absolute;inset:0;
+ background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ background-size:46px 46px;pointer-events:none}
+.p37Hero svg{width:min(430px,88%);height:auto;position:relative;z-index:1}
+.p37Hero .p37Word{position:relative;z-index:1;font:800 clamp(34px,4vw,52px)/1 Manrope,Inter,sans-serif;
+ letter-spacing:.05em;background:linear-gradient(100deg,#F2F5F8 20%,#E3C98F 48%,#F2F5F8 62%,#A9C4DC 85%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:p37Shine 7s ease-in-out infinite}
+@keyframes p37Shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.p37Hero .p37Ent{position:relative;z-index:1;color:#E3C98F;font:800 13px Manrope,Inter,sans-serif;
+ letter-spacing:.62em;margin-right:-.62em;margin-top:2px}
+.p37Hero .p37Tag{position:relative;z-index:1;color:#C7D8E8;font-size:16.5px;line-height:1.65;
+ max-width:38ch;margin:14px 0 0}
+.p37Chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px}
+.p37Chips span{padding:8px 15px;border-radius:999px;font:800 11.5px Manrope,Inter,sans-serif;
+ letter-spacing:.14em;color:#E3C98F;background:rgba(255,255,255,.07);
+ border:1px solid rgba(227,201,143,.45);animation:p37Float 5.5s ease-in-out infinite}
+.p37Chips span:nth-child(2){animation-delay:.9s}.p37Chips span:nth-child(3){animation-delay:1.8s}
+@keyframes p37Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.p37Hero .spin{transform-origin:220px 150px;animation:p37Spin 30s linear infinite}
+.p37Hero .spinR{transform-origin:220px 150px;animation:p37Spin 40s linear infinite reverse}
+.p37Hero .pulse{animation:p37Pulse 3.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes p37Spin{to{transform:rotate(360deg)}}
+@keyframes p37Pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.28);opacity:1}}
+@media(max-width:980px){.p37Hero{min-height:440px}}
+@media(prefers-reduced-motion:reduce){
+ .p37Hero svg *,.p37Chips span,.p37Hero .p37Word,
+ body.rebuild27.atlas28.atlasLight29 .orgDivHead h2,
+ body.rebuild27.atlas28.atlasLight29 .orgDivHead h2::after{animation:none!important}}

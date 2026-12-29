@@ -1,0 +1,135 @@
+
+/* polish36 — creative distinct header/intro/titles/footer; big clear visuals */
+/* 1) HEADER: dark-ink glass command bar, animated scan edge, live core */
+body.rebuild27.atlas28.atlasLight29>header.rHeader{
+ background:linear-gradient(120deg,#142433,#1B2A3A 45%,#24425F)!important;
+ border-bottom:0!important;box-shadow:0 18px 44px rgba(20,36,51,.32)!important;
+ padding-top:14px!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+ background:linear-gradient(90deg,transparent,#C2A164,#3E6D9C,#E3C98F,transparent);
+ background-size:220% 100%;animation:p36Scan 7s linear infinite}
+@keyframes p36Scan{from{background-position:120% 0}to{background-position:-120% 0}}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .brand b{
+ background:linear-gradient(100deg,#F2F5F8 20%,#E3C98F 48%,#F2F5F8 62%,#A9C4DC 82%,#F2F5F8 95%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;
+ background-clip:text!important;color:transparent!important;
+ animation:p36Shine 7s ease-in-out infinite!important}
+@keyframes p36Shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .brand small{color:#E3C98F!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader nav.main{
+ background:rgba(255,255,255,.07)!important;border:1px solid rgba(227,201,143,.30)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px rgba(0,0,0,.25)!important;
+ padding:6px!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader nav.main a{color:#D7E5F0!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader nav.main a:hover{
+ background:rgba(227,201,143,.16)!important;color:#FFFFFF!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader nav.main a.on{
+ background:linear-gradient(120deg,#C2A164,#E3C98F)!important;color:#142433!important;
+ box-shadow:0 10px 24px rgba(194,161,100,.45)!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader nav.main a.on::after{background:#142433!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .cmdBtn{
+ background:rgba(255,255,255,.08)!important;color:#E3C98F!important;
+ border:1px solid rgba(227,201,143,.45)!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMap{
+ background:rgba(255,255,255,.05)!important;border-top:1px solid rgba(255,255,255,.10)!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMap h2{color:#E3C98F!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMapGrid a strong{color:#D7E5F0!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMapGrid a:hover{background:rgba(227,201,143,.16)!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMapGrid a.mapOn{
+ background:linear-gradient(120deg,#C2A164,#E3C98F)!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMapGrid a.mapOn strong{color:#142433!important}
+body.rebuild27.atlas28.atlasLight29>header.rHeader .orgMapGrid a.mapOn::before{background:#142433!important}
+body.rebuild27.atlas28.atlasLight29 .rTopbar{
+ background:linear-gradient(90deg,#0E1B29,#142433,#0E1B29)!important}
+/* 2) INTRO: orbiting rings around the wordmark, glowing entry */
+#gate.fxGate .fxLockup{position:relative!important;padding:34px 30px!important}
+#gate.fxGate .fxLockup::before,#gate.fxGate .fxLockup::after{
+ content:"";position:absolute;left:50%;top:50%;border-radius:50%;
+ pointer-events:none;transform:translate(-50%,-50%)}
+#gate.fxGate .fxLockup::before{
+ width:min(560px,92vw);aspect-ratio:1;border:1.5px dashed rgba(194,161,100,.55);
+ animation:p36Orbit 34s linear infinite}
+#gate.fxGate .fxLockup::after{
+ width:min(440px,78vw);aspect-ratio:1;border:1.5px solid rgba(62,109,156,.30);
+ border-top-color:#C2A164;border-bottom-color:transparent;
+ animation:p36Orbit 22s linear infinite reverse}
+@keyframes p36Orbit{from{transform:translate(-50%,-50%) rotate(0)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}}
+#gate.fxGate .fxWord{
+ background:linear-gradient(100deg,#1B2A3A 18%,#3E6D9C 42%,#C2A164 52%,#335E84 66%,#1B2A3A 84%)!important;
+ background-size:230% 100%!important;-webkit-background-clip:text!important;
+ background-clip:text!important;color:transparent!important;
+ animation:p36Shine 7s ease-in-out infinite!important}
+#gate.fxGate #enterBtn{
+ background:linear-gradient(120deg,#1B2A3A,#3E6D9C 55%,#C2A164 135%)!important;
+ color:#F8FAFC!important;box-shadow:0 18px 40px rgba(51,94,132,.38)!important;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s!important}
+#gate.fxGate #enterBtn:hover{transform:translateY(-3px) scale(1.03)!important;
+ box-shadow:0 24px 52px rgba(194,161,100,.45)!important}
+#gate.fxGate .fxFields span{
+ border:1px solid rgba(194,161,100,.55)!important;
+ background:rgba(255,255,255,.75)!important;
+ box-shadow:0 10px 26px rgba(27,42,58,.10)!important}
+/* 3) TITLES: gradient ink, gold index bar, animated rule */
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2{
+ background:linear-gradient(100deg,#142433 25%,#335E84 58%,#A9853F 105%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;padding-left:18px!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2::before{
+ content:"";position:absolute;left:0;top:6px;bottom:16px;width:5px;border-radius:99px;
+ background:linear-gradient(180deg,#E3C98F,#C2A164,#3E6D9C)}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2::after{left:18px!important;width:88px!important;height:4px!important}
+body.rebuild27.atlas28.atlasLight29 .orgHero h1 em{
+ animation:p36Shine 7s ease-in-out infinite!important}
+body.rebuild27.atlas28.atlasLight29 .orgKicker{
+ display:inline-block!important;padding:6px 14px!important;border-radius:999px!important;
+ background:rgba(194,161,100,.14)!important;border:1px solid rgba(194,161,100,.45)!important;
+ color:#8A6D35!important;letter-spacing:.22em!important}
+/* 4) FOOTER: creative dark atlas, animated top edge, glowing sitemap */
+body.rebuild27.atlas28.atlasLight29 footer{
+ position:relative!important;
+ background:radial-gradient(900px 420px at 85% -10%,rgba(62,109,156,.45),transparent 62%),
+  radial-gradient(700px 380px at 8% 112%,rgba(194,161,100,.28),transparent 60%),
+  linear-gradient(160deg,#101F2E,#142433 55%,#1D3A52)!important}
+body.rebuild27.atlas28.atlasLight29 footer::before{
+ content:"";position:absolute;left:0;right:0;top:0;height:3px;
+ background:linear-gradient(90deg,transparent,#C2A164,#3E6D9C,#E3C98F,transparent);
+ background-size:220% 100%;animation:p36Scan 8s linear infinite}
+body.rebuild27.atlas28.atlasLight29 .sitemapGrid a{
+ background:rgba(255,255,255,.05)!important;border:1px solid rgba(227,201,143,.22)!important;
+ border-radius:18px!important}
+body.rebuild27.atlas28.atlasLight29 .sitemapGrid a:hover{
+ background:rgba(227,201,143,.13)!important;transform:translateY(-4px)!important;
+ box-shadow:0 16px 34px rgba(0,0,0,.30)!important;border-color:rgba(227,201,143,.55)!important}
+body.rebuild27.atlas28.atlasLight29 .sitemapGrid a strong{color:#FFFFFF!important}
+body.rebuild27.atlas28.atlasLight29 .sitemapGrid a small{color:#A9C4DC!important}
+/* 5) ANIMATED VISUALS: much bigger + clearer */
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner{
+ height:196px!important;border-radius:24px!important}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg.p36viz{
+ width:min(1040px,99%)!important;height:182px!important;transform:none!important}
+.p36viz .ln{fill:none;stroke:#335E84;stroke-width:3.4;stroke-linecap:round}
+.p36viz .ln.gold{stroke:#B08D4F}.p36viz .ln.soft{stroke:rgba(62,109,156,.38);stroke-width:2.6}
+.p36viz .nd{fill:#fff;stroke:#335E84;stroke-width:3.4}
+.p36viz .nd.gold{fill:#E3C98F;stroke:#B08D4F}
+.p36viz .core{fill:#142433}
+.p36viz .spin{transform-origin:450px 110px;animation:p36Spin 26s linear infinite}
+.p36viz .spinR{transform-origin:450px 110px;animation:p36Spin 34s linear infinite reverse}
+.p36viz .dash{stroke-dasharray:9 12;animation:p36Dash 8s linear infinite}
+.p36viz .pulse{animation:p36Pulse 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.p36viz .wave{stroke-dasharray:900;stroke-dashoffset:900;animation:p36Wave 5s ease-in-out infinite alternate}
+.p36viz .bar{fill:#3E6D9C;opacity:.9;transform-origin:bottom;transform-box:fill-box;animation:p36Bar 3.6s ease-in-out infinite}
+.p36viz .bar.gold{fill:#C2A164}
+@keyframes p36Spin{to{transform:rotate(360deg)}}
+@keyframes p36Dash{to{stroke-dashoffset:-210}}
+@keyframes p36Pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.3);opacity:1}}
+@keyframes p36Wave{to{stroke-dashoffset:0}}
+@keyframes p36Bar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@media(max-width:760px){
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner{height:168px!important}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg.p36viz{height:156px!important}}
+@media(prefers-reduced-motion:reduce){
+ .p36viz *,#gate.fxGate .fxLockup::before,#gate.fxGate .fxLockup::after,
+ body.rebuild27.atlas28.atlasLight29>header.rHeader::after,
+ body.rebuild27.atlas28.atlasLight29 footer::before{animation:none!important}}
