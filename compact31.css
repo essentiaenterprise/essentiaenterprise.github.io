@@ -1,0 +1,89 @@
+
+/* compact31 — slim page rail + visual/writing consistency.
+   Loaded last, only outside /intro/; gate untouched. */
+/* 1) On this page: one slim elegant pill rail, never a big card block */
+body.rebuild27.atlas28.atlasLight29 .orgMap{
+ position:sticky;top:86px;z-index:60;display:flex;align-items:center;gap:6px;
+ margin:18px 0 4px!important;padding:6px 8px 6px 16px!important;border-radius:999px;
+ background:rgba(255,255,255,.92)!important;border:1px solid rgba(53,100,143,.20)!important;
+ box-shadow:0 12px 32px rgba(22,40,58,.10);backdrop-filter:blur(14px)}
+body.rebuild27.atlas28.atlasLight29 .orgMap h2{
+ flex:none;margin:0!important;font:700 10px "Space Grotesk",monospace!important;
+ letter-spacing:.22em;text-transform:uppercase;color:#2A5278!important;white-space:nowrap}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid{
+ display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none;
+ padding:0;counter-reset:mapNum}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid::-webkit-scrollbar{display:none}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a{
+ flex:none;display:inline-flex;align-items:center;gap:8px;
+ padding:6px 14px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;box-shadow:none!important;text-decoration:none;
+ transition:background .3s,color .3s,transform .3s}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a::before{
+ counter-increment:mapNum;content:"0" counter(mapNum);
+ font:700 10px "Space Grotesk",monospace;color:#A9853F;letter-spacing:.08em}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a:hover{
+ background:#E8EFF5!important;transform:none}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a.mapOn{
+ background:linear-gradient(120deg,#35648F,#2A5278)!important;
+ box-shadow:0 8px 20px rgba(53,100,143,.32)!important}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a.mapOn::before{color:#E3C98F}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid strong{
+ display:inline;margin:0;font-size:13.5px;font-weight:700;color:#16283A!important;white-space:nowrap}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid a.mapOn strong{color:#fff!important}
+body.rebuild27.atlas28.atlasLight29 .orgMapGrid small{display:none!important}
+/* 2) divisions: heading column static (no sticky empty void), tighter rhythm */
+body.rebuild27.atlas28.atlasLight29 .orgDivision{
+ margin-top:clamp(36px,4.5vw,56px)!important;padding-top:clamp(26px,3vw,38px)!important;
+ border-top:1px solid rgba(53,100,143,.16);
+ grid-template-columns:minmax(220px,272px) minmax(0,1fr)!important;
+ column-gap:clamp(28px,3.5vw,48px)!important;row-gap:16px!important;
+ scroll-margin-top:152px!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead{
+ position:static!important;grid-row:1/span 8!important}
+body.rebuild27.atlas28.atlasLight29 .orgDivHead h2{font-size:clamp(28px,3.2vw,40px)!important}
+body.rebuild27.atlas28.atlasLight29 .atlasNum{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+body.rebuild27.atlas28.atlasLight29 .atlasNum::after{margin-top:10px}
+/* 3) animated visual: wide banner in the same column as the writing */
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner{
+ grid-column:2;width:100%;height:138px;justify-self:stretch;
+ display:flex;align-items:center;justify-content:center;
+ background:
+  radial-gradient(560px 220px at 82% -30%,rgba(62,109,156,.16),transparent 62%),
+  radial-gradient(440px 200px at 8% 130%,rgba(194,161,100,.18),transparent 60%),
+  linear-gradient(150deg,#FFFFFF,#EDF3F8);
+ border:1px solid rgba(53,100,143,.18);border-left:3px solid #C2A164;
+ border-radius:20px;box-shadow:0 16px 38px rgba(22,40,58,.07);overflow:hidden}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg{
+ width:min(470px,90%);height:124px}
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.orgCards,
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.gStrip,
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.gPages{margin-top:0!important}
+body.rebuild27.atlas28.atlasLight29 #explore-essentia{
+ grid-template-columns:1fr!important}
+body.rebuild27.atlas28.atlasLight29 #explore-essentia .orgVizBanner{
+ grid-column:1/-1}
+body.rebuild27.atlas28.atlasLight29 #explore-essentia .orgDivHead{
+ grid-row:auto!important}
+body.rebuild27.atlas28.atlasLight29 .projRail{display:none!important}
+body.rebuild27.atlas28.atlasLight29 .orgVizBanner .vizTip{right:12px;top:auto;bottom:12px}
+/* 4) writing fills its column consistently with the banner and cards */
+body.rebuild27.atlas28.atlasLight29 .orgProse{
+ max-width:none!important;width:100%;margin-bottom:0!important}
+body.rebuild27.atlas28.atlasLight29 .orgProse p{max-width:84ch}
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.orgText,
+body.rebuild27.atlas28.atlasLight29 .orgDivision>.orgList{width:100%}
+@media(max-width:980px){
+ body.rebuild27.atlas28.atlasLight29 .orgDivision{grid-template-columns:1fr!important}
+ body.rebuild27.atlas28.atlasLight29 .orgDivHead{grid-row:auto!important}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner{grid-column:1}}
+@media(max-width:760px){
+ body.rebuild27.atlas28.atlasLight29 .orgMap{top:122px;padding-left:12px}
+ body.rebuild27.atlas28.atlasLight29 .orgMap h2{display:none}
+ body.rebuild27.atlas28.atlasLight29 .orgDivision{scroll-margin-top:188px!important}
+ body.rebuild27.atlas28.atlasLight29 .orgCards,
+ body.rebuild27.atlas28.atlasLight29 .gSmart{grid-template-columns:1fr!important}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner{height:112px}
+ body.rebuild27.atlas28.atlasLight29 .orgVizBanner svg{height:96px}}
+@media(prefers-reduced-motion:reduce){
+ body.rebuild27.atlas28.atlasLight29 .orgMapGrid a{transition:none}}
