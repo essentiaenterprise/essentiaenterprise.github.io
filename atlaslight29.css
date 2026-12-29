@@ -1,0 +1,91 @@
+
+/* light29 — Neural Atlas on a dominant white/light layer.
+   Same Mist Steel Blue system; dark = accents only.
+   Loaded only outside /intro/; gate untouched. */
+:root{--l-bg:#F2F5F8;--l-white:#FFFFFF;--l-ink:#1B2A3A;--l-text:#3D5266;--l-dim:#64798C;
+--l-steel:#3E6D9C;--l-deep:#335E84;--l-gold:#C2A164;--l-champ:#E3C98F;
+--l-line:rgba(62,109,156,.16);--l-line2:rgba(194,161,100,.5);
+--l-dark:#102234;--l-dark2:#16304B}
+html{background:var(--l-bg)}
+body.rebuild27.atlas28.atlasLight29{background:
+ radial-gradient(1100px 620px at 92% -6%,rgba(62,109,156,.14),transparent 62%),
+ radial-gradient(820px 520px at -8% 34%,rgba(194,161,100,.12),transparent 60%),
+ linear-gradient(180deg,#FFFFFF,#F2F5F8 42%,#EAF0F5)!important;color:var(--l-ink)}
+body.atlasLight29::before{background:linear-gradient(rgba(62,109,156,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(62,109,156,.07) 1px,transparent 1px);background-size:56px 56px}
+body.atlasLight29 #progress{background:linear-gradient(90deg,var(--l-steel),var(--l-gold))!important}
+/* chrome: white glass header; thin dark topbar = accent */
+body.atlasLight29 .rTopbar{background:var(--l-dark);border-bottom:1px solid rgba(194,161,100,.35);color:#B9CBDC}
+body.atlasLight29>header{background:rgba(255,255,255,.88)!important;border-bottom:1px solid var(--l-line);box-shadow:0 14px 36px rgba(27,42,58,.08)}
+body.atlasLight29>header .brand b{color:var(--l-ink)!important}
+body.atlasLight29>header .brand small{color:var(--l-deep)!important}
+body.rebuild27.atlas28.atlasLight29 nav.main{background:#fff!important;border:1px solid var(--l-line)!important;box-shadow:0 8px 24px rgba(27,42,58,.07)!important}
+body.atlasLight29 nav.main a{color:var(--l-text)!important}
+body.atlasLight29 nav.main a:hover{background:#E8EFF5;color:var(--l-ink)!important}
+body.atlasLight29 nav.main a.on{background:linear-gradient(120deg,var(--l-steel),var(--l-deep))!important;color:#fff!important;box-shadow:0 10px 24px rgba(62,109,156,.35)}
+body.atlasLight29 .cmdBtn{background:#fff!important;border:1px solid var(--l-line)!important;color:var(--l-deep)!important}
+/* hero: light atlas stage, ink headline */
+body.rebuild27.atlas28.atlasLight29 .orgHero{background:
+ radial-gradient(900px 540px at 86% -12%,rgba(62,109,156,.20),transparent 62%),
+ radial-gradient(640px 420px at 2% 112%,rgba(194,161,100,.18),transparent 60%),
+ linear-gradient(150deg,#FFFFFF,#F2F5F8 58%,#E3ECF3)!important;border-bottom:1px solid var(--l-line);color:var(--l-ink)!important}
+body.atlasLight29 .orgHero::before{background:linear-gradient(rgba(62,109,156,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(62,109,156,.10) 1px,transparent 1px);background-size:44px 44px}
+body.atlasLight29 .orgHero::after{background:radial-gradient(6px 6px at 18% 30%,var(--l-gold) 40%,transparent 41%),radial-gradient(5px 5px at 72% 22%,var(--l-steel) 40%,transparent 41%),radial-gradient(4px 4px at 86% 64%,var(--l-gold) 40%,transparent 41%),radial-gradient(5px 5px at 38% 78%,var(--l-steel) 40%,transparent 41%)}
+body.atlasLight29 .orgHero .orgKicker{color:var(--l-deep)!important}
+body.atlasLight29 .orgHero h1{color:var(--l-ink)!important}
+body.atlasLight29 .orgHero h1 em{background:linear-gradient(100deg,var(--l-steel),var(--l-gold),var(--l-deep));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+body.atlasLight29 .orgLead{color:var(--l-text)!important}
+body.atlasLight29 .atlasCoord{color:var(--l-dim)}
+body.atlasLight29 .atlasCoord b{color:var(--l-deep)}
+/* console stays a dark AI-core accent panel on the light hero */
+body.atlasLight29 .rConsole{background:linear-gradient(165deg,rgba(16,34,52,.96),rgba(22,48,75,.94));border:1px solid rgba(194,161,100,.35);box-shadow:0 34px 80px rgba(27,42,58,.28)}
+body.atlasLight29 .rTicker{background:#fff;border-block:1px solid var(--l-line);color:var(--l-text)}
+body.atlasLight29 .rTickerTrack b{color:var(--l-deep)}
+/* divisions: gold numbering on light */
+body.atlasLight29 .atlasNum{color:var(--l-gold)}
+body.atlasLight29 .orgDivHead .orgKicker{color:var(--l-deep)!important}
+body.atlasLight29 .orgDivHead h2{color:var(--l-ink)!important}
+body.atlasLight29 .orgDivHead p{color:var(--l-text)!important}
+/* cards + prose: white panels, gold/steel left border */
+body.atlasLight29 .orgCard{background:linear-gradient(160deg,#FFFFFF,#F7FAFC)!important;border:1px solid var(--l-line)!important;border-left:3px solid var(--l-gold)!important;box-shadow:0 18px 42px rgba(27,42,58,.08)!important;color:var(--l-text)}
+body.atlasLight29 .orgCard:hover{border-left-color:var(--l-steel)!important;box-shadow:0 28px 58px rgba(27,42,58,.14)!important}
+body.atlasLight29 .orgCard h3{color:var(--l-ink)!important}
+body.atlasLight29 .orgCard p{color:var(--l-text)!important}
+body.atlasLight29 .orgTag{color:var(--l-deep)!important}
+body.atlasLight29 .orgStatus{background:rgba(194,161,100,.14)!important;color:#7A5F2E!important;border:1px solid var(--l-line2)}
+body.atlasLight29 .orgCardImg{border:1px solid var(--l-line)}
+body.atlasLight29 .orgProse{background:linear-gradient(165deg,#FFFFFF,#F7FAFC);border:1px solid var(--l-line);border-left:3px solid var(--l-steel);box-shadow:0 18px 42px rgba(27,42,58,.07)}
+body.atlasLight29 .orgProse p{color:var(--l-text)!important}
+body.atlasLight29 .orgProse strong,body.atlasLight29 .orgProse b{color:var(--l-ink)}
+body.atlasLight29 .orgProse a{color:var(--l-deep)}
+/* map / rails / explore / stats / next: light */
+body.atlasLight29 .orgMap{background:linear-gradient(150deg,#FFFFFF,#EDF3F8)!important;border:1px solid var(--l-line);color:var(--l-ink)!important;box-shadow:0 20px 46px rgba(27,42,58,.08)}
+body.atlasLight29 .orgMap h2{color:var(--l-ink)!important}
+body.atlasLight29 .orgMapGrid a{background:#fff;border:1px solid var(--l-line);border-left:3px solid var(--l-gold);color:var(--l-ink)!important}
+body.atlasLight29 .orgMapGrid a:hover{box-shadow:0 16px 34px rgba(27,42,58,.12)}
+body.atlasLight29 .orgMapGrid strong{color:var(--l-ink)!important}
+body.atlasLight29 .orgMapGrid small{color:var(--l-dim)}
+body.atlasLight29 .projRail a{background:#fff;border:1px solid var(--l-line);color:var(--l-text)!important}
+body.atlasLight29 .projRail a:hover{border-color:var(--l-line2);color:var(--l-ink)!important}
+body.atlasLight29 .gStrip span{background:#fff;border-color:var(--l-line);color:var(--l-text)}
+body.atlasLight29 .gPages{border-top:2px solid var(--l-line2)}
+body.atlasLight29 .gPage{border-bottom:1px solid var(--l-line)!important}
+body.atlasLight29 .gPage:hover{background:#fff!important;box-shadow:0 20px 44px rgba(27,42,58,.10)!important}
+body.atlasLight29 .gPage h3{color:var(--l-ink)}body.atlasLight29 .gPage p{color:var(--l-text)}
+body.atlasLight29 .gPage .num{color:var(--l-gold)}
+body.atlasLight29 .gStats div{background:linear-gradient(155deg,#FFFFFF,#EDF3F8);border:1px solid var(--l-line);border-top:3px solid var(--l-gold);color:var(--l-ink)}
+body.atlasLight29 .gStats b{color:var(--l-ink)}body.atlasLight29 .gStats span{color:var(--l-dim)}
+/* smart band stays a dark accent; next = light */
+body.atlasLight29 #smart-enterprise{background:radial-gradient(820px 440px at 90% 0,rgba(62,109,156,.5),transparent 60%),linear-gradient(140deg,var(--l-dark),var(--l-dark2));border-block:1px solid rgba(194,161,100,.35)}
+body.atlasLight29 .gNext{background:linear-gradient(160deg,#FFFFFF,#EDF3F8);border:1px solid var(--l-line);box-shadow:0 20px 46px rgba(27,42,58,.08)}
+body.atlasLight29 .gNext h2{color:var(--l-ink)}body.atlasLight29 .gNext p{color:var(--l-text)}
+/* buttons */
+body.atlasLight29 .orgBtn.primary,body.atlasLight29 .btn.primary{background:linear-gradient(120deg,var(--l-gold),var(--l-champ))!important;color:#142433!important;box-shadow:0 16px 36px rgba(194,161,100,.32)}
+body.atlasLight29 .orgBtn:not(.primary),body.atlasLight29 .gBtn.ghost{background:#fff!important;color:var(--l-ink)!important;border:1px solid var(--l-line)!important}
+body.rebuild27.atlas28.atlasLight29 .orgHero .orgBtn:not(.primary){background:#fff!important;color:var(--l-ink)!important;border:1px solid var(--l-line)!important;box-shadow:0 12px 28px rgba(27,42,58,.08)}
+body.rebuild27.atlas28.atlasLight29 .orgHero .orgBtn.primary{background:linear-gradient(120deg,var(--l-gold),var(--l-champ))!important;color:#142433!important}
+body.atlasLight29 .gBtn:not(.ghost){background:linear-gradient(120deg,var(--l-steel),var(--l-deep))!important;color:#fff!important}
+/* footer stays a dark accent closing the light page */
+body.atlasLight29 footer{background:linear-gradient(165deg,#0C1B2A,var(--l-dark2))!important;border-top:1px solid rgba(194,161,100,.35);color:#C7D8E8}
+body.atlasLight29 ::selection{background:rgba(194,161,100,.35);color:var(--l-ink)}
+@media(max-width:620px){body.atlasLight29 .orgCard{padding:22px!important}}
+@media(prefers-reduced-motion:reduce){body.atlasLight29 *,body.atlasLight29 *::before,body.atlasLight29 *::after{animation:none!important;transition:none!important}}
