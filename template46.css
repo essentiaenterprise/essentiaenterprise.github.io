@@ -1,0 +1,86 @@
+/* template46 — agreed v11/v12/v13 look, designed as real animated
+   elements (canvas sphere/infinity/waves + animated card scenes).
+   No cropped or generated images anywhere. */
+body{background:#04101e}
+.brandName,.gateWord,.footName{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:.18em}
+.siteHeader{background:linear-gradient(180deg,rgba(4,14,24,.94),rgba(4,14,24,.62));border-bottom:1px solid rgba(194,161,100,.14)}
+
+/* hero + intro: deep navy with designed silk-wave gradient wash */
+.hero{max-width:none;min-height:100vh;
+padding:9rem max(1.2rem,calc((100vw - 1400px)/2 + 4rem)) 4.5rem;
+background:
+ radial-gradient(58% 46% at 76% 42%,rgba(62,109,156,.30),transparent 70%),
+ radial-gradient(42% 34% at 88% 78%,rgba(194,161,100,.16),transparent 70%),
+ radial-gradient(36% 30% at 8% 12%,rgba(62,109,156,.18),transparent 70%),
+ linear-gradient(180deg,#051423,#04101e 62%,#030c17)}
+#gate{background:
+ radial-gradient(56% 48% at 78% 44%,rgba(62,109,156,.32),transparent 70%),
+ radial-gradient(40% 32% at 90% 82%,rgba(194,161,100,.15),transparent 70%),
+ radial-gradient(34% 28% at 6% 10%,rgba(62,109,156,.16),transparent 70%),
+ linear-gradient(180deg,#051423,#04101e 64%,#030c17)}
+.hero h1{font-family:Manrope,sans-serif;font-weight:600}
+.orgDivHead h2,.content h2,.gateTag{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+
+/* canvas sphere replaces the flat SVG */
+.sphere.hasCanvas svg{display:none}
+.sphereCanvas{display:block;margin:0 auto;-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 62%,transparent 98%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 62%,transparent 98%)}
+.heroArt{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.heroArt .sphere{width:min(640px,100%)}
+.glassChip{left:auto;right:4%;bottom:6%;transform:none;background:rgba(8,22,36,.62);
+border:1px solid rgba(231,211,168,.4);box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.gateMain .sphere{width:min(620px,100%)}
+
+/* sections: animated silk gradient wash, designed in CSS */
+.content{max-width:1400px}
+.orgDivision{position:relative;border-radius:28px;padding:2.6rem clamp(1.2rem,4vw,3rem);margin-block:1.4rem;
+border:1px solid rgba(194,161,100,.18);overflow:hidden;
+background:
+ radial-gradient(46% 60% at 96% 8%,rgba(194,161,100,.13),transparent 68%),
+ radial-gradient(52% 66% at 102% 88%,rgba(62,109,156,.22),transparent 70%),
+ linear-gradient(115deg,rgba(6,20,34,.97) 34%,rgba(8,24,40,.92));
+background-size:160% 160%,160% 160%,100% 100%;
+animation:silkDrift 16s ease-in-out infinite alternate}
+.orgDivision:nth-of-type(even){
+background:
+ radial-gradient(46% 60% at 4% 8%,rgba(127,168,201,.14),transparent 68%),
+ radial-gradient(52% 66% at -2% 88%,rgba(194,161,100,.12),transparent 70%),
+ linear-gradient(245deg,rgba(6,20,34,.97) 34%,rgba(8,24,40,.92));
+background-size:160% 160%,160% 160%,100% 100%}
+@keyframes silkDrift{from{background-position:0% 0%,100% 100%,0 0}to{background-position:70% 40%,30% 60%,0 0}}
+.orgCard{background:linear-gradient(165deg,rgba(10,26,42,.94),rgba(6,18,30,.92));border-color:rgba(194,161,100,.3)}
+
+/* six doors + project cards: animated canvas scene header */
+.gPages{grid-template-columns:repeat(3,1fr)}
+.gPage{padding:0 0 1.4rem;overflow:hidden;background:rgba(7,20,33,.94);border-color:rgba(194,161,100,.32)}
+.gPage>*{margin-inline:1.1rem}
+.gPage .cardCanvas{margin:0 0 1.1rem;display:block;border-bottom:1px solid rgba(194,161,100,.35)}
+.gPage p{columns:1!important}
+#what-we-build .orgCard{padding:0 0 1.4rem;overflow:hidden}
+#what-we-build .orgCard>*{margin-inline:1.2rem}
+#what-we-build .orgCard .cardCanvas{margin:0 0 1.1rem;display:block;border-bottom:1px solid rgba(194,161,100,.35)}
+
+/* quote + footer: designed skyline gradient, animated glow */
+.footQuote{border:1px solid rgba(194,161,100,.4);
+background:
+ linear-gradient(0deg,rgba(3,10,18,.88),transparent 55%),
+ radial-gradient(38% 90% at 92% 100%,rgba(194,161,100,.30),transparent 70%),
+ radial-gradient(46% 80% at 78% 0%,rgba(62,109,156,.28),transparent 70%),
+ linear-gradient(100deg,#061627,#0a2036)}
+.siteFooter{background:
+ radial-gradient(50% 70% at 88% 110%,rgba(194,161,100,.18),transparent 70%),
+ linear-gradient(0deg,#02090f,#04101e)}
+
+@media(max-width:900px){
+.hero{padding:7rem 1.2rem 3.5rem;min-height:auto}
+.heroArt{min-height:0}
+.heroArt .sphere{width:min(420px,100%)}
+.glassChip{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:-2.6rem auto 0;max-width:290px}
+.gPages{grid-template-columns:repeat(2,1fr)}
+.cardCanvas{height:118px!important}
+.gateMain .sphere{width:min(360px,92vw)}
+.orgDivision{padding:2rem 1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+.orgDivision{animation:none}
+.sphere{animation:none}
+}
