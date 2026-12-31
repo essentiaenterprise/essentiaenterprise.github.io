@@ -1022,3 +1022,16 @@ footer p,footer a{color:#C9D7EA!important}footer a:hover{color:#FFFFFF!important
 .links a,.dd-btn{color:#E4EDF8!important}
 .fb-lead{color:#E4EDF8!important}.fb-card p{color:#D7E4F5!important}
 .concept-grid p,.deep-concepts p{color:#C9D7EA!important}
+
+/* titles1 — project-page titles were white on white cards: force dark, readable titles everywhere light */
+.proj-body{background:linear-gradient(180deg,#F8F4ED,#EEF2F8 60%,#F5F1E8)!important;color:#0A1526!important}
+.proj-body h2,.proj-cols h2,.more-title{color:#0A1526!important;-webkit-text-fill-color:#0A1526!important;background:none!important;animation:none!important}
+.proj-body h3,.proj-cols h3{color:#10233D!important;-webkit-text-fill-color:#10233D!important}
+.proj-cols p,.proj-body p{color:#33455E!important}
+.proj-cols .eyebrow,.proj-body .eyebrow{color:#A61C24!important;background:rgba(184,29,36,.07)!important;border:1px solid rgba(184,29,36,.35)!important}
+.proj-cols .eyebrow:before,.proj-body .eyebrow:before{background:linear-gradient(135deg,#B81D24,#E4574F)!important;box-shadow:0 0 8px rgba(184,29,36,.55)!important}
+.more-proj a{color:#0A1526!important}
+.more-proj small{color:#A61C24!important}
+.feat li{color:#26344A!important}
+.light .eyebrow,.signature .eyebrow,.rich .eyebrow{background:rgba(184,29,36,.07)!important;border-color:rgba(184,29,36,.32)!important}
+section:not(.light):not(.signature):not(.proj-body) .eyebrow{background:rgba(18,45,86,.55)!important;border-color:rgba(127,178,240,.45)!important;color:#F0C9C4!important}
