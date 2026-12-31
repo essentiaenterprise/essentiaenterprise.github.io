@@ -24,7 +24,7 @@ if(bg&&mn){bg.onclick=()=>{const open=mn.classList.toggle('open');bg.classList.t
 document.querySelectorAll('.to-top').forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:'smooth'}));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const overlay=document.createElement('div');overlay.className='page-transition';overlay.setAttribute('aria-hidden','true');
-overlay.innerHTML='<b class="logo-word"><span class="lw l0">e</span><span class="lw">s</span><span class="lw">s</span><span class="lw">e</span><span class="lw">n</span><span class="lw">t</span><span class="lw">i</span><span class="lw">a</span><span class="logo-dot"></span></b>';
+overlay.innerHTML='<b class="logo-word" aria-label="Essentia"><span class="lw l0">E</span><span class="lw">Σ</span><span class="lw">Σ</span><span class="lw">Ξ</span><span class="lw">N</span><span class="lw">T</span><span class="lw">I</span><span class="lw">λ</span></b>';
 document.documentElement.appendChild(overlay);
 document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{
  const href=a.getAttribute('href');if(reduced||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
@@ -38,9 +38,9 @@ try{
  const isHome=/^\/(index\.html)?$/.test(location.pathname);
  if(isHome&&!localStorage.getItem('essentia-intro-seen')){
   const intro=document.createElement('div');intro.className='intro-overlay';intro.setAttribute('role','dialog');intro.setAttribute('aria-label','Essentia intro');
-  intro.innerHTML='<div><div class="intro-orb"></div><div class="intro-name"><span class="l0">e</span><span data-scramble>ssentia</span></div><div class="intro-sub">ENTERPRISE</div><p class="intro-line">Intelligence, engineered — distilled to its essence.</p><div class="intro-actions"><button class="btn btn-w" type="button" data-enter>Enter with essence <span class="ar">→</span></button><a class="btn btn-o" href="intro/">Watch the intro</a></div></div>';
+  intro.innerHTML='<div><div class="intro-orb"></div><div class="intro-name"><span class="l0">E</span><span data-scramble>ΣΣΞNTIλ</span></div><div class="intro-sub">ENTERPRISE</div><p class="intro-line">Intelligence, engineered — distilled to its essence.</p><div class="intro-actions"><button class="btn btn-w" type="button" data-enter>Enter with essence <span class="ar">→</span></button><a class="btn btn-o" href="intro/">Watch the intro</a></div></div>';
   document.documentElement.appendChild(intro);document.body.style.overflow='hidden';
-  const target=intro.querySelector('[data-scramble]'),word='ssentia',chars='ΣΞλ01#✦';
+  const target=intro.querySelector('[data-scramble]'),word='ΣΣΞNTIλ',chars='ΣΞλ01#✦';
   if(!reduced){let frame=0;const tick=setInterval(()=>{frame++;target.textContent=word.split('').map((ch,i)=>i<frame/3?ch:chars[Math.floor(Math.random()*chars.length)]).join('');
    if(frame>24){clearInterval(tick);target.textContent=word}},55)}
   const close=()=>{localStorage.setItem('essentia-intro-seen','1');intro.classList.add('done');document.body.style.overflow='';setTimeout(()=>intro.remove(),700)};

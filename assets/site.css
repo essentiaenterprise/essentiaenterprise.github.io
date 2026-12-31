@@ -713,3 +713,120 @@ section h2{background:linear-gradient(100deg,#FFFFFF 52%,#7FB2F0 80%,#E4574F);ba
 .logo-word .lw{animation:none}
 .logo:hover .lw{animation:logoWave 1.2s ease-in-out infinite}
 .logo-word .lw:nth-child(n){-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* greek1 — EΣΣΞNTIλ wordmark in the site font + one harmonious gradient family
+   Palette only: deep navy / steel / blue / crimson / sand / white.
+   Every gradient below is a different angle, order or stop mix of that family. */
+:root{
+ --n0:#08101C;--n1:#0A1526;--steel:#16263D;--b3:#123B7A;--b2:#1D4E9E;--b1:#2E6FD8;--b0:#7FB2F0;
+ --c2:#A61C24;--c1:#B81D24;--c0:#E4574F;--s2:#C8B7A4;--s1:#D2C2B1;--w:#FFFFFF;--soft:#F5F6F8;
+ --grad:linear-gradient(100deg,var(--steel) 0%,var(--b3) 22%,var(--c2) 46%,var(--c1) 60%,#A85B45 78%,var(--s1) 100%);
+}
+/* wordmark: same site font (Nunito 900, Inter fallback for Greek glyphs) */
+.logo-word,.intro-name,.giant,.page-transition .logo-word{font-family:'Nunito','Inter',system-ui,sans-serif;font-weight:900}
+.logo-word{letter-spacing:.015em}
+.logo .logo-word{font-size:21px}
+footer .logo-word{font-size:32px;letter-spacing:.01em}
+.logo-word .lw{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:logoWave 3.6s ease-in-out infinite}
+.logo-word .lw:nth-child(1){background-image:linear-gradient(118deg,#A9C8F2,var(--b1))}
+.logo-word .lw:nth-child(2){background-image:linear-gradient(118deg,var(--b1),var(--b2))}
+.logo-word .lw:nth-child(3){background-image:linear-gradient(118deg,var(--b2),#7A2A4A)}
+.logo-word .lw:nth-child(4){background-image:linear-gradient(118deg,#7A2A4A,var(--c2))}
+.logo-word .lw:nth-child(5){background-image:linear-gradient(118deg,var(--c2),var(--c1))}
+.logo-word .lw:nth-child(6){background-image:linear-gradient(118deg,var(--c1),var(--c0))}
+.logo-word .lw:nth-child(7){background-image:linear-gradient(118deg,var(--c0),#F0B9AC)}
+.logo-word .lw:nth-child(8){background-image:linear-gradient(118deg,#F0B9AC,var(--w))}
+.logo:hover .lw{animation:logoWave 1.15s ease-in-out infinite}
+/* footer giant: the chosen navy -> blue -> crimson -> white stair, flowing */
+.giant{letter-spacing:.015em;background:linear-gradient(100deg,var(--b0) 0%,var(--b1) 18%,var(--b2) 34%,var(--c2) 52%,var(--c1) 64%,var(--c0) 80%,var(--w) 100%);background-size:230% 100%;animation:shift 9s ease infinite;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+footer{background:radial-gradient(760px 360px at 88% -10%,rgba(184,29,36,.20),transparent 62%),radial-gradient(680px 340px at 4% 0%,rgba(46,111,216,.20),transparent 60%),linear-gradient(180deg,var(--n1),var(--n0) 70%)}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--b1) 22%,var(--c1) 52%,var(--s1) 80%,transparent);background-size:220% 100%;animation:shift 7s ease infinite}
+/* intro name in Greek letters, same gradient family, different direction */
+.intro-name{letter-spacing:.01em}
+.intro-name .l0{background:linear-gradient(115deg,var(--b0),var(--b2) 55%,var(--c1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.intro-name #scramble,.intro-name [data-scramble]{background:linear-gradient(100deg,var(--b1),var(--c1) 55%,var(--s1) 88%,var(--w));background-size:220% 100%;animation:shift 7s ease infinite;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* headings & hero word — three distinct mixes */
+.grad{background:var(--grad);background-size:180% 100%}
+section h2{background:linear-gradient(98deg,var(--w) 46%,var(--b0) 76%,var(--c0));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.light h2,.signature h2{background:linear-gradient(98deg,var(--n1) 44%,var(--b2) 76%,var(--c1));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.eyebrow{color:var(--c0)}
+.light .eyebrow{color:var(--c2)}
+.num{color:var(--c1)}
+/* buttons — each role its own gradient */
+.btn-w{background:linear-gradient(135deg,var(--w),var(--soft) 55%,var(--s1));color:var(--n1)}
+.btn-o{background:linear-gradient(160deg,var(--steel),var(--b3));border-color:rgba(127,178,240,.45)}
+.btn-o:hover{background:linear-gradient(160deg,var(--b3),var(--b2));border-color:var(--b0)}
+.btn-d{background:linear-gradient(140deg,var(--n1),var(--b3) 70%,var(--c2));color:#fff}
+.btn-lo{background:linear-gradient(140deg,rgba(255,255,255,.65),rgba(210,194,177,.28));border-color:var(--s2)}
+.btn-lo:hover{border-color:var(--c1);color:var(--c2)}
+.burger{background:linear-gradient(160deg,var(--steel),var(--b3));border-color:rgba(127,178,240,.45)}
+/* progress, links, bars */
+.scroll-progress span{background:linear-gradient(90deg,var(--b0),var(--b1) 30%,var(--c1) 62%,var(--s1) 88%,var(--w))}
+.links a:after{background:linear-gradient(90deg,var(--c1),var(--s1))}
+.links a.on:after{background:linear-gradient(90deg,var(--b1),var(--c1),var(--s1))}
+.bar i{background:linear-gradient(90deg,var(--b1),var(--b2) 34%,var(--c1) 70%,var(--s1))}
+.badge{background:linear-gradient(120deg,rgba(22,38,61,.85),rgba(18,59,122,.55));border-color:rgba(127,178,240,.4)}
+.dot{background:linear-gradient(135deg,var(--c0),var(--c1));box-shadow:0 0 12px rgba(184,29,36,.85)}
+/* dropdown / mobile glyphs: blue family, crimson only on hover */
+.dd-menu a span,.mglyph{background:linear-gradient(140deg,var(--b2),var(--b1) 58%,var(--b0))}
+.dd-menu a:hover span{background:linear-gradient(140deg,var(--c2),var(--c1) 60%,var(--c0))}
+.dd-menu{background:linear-gradient(165deg,rgba(22,38,61,.97),rgba(10,21,38,.97));border-color:rgba(127,178,240,.28)}
+.mnav{background:linear-gradient(180deg,rgba(10,21,38,.98),rgba(8,16,28,.98))}
+/* hero & panels */
+.hero{background:radial-gradient(900px 520px at 16% -10%,rgba(46,111,216,.34),transparent 62%),radial-gradient(900px 560px at 88% 0%,rgba(184,29,36,.30),transparent 62%),radial-gradient(720px 430px at 50% 110%,rgba(210,194,177,.15),transparent 65%),linear-gradient(180deg,var(--n1),var(--n0) 74%)}
+.darkpanel{background:radial-gradient(820px 460px at 90% 0%,rgba(184,29,36,.26),transparent 60%),radial-gradient(760px 440px at 0% 100%,rgba(46,111,216,.28),transparent 62%),linear-gradient(155deg,var(--steel),var(--n0) 76%)}
+.signature{background:linear-gradient(180deg,var(--soft),#E9E4DA 58%,#DFE7F2)}
+.light{background:linear-gradient(180deg,var(--soft),#F1EDE4)}
+.page-transition{background:radial-gradient(640px 400px at 82% 0,rgba(184,29,36,.5),transparent 62%),radial-gradient(560px 360px at 6% 108%,rgba(46,111,216,.42),transparent 62%),linear-gradient(150deg,var(--steel),var(--n0))}
+.intro-overlay{background:radial-gradient(720px 440px at 84% -5%,rgba(184,29,36,.55),transparent 62%),radial-gradient(580px 380px at 6% 108%,rgba(46,111,216,.45),transparent 62%),linear-gradient(155deg,var(--steel),var(--n0) 74%)}
+/* AI art / orbs */
+.art,.ai-orb-art{background:radial-gradient(600px 330px at 84% 0,rgba(184,29,36,.42),transparent 60%),radial-gradient(560px 330px at 6% 102%,rgba(46,111,216,.5),transparent 62%),linear-gradient(155deg,var(--steel),var(--n0) 76%)}
+.orb-aura{background:conic-gradient(from 0deg,transparent,rgba(184,29,36,.5),transparent,rgba(46,111,216,.5),transparent,rgba(210,194,177,.4),transparent)}
+.ai-dock{background:linear-gradient(135deg,rgba(245,246,248,.13),rgba(18,59,122,.42) 58%,rgba(22,38,61,.6));border-color:rgba(127,178,240,.4)}
+.dock-pills b{border-color:rgba(127,178,240,.45);color:var(--b0)}
+.dock-pills b:nth-child(2){color:var(--c0);border-color:rgba(228,87,79,.5)}
+.dock-pills b:nth-child(3){color:var(--s1);border-color:rgba(210,194,177,.45)}
+/* cards & concepts: rotating top-edge gradients, never the same twice in a row */
+.card,.concept-grid article{position:relative;overflow:hidden}
+.card:before,.concept-grid article:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--b1),var(--c1),var(--s1))}
+.grid .card:nth-child(2):before,.concept-grid article:nth-child(2):before{background:linear-gradient(90deg,var(--c1),var(--s1),var(--b0))}
+.grid .card:nth-child(3):before,.concept-grid article:nth-child(3):before{background:linear-gradient(90deg,var(--s2),var(--b2),var(--c0))}
+.grid .card:nth-child(4):before,.concept-grid article:nth-child(4):before{background:linear-gradient(90deg,var(--b3),var(--b0),var(--c2))}
+.tag.live{color:var(--c0);border-color:rgba(228,87,79,.55)}
+.tag.pub{color:var(--s1);border-color:rgba(210,194,177,.6)}
+.tag.form{color:var(--b0);border-color:rgba(127,178,240,.55)}
+.light .tag.live{color:var(--c2)}.light .tag.pub{color:#8A7558}.light .tag.form{color:var(--b2)}
+/* project logos: six distinct mixes of the same family */
+.proj-logo{background:linear-gradient(140deg,var(--steel),var(--c1) 68%,var(--s1))}
+.pl-radar{background:linear-gradient(140deg,var(--b3),var(--b1) 52%,var(--c1))}
+.pl-chart{background:linear-gradient(140deg,var(--n1),var(--b2) 55%,var(--b0))}
+.pl-site{background:linear-gradient(140deg,var(--c2),#5E2A44 52%,var(--b3))}
+.pl-book{background:linear-gradient(140deg,#3B1E2E,var(--c1) 58%,var(--s1))}
+.pl-agents{background:linear-gradient(140deg,var(--steel),var(--b2) 48%,var(--c0))}
+.pl-cycle{background:linear-gradient(140deg,var(--b3),#55708E 50%,var(--s1))}
+/* page aurora backgrounds: same family, different dominant per page, no lines */
+.bg-home .b1{background:var(--b3)}.bg-home .b2{background:var(--b1)}.bg-home .b3{background:var(--c2)}.bg-home .b4{background:var(--s1)}
+.bg-vision .b1{background:var(--b2)}.bg-vision .b2{background:var(--b0)}.bg-vision .b3{background:var(--b3)}.bg-vision .b4{background:var(--c0)}
+.bg-projects .b1{background:var(--b3)}.bg-projects .b2{background:var(--c1)}.bg-projects .b3{background:var(--b1)}.bg-projects .b4{background:var(--s2)}
+.bg-solutions .b1{background:var(--steel)}.bg-solutions .b2{background:var(--s1)}.bg-solutions .b3{background:var(--b2)}.bg-solutions .b4{background:var(--c0)}
+.bg-method .b1{background:var(--n1)}.bg-method .b2{background:var(--b0)}.bg-method .b3{background:var(--c2)}.bg-method .b4{background:var(--s2)}
+.bg-blog .b1{background:#5E2A44}.bg-blog .b2{background:var(--c1)}.bg-blog .b3{background:var(--b3)}.bg-blog .b4{background:var(--s1)}
+.bg-community .b1{background:var(--b1)}.bg-community .b2{background:var(--b0)}.bg-community .b3{background:var(--c0)}.bg-community .b4{background:var(--w)}
+.bg-essence .b1{background:var(--b3)}.bg-essence .b2{background:var(--c1)}.bg-essence .b3{background:var(--b1)}.bg-essence .b4{background:var(--s1)}
+.bg-connect .b1{background:var(--b2)}.bg-connect .b2{background:var(--w)}.bg-connect .b3{background:var(--b3)}.bg-connect .b4{background:var(--c1)}
+.bg-intro .b1{background:var(--b3)}.bg-intro .b2{background:var(--c1)}.bg-intro .b3{background:var(--s1)}.bg-intro .b4{background:var(--b0)}
+/* founder tags + misc accents */
+.founder-tags span{border-color:rgba(127,178,240,.45);background:linear-gradient(135deg,rgba(46,111,216,.16),rgba(184,29,36,.10))}
+.founder-tags span:nth-child(2n){background:linear-gradient(135deg,rgba(184,29,36,.14),rgba(210,194,177,.12));border-color:rgba(228,87,79,.45)}
+.founder-tags span:nth-child(3n){background:linear-gradient(135deg,rgba(210,194,177,.16),rgba(46,111,216,.12));border-color:rgba(210,194,177,.5)}
+.to-top{background:linear-gradient(150deg,var(--steel),var(--b3));border-color:rgba(127,178,240,.4)}
+.to-top:hover{background:linear-gradient(150deg,var(--c2),var(--c1))}
+@media(prefers-reduced-motion:reduce){.logo-word .lw,.giant,.intro-name #scramble{animation:none}}
+/* greek1b — footer giant shows the full chosen stair at once */
+.giant{background:linear-gradient(100deg,var(--b0) 0%,var(--b1) 17%,var(--b2) 32%,var(--c2) 50%,var(--c1) 62%,var(--c0) 80%,var(--w) 100%);background-size:125% 100%;animation:giantFlow 9s ease-in-out infinite alternate}
+@keyframes giantFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.foot-col a{display:block;padding:5px 0}
+@media(prefers-reduced-motion:reduce){.giant{animation:none}}
+.giant{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.giant{background-image:linear-gradient(100deg,var(--b0) 0%,var(--b1) 15%,var(--b2) 29%,var(--c2) 46%,var(--c1) 58%,var(--c0) 76%,var(--w) 98%);background-size:100% 100%;animation:giantGlow 5s ease-in-out infinite}
+@keyframes giantGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
