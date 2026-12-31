@@ -11,3 +11,5 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.
 document.querySelectorAll('[data-cat]').forEach(c=>c.style.display=(b.dataset.f==='all'||c.dataset.cat===b.dataset.f)?'':'none')});
 const bg=document.querySelector('.burger'),mn=document.querySelector('.mnav');
 if(bg)bg.onclick=()=>mn.classList.toggle('open');
+// AI touch: rotating Essentia AI prompt typing
+document.querySelectorAll('.ai-ask-text').forEach(el=>{const phrases=[el.dataset.ask,'Scan the signal, distil the essence…','Show what is live, honestly…','Turn complexity into a decision…'];let p=0,c=phrases[0].length,del=false;setInterval(()=>{const full=phrases[p];if(del){c--;if(c<=0){del=false;p=(p+1)%phrases.length}}else{c++;if(c>=full.length+14)del=true}el.textContent=full.slice(0,Math.max(0,Math.min(c,full.length)))},55)});
