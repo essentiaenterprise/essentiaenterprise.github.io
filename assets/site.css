@@ -1035,3 +1035,5 @@ footer p,footer a{color:#C9D7EA!important}footer a:hover{color:#FFFFFF!important
 .feat li{color:#26344A!important}
 .light .eyebrow,.signature .eyebrow,.rich .eyebrow{background:rgba(184,29,36,.07)!important;border-color:rgba(184,29,36,.32)!important}
 section:not(.light):not(.signature):not(.proj-body) .eyebrow{background:rgba(18,45,86,.55)!important;border-color:rgba(127,178,240,.45)!important;color:#F0C9C4!important}
+
+.foot-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.foot-social a{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;border:1px solid rgba(127,178,240,.28);background:linear-gradient(135deg,rgba(22,38,61,.65),rgba(8,16,28,.4));color:#fff;font-weight:700;transition:transform .25s,border-color .25s,background .25s}.foot-social a:hover{transform:translateY(-2px);border-color:rgba(210,194,177,.6);background:linear-gradient(135deg,rgba(46,111,216,.28),rgba(184,29,36,.14))}.foot-social svg{flex:none}
