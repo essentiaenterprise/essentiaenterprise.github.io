@@ -51,8 +51,8 @@ try{
 }catch(_){}
 
 // deep1 — dropdown touch, concept transition, intro exit
-document.querySelectorAll('.dd-btn').forEach(b=>b.addEventListener('click',e=>{const d=b.parentElement,was=d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(o=>o.classList.remove('open'));if(!was)d.classList.add('open')}));
-document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(o=>o.classList.remove('open'))});
+document.querySelectorAll('.dd-btn').forEach(b=>b.addEventListener('click',e=>{const d=b.parentElement,was=d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(o=>{o.classList.remove('open');o.querySelector('.dd-btn')?.setAttribute('aria-expanded','false')});if(!was){d.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(o=>{o.classList.remove('open');o.querySelector('.dd-btn')?.setAttribute('aria-expanded','false')})});
 const pt=document.querySelector('.page-transition');
 if(pt&&!pt.querySelector('.pt-concept')){const c=document.createElement('span');c.className='pt-concept';c.textContent='Distil · Essence · Decision';pt.appendChild(c)}
 document.querySelectorAll('a[href$="intro/"],a[href="../intro/"],a[href="../../intro/"]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.removeItem('essentia-intro-seen')}catch(_){}}));
