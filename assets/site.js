@@ -13,3 +13,39 @@ const bg=document.querySelector('.burger'),mn=document.querySelector('.mnav');
 if(bg)bg.onclick=()=>mn.classList.toggle('open');
 // AI touch: rotating Essentia AI prompt typing
 document.querySelectorAll('.ai-ask-text').forEach(el=>{const phrases=[el.dataset.ask,'Scan the signal, distil the essence…','Show what is live, honestly…','Turn complexity into a decision…'];let p=0,c=phrases[0].length,del=false;setInterval(()=>{const full=phrases[p];if(del){c--;if(c<=0){del=false;p=(p+1)%phrases.length}}else{c++;if(c>=full.length+14)del=true}el.textContent=full.slice(0,Math.max(0,Math.min(c,full.length)))},55)});
+
+// intro1 — header state, progress, transitions, first-visit intro
+const hdr=document.querySelector('header'),prog=document.querySelector('.scroll-progress span');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ if(hdr)hdr.classList.toggle('scrolled',y>24);
+ if(prog)prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(bg&&mn){bg.onclick=()=>{const open=mn.classList.toggle('open');bg.classList.toggle('open',open);bg.setAttribute('aria-expanded',open)}};
+document.querySelectorAll('.to-top').forEach(b=>b.onclick=()=>scrollTo({top:0,behavior:'smooth'}));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const overlay=document.createElement('div');overlay.className='page-transition';overlay.setAttribute('aria-hidden','true');
+overlay.innerHTML='<b class="logo-word"><span class="lw l0">e</span><span class="lw">s</span><span class="lw">s</span><span class="lw">e</span><span class="lw">n</span><span class="lw">t</span><span class="lw">i</span><span class="lw">a</span><span class="logo-dot"></span></b>';
+document.documentElement.appendChild(overlay);
+document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{
+ const href=a.getAttribute('href');if(reduced||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+ if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:'))return;
+ let url;try{url=new URL(a.href,location.href)}catch(_){return}
+ if(url.origin!==location.origin||url.href===location.href)return;
+ e.preventDefault();overlay.classList.add('go');setTimeout(()=>location.href=url.href,500)}));
+addEventListener('pageshow',()=>overlay.classList.remove('go'));
+// Nice intro: first opening of the home page only, skippable, never on refresh/new pages after seen
+try{
+ const isHome=/^\/(index\.html)?$/.test(location.pathname);
+ if(isHome&&!localStorage.getItem('essentia-intro-seen')){
+  const intro=document.createElement('div');intro.className='intro-overlay';intro.setAttribute('role','dialog');intro.setAttribute('aria-label','Essentia intro');
+  intro.innerHTML='<div><div class="intro-orb"></div><div class="intro-name"><span class="l0">e</span><span data-scramble>ssentia</span></div><div class="intro-sub">ENTERPRISE</div><p class="intro-line">Intelligence, engineered — distilled to its essence.</p><div class="intro-actions"><button class="btn btn-w" type="button" data-enter>Enter with essence <span class="ar">→</span></button><a class="btn btn-o" href="intro/">Watch the intro</a></div></div>';
+  document.documentElement.appendChild(intro);document.body.style.overflow='hidden';
+  const target=intro.querySelector('[data-scramble]'),word='ssentia',chars='ΣΞλ01#✦';
+  if(!reduced){let frame=0;const tick=setInterval(()=>{frame++;target.textContent=word.split('').map((ch,i)=>i<frame/3?ch:chars[Math.floor(Math.random()*chars.length)]).join('');
+   if(frame>24){clearInterval(tick);target.textContent=word}},55)}
+  const close=()=>{localStorage.setItem('essentia-intro-seen','1');intro.classList.add('done');document.body.style.overflow='';setTimeout(()=>intro.remove(),700)};
+  intro.querySelector('[data-enter]').onclick=close;
+  intro.querySelector('a').addEventListener('click',()=>localStorage.setItem('essentia-intro-seen','1'));
+  setTimeout(()=>{if(document.documentElement.contains(intro))close()},6500);
+ }
+}catch(_){}
