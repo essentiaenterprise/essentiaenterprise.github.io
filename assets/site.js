@@ -63,3 +63,5 @@ if(enterBtn&&location.pathname.includes('/intro')){enterBtn.addEventListener('cl
 (function(){var y=new Date().getFullYear();document.querySelectorAll('footer').forEach(function(f){var w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.indexOf('©')>-1){n.nodeValue=n.nodeValue.replace(/©\s*20\d\d/,'© '+y);}}});})();
 
 (function(){function fixYear(){var y=new Date().getFullYear();var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.indexOf('©')>-1)n.nodeValue=n.nodeValue.replace(/©\s*20\d\d/,'© '+y);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixYear);else fixYear();})();
+
+(function(){function fix(){var y=new Date().getFullYear();document.querySelectorAll('body *').forEach(function(el){if(el.children.length===0&&el.textContent.indexOf('©')>-1){el.textContent=el.textContent.replace(/©\s*20\d\d/,'© '+y);}});}fix();setTimeout(fix,500);setTimeout(fix,2000);})();
