@@ -1082,3 +1082,10 @@ footer h4{font-size:11px;letter-spacing:.3em;color:#D8C9B4;margin-bottom:16px}
 .foot-brand p{color:#B9C9DE!important}
 @media(max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:560px){.foot-top{grid-template-columns:1fr 1fr;gap:26px 16px}.foot-map{grid-column:1/-1}.foot-map-grid{grid-template-columns:1fr 1fr}.foot-col a{padding:10px 12px;font-size:13.5px}}
+
+/* navfix 2027-01-01: header must stay fixed above hero so dropdown/mobile links receive taps */
+header{position:fixed!important;top:0;left:0;right:0;z-index:120!important}
+.dd-menu{z-index:130!important}
+.mnav{position:relative;z-index:125}
+.intro-overlay.done{pointer-events:none!important}
+.page-transition,.page-transition.go{pointer-events:none!important}

@@ -31,7 +31,7 @@ document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{
  if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:'))return;
  let url;try{url=new URL(a.href,location.href)}catch(_){return}
  if(url.origin!==location.origin||url.href===location.href)return;
- e.preventDefault();overlay.classList.add('go');setTimeout(()=>location.href=url.href,500)}));
+ e.preventDefault();overlay.classList.add('go');setTimeout(()=>location.href=url.href,500);setTimeout(()=>overlay.classList.remove('go'),1600)}));
 addEventListener('pageshow',()=>overlay.classList.remove('go'));
 // Nice intro: first opening of the home page only, skippable, never on refresh/new pages after seen
 try{
