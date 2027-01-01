@@ -61,3 +61,5 @@ if(enterBtn&&location.pathname.includes('/intro')){enterBtn.addEventListener('cl
 
 // Automatic footer year: © year updates every year (2026 -> 2027 -> ...)
 (function(){var y=new Date().getFullYear();document.querySelectorAll('footer').forEach(function(f){var w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.indexOf('©')>-1){n.nodeValue=n.nodeValue.replace(/©\s*20\d\d/,'© '+y);}}});})();
+
+(function(){function fixYear(){var y=new Date().getFullYear();var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.indexOf('©')>-1)n.nodeValue=n.nodeValue.replace(/©\s*20\d\d/,'© '+y);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixYear);else fixYear();})();
