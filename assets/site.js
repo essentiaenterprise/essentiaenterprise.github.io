@@ -58,3 +58,6 @@ if(pt&&!pt.querySelector('.pt-concept')){const c=document.createElement('span');
 document.querySelectorAll('a[href$="intro/"],a[href="../intro/"],a[href="../../intro/"]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.removeItem('essentia-intro-seen')}catch(_){}}));
 const enterBtn=document.querySelector('.intro-page .btn, .intro-inner .btn');
 if(enterBtn&&location.pathname.includes('/intro')){enterBtn.addEventListener('click',e=>{if(reduced)return;e.preventDefault();document.querySelector('.intro-inner')?.classList.add('intro-leaving');try{localStorage.setItem('essentia-intro-seen','1')}catch(_){}setTimeout(()=>location.href=enterBtn.href,780)})}
+
+// Automatic footer year: © year updates every year (2026 -> 2027 -> ...)
+(function(){var y=new Date().getFullYear();document.querySelectorAll('footer').forEach(function(f){var w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.indexOf('©')>-1){n.nodeValue=n.nodeValue.replace(/©\s*20\d\d/,'© '+y);}}});})();
